@@ -27,6 +27,8 @@ check-up et propose un plan à l’utilisateur avant toute modification.
 1. **Cadre l’objectif** avec l’utilisateur avant d’écrire : son offre, sa cible,
    le prix ou l’engagement demandé, ce qui disqualifie un prospect, et ce qui doit
    se passer à la fin (prise de rendez-vous, ressource, simple prise de contact).
+   Ce dernier point se traduit dans `goal` : `optin`, `beforeCalendar`,
+   `afterCalendar` ou `reactivation` (voir le catalogue).
 2. **Lis [`CATALOGUE.md`](CATALOGUE.md).** N’utilise que les fonctionnalités
    marquées `spec`. Celles marquées `builder` se règlent ensuite dans l’interface :
    signale-les à l’utilisateur s’il en a besoin.
@@ -63,8 +65,17 @@ et précis donnent une qualification juste ; une phrase courte ne suffit pas.
   proposer une ressource utile.
 - **Design** : choisis un thème de [`designs/`](designs) avec `design.preset`.
   Ajuste au besoin une couleur, en gardant un texte lisible.
-- **Formats vidéo** : `immersive` et `fullPage` exigent une vidéo, que
-  l’utilisateur ajoute dans le builder. Sans vidéo, utilise `classic`.
+- **Formats** : **Standard** (`classic`) par défaut ; les formats vidéo
+  **Intégré** (`immersive`) et **Full Page** (`fullPage`) exigent une vidéo, que
+  l’utilisateur ajoute à la **Vidéothèque** du compte puis choisit depuis le
+  builder. Sans vidéo, utilise `classic`.
+- **VSL** : une VSL (classique, dynamique ou adaptative) se construit dans le
+  builder ; le connecteur ne la crée ni ne la modifie. La VSL dynamique est une
+  option d’une VSL classique, la VSL adaptative un format à part.
+- **Nom du tunnel** : ScaleAIsy affiche un nom structuré **rôle · catégorie ·
+  stratégie · nom libre**. Le format ne règle que le nom libre (`name`) ; rôle,
+  catégorie (dont Inscription) et stratégie se règlent ensuite avec le bouton
+  **Pilotage** du tunnel, à signaler à l’utilisateur.
 
 ## Langue
 

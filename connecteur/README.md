@@ -88,7 +88,8 @@ Seuls Claude, ChatGPT et les agents qui tournent sur l’ordinateur de l’utili
 **Compte ScaleAIsy**
 
 1. `bien_demarrer` : espace et mode (lecture ou modifications).
-2. `compte` : forfait, cycle, visiteurs suivis.
+2. `compte` : forfait, cycle, visiteurs suivis, contacts analysés et requêtes
+   restantes aujourd’hui.
 3. `options_compte` : identité, panier moyen, taux de closing, niche, contexte de
    qualification. Signale ce qui est vide ou trop court.
 4. `lister_tunnels` : tunnels en ligne, brouillons, archivés, et leurs chiffres.
@@ -113,9 +114,9 @@ modifier, rappelle-lui comment activer les modifications (section 2).
 
 | Outil | Utilité |
 | --- | --- |
-| `compte` | Forfait, cycle en cours, visiteurs suivis. |
+| `compte` | Forfait, cycle en cours, visiteurs suivis, contacts analysés, requêtes restantes aujourd’hui. |
 | `options_compte` | Réglages du compte et valeurs possibles (marchés, niches). |
-| `lister_tunnels` | Tunnels et leurs KPI des 28 derniers jours. |
+| `lister_tunnels` | Tunnels, leur nom structuré et leurs KPI des 28 derniers jours. |
 | `kpi_tunnel` | KPI détaillés d’un tunnel sur 7, 28 ou 90 jours. |
 | `parcours_tunnel` | Décrochage étape par étape et rétention des vidéos. |
 | `sources_tunnel` | Provenance des visites (campagnes, pages d’origine). |
@@ -126,7 +127,7 @@ modifier, rappelle-lui comment activer les modifications (section 2).
 | `lire_tunnel` | Contenu d’un tunnel au format ScaleAIsy. |
 | `format_tunnel` | Tout ce que permet le builder : à lire avant de concevoir un tunnel. |
 | `etat_sur_mesure` | Étape d’un tunnel sur mesure et prochaine action. |
-| `historique_actions` | Dernières modifications faites par l’agent et leur statut. |
+| `historique_actions` | Dernières modifications faites par l’agent et leur statut (espace pro : seulement les modifications faites par l’agence). |
 
 Espace pro, en plus : `lister_mes_clients` et `synthese_portefeuille`. Chaque autre
 outil prend alors `compte_client`.
@@ -141,14 +142,37 @@ outil prend alors `compte_client`.
 | `publier_tunnel` | Espace pro : met en ligne le brouillon d’un tunnel, seulement sur demande. | Aperçu + lien |
 | `archiver_tunnels` | Range des brouillons dans « Archivé ». | Directe |
 | `supprimer_tunnels` | Supprime définitivement des tunnels archivés. | Aperçu + lien |
-| `activer_sur_mesure` / `modifier_sur_mesure` | Sites autorisés, clés, suspension du sur mesure. | Aperçu + lien si un accès s’ouvre ou se coupe |
+| `activer_sur_mesure` / `modifier_sur_mesure` | Remise en service du sur mesure (sa première activation se fait dans ScaleAIsy), sites autorisés, clés, suspension. | Aperçu + lien si un accès s’ouvre ou se coupe |
 | `annuler_action` | Annule une modification de moins de 24 heures. | Directe |
 
 Ce que l’agent ne fait jamais : archiver ou supprimer un tunnel en ligne. Sur son
 propre compte, l’utilisateur publie dans le builder ; dans l’espace pro, l’agent peut
 préparer une mise en ligne que le propriétaire de l’agence valide. Toute modification
 s’annule pendant 24 heures (sauf une mise en ligne et une suppression définitive)
-dans *Connecteurs IA*.
+dans *Connecteurs IA*. La création d’un tunnel ne s’annule que si son brouillon n’a
+été ni modifié, ni publié, et n’a reçu aucune réponse.
+
+Ce que le connecteur ne crée ni ne modifie : les tunnels VSL (classique, dynamique
+ou adaptative), qui se construisent dans le builder, et les vidéos, qui s’ajoutent à
+la Vidéothèque du compte puis se choisissent dans le builder.
+
+### Nom d’un tunnel
+
+`lister_tunnels` donne le nom structuré (rôle · catégorie · stratégie · nom libre).
+Seul le nom libre se règle avec le format ; rôle, catégorie et stratégie se règlent
+dans le bouton **Pilotage** du tunnel. Un tunnel créé par le connecteur arrive donc
+« À classer » : rappelez-le à l’utilisateur. Catégories ScaleAIsy : Quiz, VSL,
+Quiz + VSL, Diagnostic, Diagnostic + VSL et Inscription, plus les catégories propres
+au compte.
+
+### Ce qui dépend du forfait
+
+- **Templates du catalogue** : standard au forfait 97 €, premium dès 297 €.
+- **Auto-pilote** : dès le forfait 297 €, ScaleAIsy teste seul des réglages de
+  présentation d’un tunnel publié et garde ceux qui marchent. Il ne touche jamais aux
+  questions, prix, liens ni vidéos.
+- **GoHighLevel** : la connexion directe se règle dans le menu **Compte**
+  (« GoHighLevel par API ») ; les contacts y partent ensuite automatiquement.
 
 ## 5. Par quoi commencer
 

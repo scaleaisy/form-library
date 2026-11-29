@@ -31,9 +31,9 @@ le parcours complet : appelez-le au début et après chaque étape.
 | # | Étape | Qui | Comment | Terminée quand |
 | --- | --- | --- | --- | --- |
 | 1 | Créer le tunnel | Agent + utilisateur | Cadrer l’offre et la qualification, puis `creer_tunnel` (ou le builder) | Le tunnel existe en brouillon |
-| 2 | Activer le sur mesure | Utilisateur (l’agent prépare) | `activer_sur_mesure` avec les sites autorisés ; montrer les conditions mot pour mot et attendre l’accord explicite | Les clés de test et réelle sont disponibles |
+| 2 | Activer le sur mesure | Utilisateur ou agence (l’agent prépare) | Première activation dans ScaleAIsy (builder › **Diffusion › Sur mesure**) : la personne indique les sites et accepte elle-même les conditions. Ensuite, `activer_sur_mesure` remet en service et `modifier_sur_mesure` règle sites et clés | Les clés de test et réelle sont disponibles |
 | 3 | Coder et tester | Agent | Coder le formulaire avec le kit et la **clé de test**, l’essayer depuis `http://localhost` ou un site autorisé (banc de test), jusqu’à un envoi réussi | L’envoi d’essai apparaît dans `derniers_tests` |
-| 4 | Publier le tunnel | Utilisateur | Dans ScaleAIsy, **Diffusion › Publier** | Le tunnel est publié |
+| 4 | Publier le tunnel | Utilisateur (espace pro : l’agent peut préparer `publier_tunnel`, validé par le propriétaire de l’agence) | Dans ScaleAIsy, **Diffusion › Publier** | Le tunnel est publié |
 | 5 | Mettre en ligne | Agent + utilisateur | Remplacer la clé de test par la **clé réelle**, déployer la page sur un site autorisé, faire un vrai envoi | La première vraie réponse arrive |
 | 6 | Suivre | Utilisateur | Contacts, analyses et statistiques dans ScaleAIsy (`lister_contacts`, `kpi_tunnel`) | — |
 

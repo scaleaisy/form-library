@@ -10,7 +10,7 @@
 - **Question écrite** [spec] (`questions[].type = "text"`) : Réponse libre au clavier, analysable par l’IA comme une réponse vocale.
 - **Question à choix** [spec] (`questions[].type = "choice"`) : Choix unique ou multiple, de 2 à 20 réponses. Chaque réponse porte un impact sur la qualification.
 - **Curseur chiffré** [spec] (`questions[].type = "scale"`) : Le prospect choisit une valeur de 0 au maximum. Des plages consécutives donnent l’impact de chaque valeur.
-- **Vidéo sur une question** [builder] : Une vidéo accompagne la question, avec test A/B possible et déverrouillage après un délai.
+- **Vidéo sur une question** [builder] : Une vidéo de la Vidéothèque accompagne la question, avec test A/B possible et déverrouillage après un délai.
 
 ### Qualification IA
 
@@ -21,14 +21,17 @@
 
 ### Parcours
 
+- **Objectif du tunnel** [spec] (`goal`) : optin : prise de contact, sans agenda ; beforeCalendar (par défaut) : qualifier avant de proposer un rendez-vous ; afterCalendar : après la réservation, recueillir du contexte pour préparer le rendez-vous ; reactivation : relancer d’anciens contacts et faire remonter ceux à rappeler en priorité.
 - **Écran d’accueil** [spec] (`intro`) : Titre et sous-titre affichés avant la première étape.
 - **Position du contact** [spec] (`contact.position`) : Coordonnées demandées avant ou après les questions.
 - **Logique conditionnelle** [spec] (`questions[].routes`) : Selon le choix, le prospect passe à une question plus loin ou termine les questions. Une destination par défaut est obligatoire.
 - **Fins retenu / non retenu** [spec] (`endings`) : Deux écrans de fin distincts, avec titre, texte et bouton.
 - **Agenda en fin de parcours** [spec] (`endings.qualified.calendarUrl`) : Les prospects retenus accèdent à votre agenda externe.
-- **Étapes vidéo** [builder] : Vidéos intercalées dans le parcours, avec bouton d’action et fenêtre de relance à la pause.
+- **Étapes vidéo** [builder] : Vidéos de la Vidéothèque intercalées dans le parcours, avec bouton d’action et fenêtre de relance à la pause.
 - **Diagnostic chiffré** [builder] : Un score calculé à partir des réponses et un récapitulatif affiché au prospect.
-- **VSL adaptative** [builder] : Une vidéo de vente découpée en chapitres, jouée dans l’ordre qui correspond aux réponses du prospect.
+- **VSL adaptative** [builder] : Format de tunnel à part : une vidéo de vente découpée en chapitres, jouée dans l’ordre qui correspond aux réponses du prospect.
+- **VSL dynamique** [builder] : Option d’une VSL classique (une seule vidéo), à ne pas confondre avec la VSL adaptative : des questions apparaissent au bon moment dans la vidéo. Les tunnels VSL (classique, dynamique ou adaptative) se créent et se modifient uniquement dans le builder : le format ne les décrit pas.
+- **Pilotage du tunnel** [builder] : Bouton Pilotage de la carte du tunnel : nom structuré (rôle · catégorie · stratégie · nom libre), objectif, réglages d’acquisition et parcours Scaling en cinq étapes. Rôle : Principal, Secondaire ou Test. Catégorie : Quiz, VSL, Quiz + VSL, Diagnostic, Diagnostic + VSL, Inscription, ou une catégorie propre au compte ; un tunnel sans catégorie reste « À classer », et la catégorie est demandée pour lancer le Scaling. Stratégie : Acquisition (nouveaux contacts), Ventes (agenda et appel de vente) ou Analyse. Le format ne règle que le nom libre (`name`).
 
 ### Contact et conformité
 
@@ -37,16 +40,22 @@
 
 ### Affichage
 
-- **Format d’affichage** [spec] (`display.mode`) : Classique (formulaire intégrable dans une page) ou formats vidéo : intégré et pleine page. Les formats vidéo demandent au moins une vidéo, à ajouter dans le builder avant publication.
+- **Format d’affichage** [spec] (`display.mode`) : Standard (formulaire intégrable dans une page) ou formats vidéo : Intégré et Full Page. Les formats vidéo demandent au moins une vidéo, à choisir dans la Vidéothèque du compte depuis le builder avant publication.
 - **Taille** [spec] (`display.size`) : Petit, moyen ou grand.
 - **Design** [spec] (`design`) : Un thème de la bibliothèque design, éventuellement ajusté couleur par couleur.
+- **Vidéothèque** [builder] : Menu Vidéothèque du compte : chaque vidéo s’y ajoute une fois, puis se choisit dans le builder et se réutilise dans plusieurs tunnels. Le format ne contient aucune vidéo.
 - **Logo et marque blanche** [builder] : Logo du compte et retrait de la mention ScaleAIsy selon le forfait.
 
 ### Intégrations
 
 - **Notification des leads** [builder] : Chaque lead analysé est envoyé par e-mail au créateur.
-- **Envoi vers un outil externe** [builder] : Les résultats peuvent être transmis automatiquement à votre CRM.
+- **Envoi vers un outil externe** [builder] : Les résultats peuvent être transmis automatiquement à votre CRM : GoHighLevel par connexion directe (menu Compte, « GoHighLevel par API »), ou un autre outil branché depuis le builder.
 - **Suivi publicitaire** [builder] : Mesure des conversions pour vos campagnes publicitaires.
+
+### Selon le forfait
+
+- **Templates du catalogue** [builder] : Tunnels prêts à l’emploi à copier dans le compte : templates standard au forfait 97 €, templates premium dès le forfait 297 €.
+- **Auto-pilote** [builder] : Dès le forfait 297 € : ScaleAIsy teste seul des réglages de présentation d’un tunnel publié et garde ceux qui marchent (hors période d’essai). Questions, consentements, prix, liens et vidéos ne changent jamais, et un réglage modifié dans le builder reprend toujours la main.
 
 ## Bibliothèque design
 

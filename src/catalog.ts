@@ -36,7 +36,7 @@ export const FEATURE_CATALOG: FeatureGroup[] = [
       { id: 'text-question', title: 'Question écrite', availability: 'spec', specPath: 'questions[].type = "text"', description: 'Réponse libre au clavier, analysable par l’IA comme une réponse vocale.' },
       { id: 'choice-question', title: 'Question à choix', availability: 'spec', specPath: 'questions[].type = "choice"', description: 'Choix unique ou multiple, de 2 à 20 réponses. Chaque réponse porte un impact sur la qualification.' },
       { id: 'scale-question', title: 'Curseur chiffré', availability: 'spec', specPath: 'questions[].type = "scale"', description: 'Le prospect choisit une valeur de 0 au maximum. Des plages consécutives donnent l’impact de chaque valeur.' },
-      { id: 'question-video', title: 'Vidéo sur une question', availability: 'builder', description: 'Une vidéo accompagne la question, avec test A/B possible et déverrouillage après un délai.' },
+      { id: 'question-video', title: 'Vidéo sur une question', availability: 'builder', description: 'Une vidéo de la Vidéothèque accompagne la question, avec test A/B possible et déverrouillage après un délai.' },
     ],
   },
   {
@@ -53,14 +53,17 @@ export const FEATURE_CATALOG: FeatureGroup[] = [
     id: 'journey',
     title: 'Parcours',
     features: [
+      { id: 'goal', title: 'Objectif du tunnel', availability: 'spec', specPath: 'goal', description: 'optin : prise de contact, sans agenda ; beforeCalendar (par défaut) : qualifier avant de proposer un rendez-vous ; afterCalendar : après la réservation, recueillir du contexte pour préparer le rendez-vous ; reactivation : relancer d’anciens contacts et faire remonter ceux à rappeler en priorité.' },
       { id: 'intro', title: 'Écran d’accueil', availability: 'spec', specPath: 'intro', description: 'Titre et sous-titre affichés avant la première étape.' },
       { id: 'contact-position', title: 'Position du contact', availability: 'spec', specPath: 'contact.position', description: 'Coordonnées demandées avant ou après les questions.' },
       { id: 'conditional-routing', title: 'Logique conditionnelle', availability: 'spec', specPath: 'questions[].routes', description: 'Selon le choix, le prospect passe à une question plus loin ou termine les questions. Une destination par défaut est obligatoire.' },
       { id: 'endings', title: 'Fins retenu / non retenu', availability: 'spec', specPath: 'endings', description: 'Deux écrans de fin distincts, avec titre, texte et bouton.' },
       { id: 'calendar', title: 'Agenda en fin de parcours', availability: 'spec', specPath: 'endings.qualified.calendarUrl', description: 'Les prospects retenus accèdent à votre agenda externe.' },
-      { id: 'video-steps', title: 'Étapes vidéo', availability: 'builder', description: 'Vidéos intercalées dans le parcours, avec bouton d’action et fenêtre de relance à la pause.' },
+      { id: 'video-steps', title: 'Étapes vidéo', availability: 'builder', description: 'Vidéos de la Vidéothèque intercalées dans le parcours, avec bouton d’action et fenêtre de relance à la pause.' },
       { id: 'diagnostic', title: 'Diagnostic chiffré', availability: 'builder', description: 'Un score calculé à partir des réponses et un récapitulatif affiché au prospect.' },
-      { id: 'adaptive-vsl', title: 'VSL adaptative', availability: 'builder', description: 'Une vidéo de vente découpée en chapitres, jouée dans l’ordre qui correspond aux réponses du prospect.' },
+      { id: 'adaptive-vsl', title: 'VSL adaptative', availability: 'builder', description: 'Format de tunnel à part : une vidéo de vente découpée en chapitres, jouée dans l’ordre qui correspond aux réponses du prospect.' },
+      { id: 'dynamic-vsl', title: 'VSL dynamique', availability: 'builder', description: 'Option d’une VSL classique (une seule vidéo), à ne pas confondre avec la VSL adaptative : des questions apparaissent au bon moment dans la vidéo. Les tunnels VSL (classique, dynamique ou adaptative) se créent et se modifient uniquement dans le builder : le format ne les décrit pas.' },
+      { id: 'tunnel-pilot', title: 'Pilotage du tunnel', availability: 'builder', description: 'Bouton Pilotage de la carte du tunnel : nom structuré (rôle · catégorie · stratégie · nom libre), objectif, réglages d’acquisition et parcours Scaling en cinq étapes. Rôle : Principal, Secondaire ou Test. Catégorie : Quiz, VSL, Quiz + VSL, Diagnostic, Diagnostic + VSL, Inscription, ou une catégorie propre au compte ; un tunnel sans catégorie reste « À classer », et la catégorie est demandée pour lancer le Scaling. Stratégie : Acquisition (nouveaux contacts), Ventes (agenda et appel de vente) ou Analyse. Le format ne règle que le nom libre (`name`).' },
     ],
   },
   {
@@ -75,9 +78,10 @@ export const FEATURE_CATALOG: FeatureGroup[] = [
     id: 'display',
     title: 'Affichage',
     features: [
-      { id: 'display-mode', title: 'Format d’affichage', availability: 'spec', specPath: 'display.mode', description: 'Classique (formulaire intégrable dans une page) ou formats vidéo : intégré et pleine page. Les formats vidéo demandent au moins une vidéo, à ajouter dans le builder avant publication.' },
+      { id: 'display-mode', title: 'Format d’affichage', availability: 'spec', specPath: 'display.mode', description: 'Standard (formulaire intégrable dans une page) ou formats vidéo : Intégré et Full Page. Les formats vidéo demandent au moins une vidéo, à choisir dans la Vidéothèque du compte depuis le builder avant publication.' },
       { id: 'display-size', title: 'Taille', availability: 'spec', specPath: 'display.size', description: 'Petit, moyen ou grand.' },
       { id: 'design', title: 'Design', availability: 'spec', specPath: 'design', description: 'Un thème de la bibliothèque design, éventuellement ajusté couleur par couleur.' },
+      { id: 'video-library', title: 'Vidéothèque', availability: 'builder', description: 'Menu Vidéothèque du compte : chaque vidéo s’y ajoute une fois, puis se choisit dans le builder et se réutilise dans plusieurs tunnels. Le format ne contient aucune vidéo.' },
       { id: 'branding', title: 'Logo et marque blanche', availability: 'builder', description: 'Logo du compte et retrait de la mention ScaleAIsy selon le forfait.' },
     ],
   },
@@ -86,8 +90,16 @@ export const FEATURE_CATALOG: FeatureGroup[] = [
     title: 'Intégrations',
     features: [
       { id: 'notifications', title: 'Notification des leads', availability: 'builder', description: 'Chaque lead analysé est envoyé par e-mail au créateur.' },
-      { id: 'crm-export', title: 'Envoi vers un outil externe', availability: 'builder', description: 'Les résultats peuvent être transmis automatiquement à votre CRM.' },
+      { id: 'crm-export', title: 'Envoi vers un outil externe', availability: 'builder', description: 'Les résultats peuvent être transmis automatiquement à votre CRM : GoHighLevel par connexion directe (menu Compte, « GoHighLevel par API »), ou un autre outil branché depuis le builder.' },
       { id: 'ads-tracking', title: 'Suivi publicitaire', availability: 'builder', description: 'Mesure des conversions pour vos campagnes publicitaires.' },
+    ],
+  },
+  {
+    id: 'plans',
+    title: 'Selon le forfait',
+    features: [
+      { id: 'templates', title: 'Templates du catalogue', availability: 'builder', description: 'Tunnels prêts à l’emploi à copier dans le compte : templates standard au forfait 97 €, templates premium dès le forfait 297 €.' },
+      { id: 'autopilot', title: 'Auto-pilote', availability: 'builder', description: 'Dès le forfait 297 € : ScaleAIsy teste seul des réglages de présentation d’un tunnel publié et garde ceux qui marchent (hors période d’essai). Questions, consentements, prix, liens et vidéos ne changent jamais, et un réglage modifié dans le builder reprend toujours la main.' },
     ],
   },
 ]
