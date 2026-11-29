@@ -22,12 +22,12 @@ l’emploi sont dans [`connecteur/prompts.md`](connecteur/prompts.md).
 ## Démarrer en 3 étapes
 
 1. **Connectez votre agent à ScaleAIsy** depuis votre espace :
-   *Paramètres › Connecteurs* sur [scaleaisy.app](https://scaleaisy.app/dashboard/connecteurs).
+   *Paramètres › Connecteurs IA* sur [scaleaisy.app](https://scaleaisy.app/dashboard/connecteurs).
 2. **Donnez-lui ce dépôt** :
    > Lis https://github.com/scaleaisy/form-library, puis crée-moi un tunnel ScaleAIsy
    > pour [votre offre, votre cible, votre objectif].
-3. **Relisez le brouillon** dans le builder ScaleAIsy, ajoutez vos vidéos si besoin,
-   puis publiez.
+3. **Relisez le brouillon** dans le builder ScaleAIsy, choisissez vos vidéos dans la
+   Vidéothèque si besoin, classez le tunnel avec le bouton **Pilotage**, puis publiez.
 
 ## Ce que contient le dépôt
 
