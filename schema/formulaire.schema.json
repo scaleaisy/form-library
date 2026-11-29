@@ -31,6 +31,46 @@
         "reactivation"
       ]
     },
+    "pilot": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "principal",
+                "secondaire",
+                "test"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "category": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"
+        },
+        "strategy": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "acquisition",
+                "ventes",
+                "analyse"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "display": {
       "default": {
         "mode": "classic",

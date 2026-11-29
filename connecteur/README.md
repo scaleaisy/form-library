@@ -137,8 +137,8 @@ outil prend alors `compte_client`.
 | Outil | Utilité | Validation |
 | --- | --- | --- |
 | `configurer_compte` | Identité, chiffres, contexte de qualification. | Aperçu + lien |
-| `creer_tunnel` | Crée un tunnel en brouillon. | Directe |
-| `modifier_tunnel` | Modifie un brouillon. Tunnel en ligne : seulement sur demande, son brouillon. | Directe (brouillon), aperçu + lien (en ligne) |
+| `creer_tunnel` | Crée un tunnel en brouillon, avec son nom structuré si `pilot` le donne. | Directe |
+| `modifier_tunnel` | Modifie un brouillon et le nom structuré. Tunnel en ligne : seulement sur demande, son brouillon. | Directe (brouillon), aperçu + lien (en ligne) |
 | `publier_tunnel` | Espace pro : met en ligne le brouillon d’un tunnel, seulement sur demande. | Aperçu + lien |
 | `archiver_tunnels` | Range des brouillons dans « Archivé ». | Directe |
 | `supprimer_tunnels` | Supprime définitivement des tunnels archivés. | Aperçu + lien |
@@ -158,12 +158,15 @@ la Vidéothèque du compte puis se choisissent dans le builder.
 
 ### Nom d’un tunnel
 
-`lister_tunnels` donne le nom structuré (rôle · catégorie · stratégie · nom libre).
-Seul le nom libre se règle avec le format ; rôle, catégorie et stratégie se règlent
-dans le bouton **Pilotage** du tunnel. Un tunnel créé par le connecteur arrive donc
-« À classer » : rappelez-le à l’utilisateur. Catégories ScaleAIsy : Quiz, VSL,
-Quiz + VSL, Diagnostic, Diagnostic + VSL et Inscription, plus les catégories propres
-au compte.
+`lister_tunnels` et `lire_tunnel` donnent le nom structuré (rôle · catégorie ·
+stratégie · nom libre). Le nom libre est `name` ; rôle, catégorie et stratégie se
+règlent dans `pilot`, avec `creer_tunnel` comme avec `modifier_tunnel` (mêmes règles
+que le bouton **Pilotage** du tunnel). Un champ absent ne change rien. Clés des
+catégories ScaleAIsy : `quiz`, `vsl`, `quiz-vsl`, `diagnostic`, `diagnostic-vsl` et
+`inscription` ; les catégories propres au compte ont aussi une clé, donnée par
+`lire_tunnel` ou listée quand la clé envoyée n’existe pas. Sur un tunnel en ligne,
+ces réglages suivent la règle de `modifier_tunnel` : aperçu et validation d’abord.
+Un tunnel créé sans `pilot` arrive « À classer » : rappelez-le à l’utilisateur.
 
 ### Ce qui dépend du forfait
 
