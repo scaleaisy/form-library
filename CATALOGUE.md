@@ -31,7 +31,8 @@
 - **Diagnostic chiffré** [builder] : Un score calculé à partir des réponses et un récapitulatif affiché au prospect.
 - **VSL adaptative** [builder] : Format de tunnel à part : une vidéo de vente découpée en chapitres, jouée dans l’ordre qui correspond aux réponses du prospect.
 - **VSL dynamique** [builder] : Option d’une VSL classique (une seule vidéo), à ne pas confondre avec la VSL adaptative : des questions apparaissent au bon moment dans la vidéo. Les tunnels VSL (classique, dynamique ou adaptative) se créent et se modifient uniquement dans le builder : le format ne les décrit pas.
-- **Pilotage du tunnel** [builder] : Bouton Pilotage de la carte du tunnel : nom structuré (rôle · catégorie · stratégie · nom libre), objectif, réglages d’acquisition et parcours Scaling en cinq étapes. Rôle : Principal, Secondaire ou Test. Catégorie : Quiz, VSL, Quiz + VSL, Diagnostic, Diagnostic + VSL, Inscription, ou une catégorie propre au compte ; un tunnel sans catégorie reste « À classer », et la catégorie est demandée pour lancer le Scaling. Stratégie : Acquisition (nouveaux contacts), Ventes (agenda et appel de vente) ou Analyse. Le format ne règle que le nom libre (`name`).
+- **Rôle, catégorie et stratégie** [spec] (`pilot`) : Nom structuré affiché par ScaleAIsy : rôle · catégorie · stratégie · nom libre (`name`). Rôle (`pilot.role`) : principal, secondaire ou test. Catégorie (`pilot.category`) : la clé d’une catégorie ci-dessous, ou d’une catégorie propre au compte (sa clé est donnée par lire_tunnel, ou listée si la clé envoyée n’existe pas). Stratégie (`pilot.strategy`) : acquisition (nouveaux contacts), ventes (agenda et appel de vente) ou analyse. Un champ absent ne change rien ; `null` retire le rôle ou la stratégie. Un tunnel sans catégorie reste « À classer », et la catégorie est demandée pour lancer le Scaling. Ce sont les mêmes réglages que le bouton Pilotage.
+- **Pilotage du tunnel** [builder] : Bouton Pilotage de la carte du tunnel : nom structuré, objectif, réglages d’acquisition et parcours Scaling en cinq étapes. Les réglages d’acquisition et le Scaling se font uniquement dans ScaleAIsy.
 
 ### Contact et conformité
 
@@ -56,6 +57,17 @@
 
 - **Templates du catalogue** [builder] : Tunnels prêts à l’emploi à copier dans le compte : templates standard au forfait 97 €, templates premium dès le forfait 297 €.
 - **Auto-pilote** [builder] : Dès le forfait 297 € : ScaleAIsy teste seul des réglages de présentation d’un tunnel publié et garde ceux qui marchent (hors période d’essai). Questions, consentements, prix, liens et vidéos ne changent jamais, et un réglage modifié dans le builder reprend toujours la main.
+
+## Catégories de tunnel
+
+Clés à utiliser dans `pilot.category`. Un compte peut aussi avoir ses propres catégories.
+
+- **Quiz** (`quiz`)
+- **VSL** (`vsl`)
+- **Quiz + VSL** (`quiz-vsl`)
+- **Diagnostic** (`diagnostic`)
+- **Diagnostic + VSL** (`diagnostic-vsl`)
+- **Inscription** (`inscription`)
 
 ## Bibliothèque design
 

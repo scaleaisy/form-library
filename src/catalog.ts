@@ -63,7 +63,8 @@ export const FEATURE_CATALOG: FeatureGroup[] = [
       { id: 'diagnostic', title: 'Diagnostic chiffré', availability: 'builder', description: 'Un score calculé à partir des réponses et un récapitulatif affiché au prospect.' },
       { id: 'adaptive-vsl', title: 'VSL adaptative', availability: 'builder', description: 'Format de tunnel à part : une vidéo de vente découpée en chapitres, jouée dans l’ordre qui correspond aux réponses du prospect.' },
       { id: 'dynamic-vsl', title: 'VSL dynamique', availability: 'builder', description: 'Option d’une VSL classique (une seule vidéo), à ne pas confondre avec la VSL adaptative : des questions apparaissent au bon moment dans la vidéo. Les tunnels VSL (classique, dynamique ou adaptative) se créent et se modifient uniquement dans le builder : le format ne les décrit pas.' },
-      { id: 'tunnel-pilot', title: 'Pilotage du tunnel', availability: 'builder', description: 'Bouton Pilotage de la carte du tunnel : nom structuré (rôle · catégorie · stratégie · nom libre), objectif, réglages d’acquisition et parcours Scaling en cinq étapes. Rôle : Principal, Secondaire ou Test. Catégorie : Quiz, VSL, Quiz + VSL, Diagnostic, Diagnostic + VSL, Inscription, ou une catégorie propre au compte ; un tunnel sans catégorie reste « À classer », et la catégorie est demandée pour lancer le Scaling. Stratégie : Acquisition (nouveaux contacts), Ventes (agenda et appel de vente) ou Analyse. Le format ne règle que le nom libre (`name`).' },
+      { id: 'tunnel-identity', title: 'Rôle, catégorie et stratégie', availability: 'spec', specPath: 'pilot', description: 'Nom structuré affiché par ScaleAIsy : rôle · catégorie · stratégie · nom libre (`name`). Rôle (`pilot.role`) : principal, secondaire ou test. Catégorie (`pilot.category`) : la clé d’une catégorie ci-dessous, ou d’une catégorie propre au compte (sa clé est donnée par lire_tunnel, ou listée si la clé envoyée n’existe pas). Stratégie (`pilot.strategy`) : acquisition (nouveaux contacts), ventes (agenda et appel de vente) ou analyse. Un champ absent ne change rien ; `null` retire le rôle ou la stratégie. Un tunnel sans catégorie reste « À classer », et la catégorie est demandée pour lancer le Scaling. Ce sont les mêmes réglages que le bouton Pilotage.' },
+      { id: 'tunnel-pilot', title: 'Pilotage du tunnel', availability: 'builder', description: 'Bouton Pilotage de la carte du tunnel : nom structuré, objectif, réglages d’acquisition et parcours Scaling en cinq étapes. Les réglages d’acquisition et le Scaling se font uniquement dans ScaleAIsy.' },
     ],
   },
   {
@@ -103,6 +104,17 @@ export const FEATURE_CATALOG: FeatureGroup[] = [
     ],
   },
 ]
+
+/** Clé stable d’une catégorie de tunnel, tirée de son nom : « Quiz + VSL » → « quiz-vsl ». */
+export function tunnelCategoryKey(label: string) {
+  return label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '')
+}
+
+/** Catégories ScaleAIsy proposées à tous les comptes (`pilot.category`). */
+export const TUNNEL_CATEGORY_LIBRARY: ReadonlyArray<{ key: string; label: string }> = [
+  'Quiz', 'VSL', 'Quiz + VSL', 'Diagnostic', 'Diagnostic + VSL', 'Inscription',
+].map(label => ({ key: tunnelCategoryKey(label), label }))
 
 /** Bibliothèque design : thèmes de couleurs du builder. */
 export const DESIGN_LIBRARY: DesignPreset[] = [
@@ -148,6 +160,10 @@ export function renderCatalogMarkdown() {
     }
     lines.push('')
   }
+  lines.push('## Catégories de tunnel', '')
+  lines.push('Clés à utiliser dans `pilot.category`. Un compte peut aussi avoir ses propres catégories.', '')
+  for (const category of TUNNEL_CATEGORY_LIBRARY) lines.push(`- **${category.label}** (\`${category.key}\`)`)
+  lines.push('')
   lines.push('## Bibliothèque design', '')
   for (const preset of DESIGN_LIBRARY) {
     lines.push(`- **${preset.title}** (\`design.preset = "${preset.id}"\`) : ${preset.description}`)

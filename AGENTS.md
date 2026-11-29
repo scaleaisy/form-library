@@ -73,9 +73,11 @@ et précis donnent une qualification juste ; une phrase courte ne suffit pas.
   builder ; le connecteur ne la crée ni ne la modifie. La VSL dynamique est une
   option d’une VSL classique, la VSL adaptative un format à part.
 - **Nom du tunnel** : ScaleAIsy affiche un nom structuré **rôle · catégorie ·
-  stratégie · nom libre**. Le format ne règle que le nom libre (`name`) ; rôle,
-  catégorie (dont Inscription) et stratégie se règlent ensuite avec le bouton
-  **Pilotage** du tunnel, à signaler à l’utilisateur.
+  stratégie · nom libre**. Le nom libre est `name` ; rôle, catégorie (dont
+  Inscription) et stratégie se règlent dans `pilot` (clés de catégorie dans le
+  catalogue), et le connecteur les applique à la création comme à la modification.
+  Sans `pilot`, le tunnel arrive « À classer » : l’utilisateur peut aussi les régler
+  ensuite avec le bouton **Pilotage** du tunnel.
 
 ## Langue
 

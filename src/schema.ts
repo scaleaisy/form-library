@@ -21,6 +21,10 @@ export const FORM_SPEC_QUESTION_TYPES = ['voice', 'text', 'choice', 'scale'] as 
 export const FORM_SPEC_ANSWER_IMPACTS = ['veryPositive', 'positive', 'neutral', 'negative', 'disqualifying'] as const
 export const FORM_SPEC_GOALS = ['optin', 'beforeCalendar', 'afterCalendar', 'reactivation'] as const
 export const FORM_SPEC_END_TARGET = 'end' as const
+/** Rôle du tunnel dans le compte : Principal, Secondaire ou Test. */
+export const FORM_SPEC_TUNNEL_ROLES = ['principal', 'secondaire', 'test'] as const
+/** Stratégie du tunnel : Acquisition, Ventes ou Analyse. */
+export const FORM_SPEC_TUNNEL_STRATEGIES = ['acquisition', 'ventes', 'analyse'] as const
 
 /** Règles produit visibles dans le builder : elles conditionnent la validité d’un formulaire. */
 export const FORM_SPEC_RULES = {
@@ -144,11 +148,23 @@ const design = z.strictObject({
   darkMode: z.boolean().optional(),
 })
 
+/**
+ * Nom structuré du tunnel (rôle · catégorie · stratégie · nom libre), comme le bouton Pilotage.
+ * Champ absent : réglage inchangé. `null` retire le rôle ou la stratégie.
+ */
+const pilot = z.strictObject({
+  role: z.enum(FORM_SPEC_TUNNEL_ROLES).nullable().optional(),
+  /** Clé d’une catégorie proposée au compte (voir le catalogue), par exemple « quiz » ou « inscription ». */
+  category: key('La clé de la catégorie').optional(),
+  strategy: z.enum(FORM_SPEC_TUNNEL_STRATEGIES).nullable().optional(),
+})
+
 export const formSpecSchema = z.strictObject({
   specVersion: z.literal(FORM_SPEC_VERSION),
   name: text(120),
   language: z.enum(FORM_SPEC_LANGUAGES).default('fr'),
   goal: z.enum(FORM_SPEC_GOALS).default('beforeCalendar'),
+  pilot: pilot.optional(),
   display: z.strictObject({
     mode: z.enum(FORM_SPEC_DISPLAY_MODES).default('classic'),
     size: z.enum(FORM_SPEC_DISPLAY_SIZES).default('medium'),
