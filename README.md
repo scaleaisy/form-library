@@ -19,6 +19,9 @@ Commencez par la **[notice du connecteur](connecteur/README.md)** : connexion,
 check-up, tout ce que l’agent peut faire et par quoi commencer. Les prompts prêts à
 l’emploi sont dans [`connecteur/prompts.md`](connecteur/prompts.md).
 
+Vous utilisez GoHighLevel ? Votre agent connecte votre sous-compte avec les seuls
+droits nécessaires, puis y crée le pipeline et les workflows : voir [`ghl/`](ghl/README.md).
+
 ## Démarrer en 3 étapes
 
 1. **Connectez votre agent à ScaleAIsy** depuis votre espace :

@@ -127,6 +127,7 @@ modifier, rappelle-lui comment activer les modifications (section 2).
 | `lire_tunnel` | Contenu d’un tunnel au format ScaleAIsy. |
 | `format_tunnel` | Tout ce que permet le builder : à lire avant de concevoir un tunnel. |
 | `etat_sur_mesure` | Étape d’un tunnel sur mesure et prochaine action. |
+| `connexion_ghl` | Compte ScaleAIsy : état de la connexion GoHighLevel par API, droits exacts à cocher, lien où l’utilisateur colle sa clé. Guide : [`ghl/`](../ghl/README.md). |
 | `historique_actions` | Dernières modifications faites par l’agent et leur statut (espace pro : seulement les modifications faites par l’agence). |
 
 Espace pro, en plus : `lister_mes_clients` et `synthese_portefeuille`. Chaque autre
@@ -175,7 +176,10 @@ Un tunnel créé sans `pilot` arrive « À classer » : rappelez-le à l’utili
   présentation d’un tunnel publié et garde ceux qui marchent. Il ne touche jamais aux
   questions, prix, liens ni vidéos.
 - **GoHighLevel** : la connexion directe se règle dans le menu **Compte**
-  (« GoHighLevel par API ») ; les contacts y partent ensuite automatiquement.
+  (« GoHighLevel par API ») ; les contacts y partent ensuite automatiquement. Si
+  l’agent est aussi connecté à GoHighLevel, il guide la connexion puis crée le
+  pipeline et les workflows : suivre [`ghl/README.md`](../ghl/README.md). La clé
+  n’est jamais donnée à l’agent.
 
 ## 5. Par quoi commencer
 
