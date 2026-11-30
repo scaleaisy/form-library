@@ -94,7 +94,9 @@ GoHighLevel, à la place de leur lien de notification.
 | `ScaleAIsy · Tech · Test` | `Oui` pour une réponse de test |
 | `ScaleAIsy · Tech · Lien du dossier` | lien vers le dossier du prospect dans ScaleAIsy |
 
-La liste complète est renvoyée par `connexion_ghl` (`champs`).
+La liste complète, avec le contenu, le format et les valeurs de chaque champ, est
+dans [`champs.md`](champs.md) : à donner tel quel à un agent IA qui lit GoHighLevel
+sans accès à ScaleAIsy. `connexion_ghl` la renvoie aussi (`champs`).
 
 **Moment de l’envoi** : si le tunnel a un calendrier, le contact part dès
 l’ouverture du calendrier, analysé, pour que tout soit prêt avant le RDV ; il est
