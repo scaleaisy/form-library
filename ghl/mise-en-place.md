@@ -16,8 +16,12 @@ avec le MCP officiel HighLevel.
   uniquement dans GoHighLevel. ScaleAIsy envoie toujours le même tag et les mêmes
   champs.
 - Si une création est refusée (fonction non ouverte sur ce sous-compte, droit
-  manquant), ne contourne pas : donne à la personne la recette pas à pas pour le
-  builder GoHighLevel, avec les mêmes noms.
+  manquant), ne contourne pas. Propose d’abord le **snapshot ScaleAIsy** (lien
+  `snapshot` renvoyé par `connexion_ghl`, aussi disponible dans ScaleAIsy, menu
+  Compte) : la personne l’importe dans son sous-compte, puis n’active que les
+  workflows de la **connexion API** (ceux de l’autre mode d’envoi restent
+  désactivés, sinon les contacts seraient traités deux fois). À défaut, donne la
+  recette pas à pas pour le builder GoHighLevel, avec les mêmes noms.
 - Ne touche pas au formulaire ni aux réponses de test : la personne teste avec un
   vrai tunnel en mode test.
 
