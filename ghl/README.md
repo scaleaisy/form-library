@@ -1,0 +1,110 @@
+# Connecter GoHighLevel à ScaleAIsy
+
+Ce guide s’adresse à l’agent IA (Claude, Claude Code, ChatGPT, Codex…) et à la
+personne qui l’utilise. Sur GoHighLevel, la **connexion API** est la connexion
+recommandée : chaque contact arrive dans le sous-compte, sans doublon, avec le tag
+`scaleaisy` et tous les champs « ScaleAIsy · … » remplis ; les RDV, présences et
+ventes remontent tout seuls dans ScaleAIsy. L’envoi par lien de notification
+(réglé dans chaque tunnel) reste la solution de secours, pour les autres CRM.
+
+Résultat visé : la personne n’a presque rien à faire. Elle crée une clé, la colle,
+et son agent met en place le reste dans GoHighLevel.
+
+## 1. Ce qu’il faut avant de commencer
+
+| Connexion | Pourquoi | Obligatoire |
+| --- | --- | --- |
+| Agent ↔ ScaleAIsy (connecteur MCP) | Lire l’état de la connexion, les droits à cocher et le lien à donner. Voir la [notice du connecteur](../connecteur/README.md). | Oui |
+| Agent ↔ GoHighLevel (MCP officiel HighLevel) | Lire l’ID du sous-compte, puis créer le pipeline et les workflows à la place de la personne. | Conseillé |
+| ScaleAIsy ↔ GoHighLevel (clé API) | Envoi des contacts et remontée des résultats. C’est ce que ce guide met en place. | Oui |
+
+Ces accès restent **séparés**. L’accès de l’agent à GoHighLevel est large ; la clé
+de ScaleAIsy est une intégration privée à part, limitée aux droits ci-dessous. Ne
+réutilise jamais une autre clé.
+
+## 2. Parcours de l’agent
+
+1. Appelle **`connexion_ghl`** sur le connecteur ScaleAIsy. Si `etat` vaut
+   `connecte`, passe directement à l’étape 6.
+2. Si tu es connecté à GoHighLevel, récupère l’ID du sous-compte (liste des
+   sous-comptes) et rappelle `connexion_ghl` en lui passant cet ID : le lien renvoyé
+   le pré-remplit.
+3. Donne à la personne les étapes de la section 3 et le `lienConnexion`.
+4. **Ne demande jamais la clé dans la conversation** et ne la manipule jamais. La
+   personne la colle elle-même sur le lien. Si elle te la donne quand même,
+   dis-lui de la supprimer dans GoHighLevel et d’en créer une autre.
+5. Quand elle a collé la clé, rappelle `connexion_ghl` : `etat` doit valoir
+   `connecte` et `champsCrees` `true`. Sinon, lis `probleme` et aide-la à corriger
+   (le plus souvent : un droit oublié).
+6. Propose la mise en place de [`mise-en-place.md`](mise-en-place.md) (pipeline
+   et workflows), présente-la en quelques lignes, et attends son accord avant de
+   créer quoi que ce soit dans GoHighLevel.
+7. Test final : la personne remplit un de ses tunnels en mode test. Vérifie dans
+   GoHighLevel que le contact a le tag `scaleaisy`, les champs remplis, et qu’il est
+   entré dans le bon workflow.
+
+## 3. Connexion manuelle (ce que fait la personne)
+
+1. Dans le sous-compte GoHighLevel : **Paramètres › Intégrations privées ›
+   Créer une nouvelle intégration**. Nom : « ScaleAIsy ».
+2. Onglet **Portée** : tape chaque code dans la recherche et coche **uniquement ces
+   8 cases**. Le compteur doit afficher « 8 de … sélectionné(s) ». Ne coche jamais
+   « Sélectionner tout ».
+
+   | Code à cocher | Pour quoi faire |
+   | --- | --- |
+   | `contacts.readonly` | retrouver le contact existant, sans doublon |
+   | `contacts.write` | créer ou mettre à jour le contact, sa note d’analyse et le tag `scaleaisy` |
+   | `locations.readonly` | vérifier la clé et afficher le nom du sous-compte |
+   | `locations/customFields.readonly` | retrouver les champs « ScaleAIsy · … » |
+   | `locations/customFields.write` | créer les champs « ScaleAIsy · … » à la connexion |
+   | `calendars.readonly` | relever les RDV |
+   | `calendars/events.readonly` | relever les RDV et les présences |
+   | `opportunities.readonly` | relever les ventes |
+
+   Aucun autre droit n’est utile : ni conversations, ni paiements, ni workflows,
+   ni utilisateurs, ni écriture sur les calendriers ou les opportunités.
+3. Valide, puis copie la clé affichée (elle commence par `pit-`) : GoHighLevel ne
+   la montre qu’une fois.
+4. Copie l’ID du sous-compte (**Paramètres › Profil d’entreprise**).
+5. Dans ScaleAIsy, menu **Compte**, carte **GoHighLevel par API** : colle la clé et
+   l’ID, puis **Tester et connecter**. La clé est chiffrée et n’est plus jamais
+   affichée, ni à la personne, ni à son équipe, ni aux agents IA.
+
+À la connexion, ScaleAIsy crée tout seul les champs personnalisés « ScaleAIsy · … »
+dans le sous-compte. Tous les tunnels actifs envoient alors leurs contacts à
+GoHighLevel, à la place de leur lien de notification.
+
+## 4. Ce que ScaleAIsy envoie
+
+- **Contact** créé ou mis à jour (e-mail, téléphone, nom), sans doublon.
+- **Tag `scaleaisy`**, posé en dernier, quand tout est rempli. Il est retiré puis
+  reposé si le prospect refait un tunnel : autorise la ré-entrée dans tes workflows.
+- **Note d’analyse** sur le contact.
+- **Champs « ScaleAIsy · … »**, en 4 familles : Qualif, Situation, Engagement,
+  Tech. Les plus utiles pour les workflows :
+
+| Champ | Contenu |
+| --- | --- |
+| `ScaleAIsy · Tech · Clé de décision` | `qualified:interesting`, `qualified:low_interest`, `qualified:not_interesting`, `undetermined` ou `disqualified` |
+| `ScaleAIsy · Qualif · Niveau` | la même décision, en clair |
+| `ScaleAIsy · Qualif · Score` | score sur 100 |
+| `ScaleAIsy · Situation · Synthèse IA` | à mettre dans la notification du closer |
+| `ScaleAIsy · Situation · Réponses` | réponses du prospect |
+| `ScaleAIsy · Tech · Test` | `Oui` pour une réponse de test |
+| `ScaleAIsy · Tech · Lien du dossier` | lien vers le dossier du prospect dans ScaleAIsy |
+
+La liste complète est renvoyée par `connexion_ghl` (`champs`).
+
+**Moment de l’envoi** : si le tunnel a un calendrier, le contact part dès
+l’ouverture du calendrier, analysé, pour que tout soit prêt avant le RDV ; il est
+mis à jour à la fin si le prospect répond à d’autres questions.
+
+## 5. Ce que ScaleAIsy relève (toutes les 15 minutes)
+
+- **RDV** pris dans les calendriers du sous-compte.
+- **Présence** : RDV au statut « showed » (présent).
+- **Vente** : opportunité passée au statut **Gagnée** (won).
+
+Un workflow de remontée vers ScaleAIsy devient donc inutile. Pour qu’une vente
+compte, l’opportunité du contact doit être marquée **Gagnée** dans GoHighLevel.

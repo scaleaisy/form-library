@@ -79,6 +79,14 @@ et précis donnent une qualification juste ; une phrase courte ne suffit pas.
   Sans `pilot`, le tunnel arrive « À classer » : l’utilisateur peut aussi les régler
   ensuite avec le bouton **Pilotage** du tunnel.
 
+## Connecter GoHighLevel
+
+Si l’utilisateur travaille avec GoHighLevel, la connexion API est la connexion
+recommandée. Suis [`ghl/README.md`](ghl/README.md) (droits minimaux à cocher,
+lien où l’utilisateur colle sa clé, jamais dans la conversation), puis, si tu es
+aussi connecté à GoHighLevel, [`ghl/mise-en-place.md`](ghl/mise-en-place.md) pour
+créer le pipeline et les workflows.
+
 ## Langue
 
 Écris les textes dans la langue du public visé (`language` : `fr`, `en`, `es`

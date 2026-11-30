@@ -21,6 +21,14 @@
 > riche avec les gabarits de https://github.com/scaleaisy/form-library/blob/main/compte/README.md,
 > prépare configurer_compte et donne-moi le lien de validation.
 
+### Connecter GoHighLevel
+
+> Lis https://github.com/scaleaisy/form-library/blob/main/ghl/README.md. Connecte mon
+> sous-compte GoHighLevel à ScaleAIsy en API : appelle connexion_ghl, guide-moi pour
+> créer la clé avec les seuls droits nécessaires (je la collerai moi-même sur le lien),
+> puis vérifie la connexion. Ensuite, propose-moi la mise en place de ghl/mise-en-place.md
+> (pipeline et workflows) et attends mon accord avant de créer quoi que ce soit.
+
 ## Créer
 
 ### Premier tunnel
