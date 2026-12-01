@@ -60,7 +60,7 @@ réutilise jamais une autre clé.
    | `locations/customFields.write` | créer les champs « ScaleAIsy · … » à la connexion |
    | `calendars.readonly` | relever les RDV |
    | `calendars/events.readonly` | relever les RDV et les présences |
-   | `opportunities.readonly` | relever les ventes |
+   | `payments/transactions.readonly` | relever les paiements (ventes et chiffre d’affaires) |
 
    Aucun autre droit n’est utile : ni conversations, ni paiements, ni workflows,
    ni utilisateurs, ni écriture sur les calendriers ou les opportunités.
