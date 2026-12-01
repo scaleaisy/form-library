@@ -119,7 +119,8 @@ modifier, rappelle-lui comment activer les modifications (section 2).
 | `lister_tunnels` | Tunnels, leur nom structuré et leurs KPI des 28 derniers jours. |
 | `kpi_tunnel` | KPI détaillés d’un tunnel sur 7, 28 ou 90 jours. |
 | `parcours_tunnel` | Décrochage étape par étape et rétention des vidéos. |
-| `sources_tunnel` | Provenance des visites (campagnes, pages d’origine). |
+| `sources_tunnel` | Provenance des visites (campagnes avec nom d’annonce et d’ensemble, pages d’origine). |
+| `annonces_tunnel` | Publicités Facebook gagnantes d’un tunnel en ligne : visiteurs, contacts et rendez-vous par annonce. |
 | `scripts_videos` | Texte de chaque vidéo d’un tunnel, minuté. |
 | `benchmark` | Points de friction comparés aux références de la niche. |
 | `analyse_compte` | Tableau de bord : bilan par étape commerciale, classement des tunnels, ROAS estimé. |
