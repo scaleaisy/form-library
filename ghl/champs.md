@@ -11,7 +11,7 @@ par écrit, par choix ou à la voix, une IA analyse ses réponses, puis le résu
 envoyé dans GoHighLevel. Pour chaque prospect, ScaleAIsy :
 
 1. crée ou met à jour le **contact** (sans doublon, rapproché par e-mail ou téléphone) ;
-2. remplit **58 champs personnalisés** dont le nom commence par `ScaleAIsy · …` ;
+2. remplit **60 champs personnalisés** dont le nom commence par `ScaleAIsy · …` ;
 3. écrit une **note d’analyse** sur le contact ;
 4. pose le **tag `scaleaisy`**, en dernier, quand tout est rempli.
 
@@ -67,7 +67,7 @@ Un contact sans e-mail ni téléphone n’est jamais envoyé.
 | Tag | `scaleaisy` (toujours le même, en minuscules) |
 | Note | titre « ScaleAIsy · nom du tunnel · date », ligne « Qualification : niveau · score X/100 », puis la synthèse IA, les questions et réponses, et le lien du dossier. Une note par réponse, mise à jour à chaque analyse. |
 
-## 5. Les 58 champs
+## 5. Les 60 champs
 
 Légende de la rubrique **Collecte** :
 
@@ -106,6 +106,8 @@ Légende de la rubrique **Collecte** :
 | --- | --- | --- | --- | --- |
 | `ScaleAIsy · Situation · Synthèse IA` | LARGE_TEXT | Synthèse complète mise en forme, en sections numérotées (1. Contact, 2. Qualification, 3. Parcours, …), prête à être insérée dans la notification du closer. | IA | pas d’analyse IA |
 | `ScaleAIsy · Situation · Réponses` | LARGE_TEXT | Toutes les questions du tunnel et les réponses du prospect, en texte lisible (réponses vocales transcrites). Commence par l’accueil vidéo s’il y en a un. | Formulaire | jamais vide en pratique |
+| `ScaleAIsy · Situation · Réponses qualification` | LARGE_TEXT | Seulement les questions posées hors de la vidéo de vente (les questions de qualification), avec les réponses du prospect, numérotées dans l’ordre du tunnel. Commence par l’accueil vidéo s’il y en a un. À placer en premier dans une notification. | Formulaire | jamais vide : `Aucune question hors de la VSL.` si toutes les questions sont dans la vidéo |
+| `ScaleAIsy · Situation · Réponses VSL` | LARGE_TEXT | Seulement les questions affichées pendant la vidéo de vente (VSL dynamique) **qui ont reçu une réponse**, précédées d’une ligne `N réponses sur M questions de la VSL`. Les questions sans réponse sont omises. | Formulaire | jamais vide : `Aucune réponse aux M questions de la VSL.` ou `Aucune question posée pendant la VSL.` |
 | `ScaleAIsy · Situation · Synthèse express` | LARGE_TEXT | Résumé en une ou deux phrases. | IA | pas d’analyse IA |
 | `ScaleAIsy · Situation · Situation du prospect` | LARGE_TEXT | Description de sa situation actuelle. | IA | pas d’analyse IA |
 | `ScaleAIsy · Situation · Maturité d’achat` | LARGE_TEXT | `Niveau : faible`, `Niveau : intermediaire` ou `Niveau : avancee`, puis l’explication. | IA | pas d’analyse IA |
