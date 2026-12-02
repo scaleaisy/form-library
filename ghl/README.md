@@ -64,6 +64,11 @@ réutilise jamais une autre clé.
 
    Aucun autre droit n’est utile : ni conversations, ni paiements, ni workflows,
    ni utilisateurs, ni écriture sur les calendriers ou les opportunités.
+
+   **Facultatif** : si le compte publicitaire Meta est connecté à GoHighLevel, coche
+   aussi `adPublishing.readonly` (lecture des rapports publicitaires). ScaleAIsy
+   relève alors le spend réel de chaque pub et affiche le prix du RDV réel au lieu
+   du prix estimé. Sans ce droit, tout marche comme avant.
 3. Valide, puis copie la clé affichée (elle commence par `pit-`) : GoHighLevel ne
    la montre qu’une fois.
 4. Copie l’ID du sous-compte (**Paramètres › Profil d’entreprise**).

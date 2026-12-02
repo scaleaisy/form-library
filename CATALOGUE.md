@@ -25,6 +25,7 @@
 - **Écran d’accueil** [spec] (`intro`) : Titre et sous-titre affichés avant la première étape.
 - **Position du contact** [spec] (`contact.position`) : Coordonnées demandées avant ou après les questions.
 - **Logique conditionnelle** [spec] (`questions[].routes`) : Selon le choix, le prospect passe à une question plus loin ou termine les questions. Une destination par défaut est obligatoire.
+- **Question conditionnelle** [spec] (`questions[].showIf`) : La question s’affiche seulement si une question à choix ou à échelle placée avant a reçu l’une des réponses indiquées (clés de choix ou de plages). Sinon, elle est sautée : jamais obligatoire, hors analyse IA. Exemple : { "question": "budget", "answers": ["pas-d-investissement"] }.
 - **Fins retenu / non retenu** [spec] (`endings`) : Deux écrans de fin distincts, avec titre, texte et bouton.
 - **Agenda en fin de parcours** [spec] (`endings.qualified.calendarUrl`) : Les prospects retenus accèdent à votre agenda externe.
 - **Étapes vidéo** [builder] : Vidéos de la Vidéothèque intercalées dans le parcours, avec bouton d’action et fenêtre de relance à la pause.

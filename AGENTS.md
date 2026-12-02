@@ -59,6 +59,10 @@ et précis donnent une qualification juste ; une phrase courte ne suffit pas.
 - **Logique conditionnelle** : sur une question à choix unique, `routes` envoie un
   choix vers une question **placée plus loin** ou vers `"end"`. Ajoute toujours
   `defaultNext`.
+- **Question conditionnelle** : `showIf` affiche une question seulement si une
+  question à choix ou à échelle **placée avant** a reçu une réponse précise
+  (clé de choix ou de plage), par exemple une relance écrite pour qui ne veut pas
+  investir. Sinon elle est sautée. Une seule condition par question.
 - **Contact** : avant les questions pour capter un maximum de prospects, après
   pour un parcours plus engageant.
 - **Fins** : soigne les deux. La fin « non retenu » doit rester bienveillante et
