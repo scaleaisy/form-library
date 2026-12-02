@@ -90,7 +90,9 @@ GoHighLevel, à la place de leur lien de notification.
 | `ScaleAIsy · Qualif · Niveau` | la même décision, en clair |
 | `ScaleAIsy · Qualif · Score` | score sur 100 |
 | `ScaleAIsy · Situation · Synthèse IA` | à mettre dans la notification du closer |
-| `ScaleAIsy · Situation · Réponses` | réponses du prospect |
+| `ScaleAIsy · Situation · Réponses` | toutes les questions et réponses du prospect |
+| `ScaleAIsy · Situation · Réponses qualification` | questions hors vidéo seulement, à mettre en premier |
+| `ScaleAIsy · Situation · Réponses VSL` | questions de la VSL qui ont reçu une réponse |
 | `ScaleAIsy · Tech · Test` | `Oui` pour une réponse de test |
 | `ScaleAIsy · Tech · Lien du dossier` | lien vers le dossier du prospect dans ScaleAIsy |
 
