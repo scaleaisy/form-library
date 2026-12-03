@@ -260,6 +260,27 @@
                 "default": true,
                 "type": "boolean"
               },
+              "showIf": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answers": {
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answers"
+                ],
+                "additionalProperties": false
+              },
               "type": {
                 "type": "string",
                 "const": "voice"
@@ -320,6 +341,27 @@
                 "default": true,
                 "type": "boolean"
               },
+              "showIf": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answers": {
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answers"
+                ],
+                "additionalProperties": false
+              },
               "type": {
                 "type": "string",
                 "const": "text"
@@ -373,6 +415,27 @@
               "required": {
                 "default": true,
                 "type": "boolean"
+              },
+              "showIf": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answers": {
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answers"
+                ],
+                "additionalProperties": false
               },
               "type": {
                 "type": "string",
@@ -457,6 +520,27 @@
               "required": {
                 "default": true,
                 "type": "boolean"
+              },
+              "showIf": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "answers": {
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "answers"
+                ],
+                "additionalProperties": false
               },
               "type": {
                 "type": "string",

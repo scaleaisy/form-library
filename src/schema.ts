@@ -78,11 +78,21 @@ const aiAnalysis = z.strictObject({
   eliminatory: z.boolean().default(false),
 })
 
+/** Question conditionnelle : affichée seulement si une question à choix ou à échelle placée avant a reçu l’une de ces réponses. */
+const showIf = z.strictObject({
+  /** Clé de la question source (à choix ou à échelle, placée avant). */
+  question: z.string(),
+  /** Clés des choix, ou des plages d’une échelle, qui affichent la question. */
+  answers: z.array(z.string()).min(1, 'Indiquez au moins une réponse qui affiche la question.').max(20),
+}).optional()
+
 const questionBase = {
   key: key('La clé de la question'),
   text: text(3_000),
   help: optionalText(1_200),
   required: z.boolean().default(true),
+  /** Sinon, la question est sautée (jamais obligatoire, hors analyse IA). */
+  showIf,
 }
 
 const voiceQuestion = z.strictObject({
@@ -218,6 +228,20 @@ export const formSpecSchema = z.strictObject({
 
   const positionOf = new Map(spec.questions.map((item, index) => [item.key, index]))
   spec.questions.forEach((item, index) => {
+    if (item.showIf) {
+      const sourceIndex = positionOf.get(item.showIf.question)
+      const source = sourceIndex === undefined ? undefined : spec.questions[sourceIndex]
+      if (!source) ctx.addIssue({ code: 'custom', path: ['questions', index, 'showIf', 'question'], message: `La question « ${item.showIf.question} » n’existe pas.` })
+      else if (sourceIndex! >= index) ctx.addIssue({ code: 'custom', path: ['questions', index, 'showIf', 'question'], message: 'La condition doit porter sur une question placée avant.' })
+      else if (source.type !== 'choice' && source.type !== 'scale') ctx.addIssue({ code: 'custom', path: ['questions', index, 'showIf', 'question'], message: 'La condition doit porter sur une question à choix ou à échelle.' })
+      else {
+        const available = new Set(source.type === 'choice' ? source.options.map(option => option.key) : source.ranges.map(range => range.key))
+        item.showIf.answers.forEach((answer, answerIndex) => {
+          if (!available.has(answer)) ctx.addIssue({ code: 'custom', path: ['questions', index, 'showIf', 'answers', answerIndex], message: `La réponse « ${answer} » n’existe pas dans la question « ${source.key} ».` })
+        })
+      }
+    }
+
     if ((item.type === 'voice' || item.type === 'text') && item.ai?.eliminatory && !item.ai.disqualifyingAnswer) {
       ctx.addIssue({ code: 'custom', path: ['questions', index, 'ai', 'disqualifyingAnswer'], message: 'Décrivez la réponse disqualifiante d’une question éliminatoire.' })
     }
