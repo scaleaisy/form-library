@@ -72,8 +72,8 @@
 
 ### Ranger mes brouillons
 
-> Liste mes tunnels. Propose-moi les brouillons à archiver et attends mon accord avant
-> d’utiliser archiver_tunnels.
+> Liste mes tunnels. Propose-moi les brouillons à archiver (pas les tunnels désactivés,
+> sauf si je les nomme) et attends mon accord avant d’utiliser archiver_tunnels.
 
 ### Ce que tu as modifié
 
