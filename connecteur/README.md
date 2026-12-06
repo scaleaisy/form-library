@@ -92,7 +92,7 @@ Seuls Claude, ChatGPT et les agents qui tournent sur l’ordinateur de l’utili
    restantes aujourd’hui.
 3. `options_compte` : identité, panier moyen, taux de closing, niche, contexte de
    qualification. Signale ce qui est vide ou trop court.
-4. `lister_tunnels` : tunnels en ligne, brouillons, archivés, et leurs chiffres.
+4. `lister_tunnels` : tunnels en ligne, désactivés, brouillons, archivés, et leurs chiffres.
 5. `analyse_compte` : bilan des quatre dernières semaines.
 
 **Espace pro**
@@ -142,10 +142,20 @@ outil prend alors `compte_client`.
 | `creer_tunnel` | Crée un tunnel en brouillon, avec son nom structuré si `pilot` le donne. | Directe |
 | `modifier_tunnel` | Modifie un brouillon et le nom structuré. Tunnel en ligne : seulement sur demande, son brouillon. | Directe (brouillon), aperçu + lien (en ligne) |
 | `publier_tunnel` | Espace pro : met en ligne le brouillon d’un tunnel, seulement sur demande. | Aperçu + lien |
-| `archiver_tunnels` | Range des brouillons dans « Archivé ». | Directe |
+| `archiver_tunnels` | Range des brouillons dans « Archivé » ; un tunnel désactivé seulement nommément, sur demande. | Directe |
 | `supprimer_tunnels` | Supprime définitivement des tunnels archivés. | Aperçu + lien |
 | `activer_sur_mesure` / `modifier_sur_mesure` | Remise en service du sur mesure (sa première activation se fait dans ScaleAIsy), sites autorisés, clés, suspension. | Aperçu + lien si un accès s’ouvre ou se coupe |
 | `annuler_action` | Annule une modification de moins de 24 heures. | Directe |
+
+Statut d’un tunnel (`statut` de `lister_tunnels` et `lire_tunnel`), comme les onglets de
+ScaleAIsy :
+
+| Statut | Onglet | Sens |
+| --- | --- | --- |
+| `en_ligne` | Actifs | Publié et accessible. |
+| `desactive` | Désactivés | Publié au moins une fois, puis retiré (choix du moment). Une modification passe par la validation, comme un tunnel en ligne. |
+| `brouillon` | Brouillons | Jamais publié, en construction. |
+| `archive` | Archivés | Rangé ; seul statut supprimable. |
 
 Ce que l’agent ne fait jamais : archiver ou supprimer un tunnel en ligne. Sur son
 propre compte, l’utilisateur publie dans le builder ; dans l’espace pro, l’agent peut
