@@ -62,8 +62,8 @@ réutilise jamais une autre clé.
    | `calendars/events.readonly` | relever les RDV et les présences |
    | `payments/transactions.readonly` | relever les paiements (ventes et chiffre d’affaires) |
 
-   Aucun autre droit n’est utile : ni conversations, ni paiements, ni workflows,
-   ni utilisateurs, ni écriture sur les calendriers ou les opportunités.
+   Aucun autre droit n’est utile : ni conversations, ni écriture sur les paiements,
+   ni workflows, ni utilisateurs, ni écriture sur les calendriers ou les opportunités.
 
    **Facultatif** : si le compte publicitaire Meta est connecté à GoHighLevel, coche
    aussi `adPublishing.readonly` (lecture des rapports publicitaires). ScaleAIsy
@@ -113,7 +113,11 @@ mis à jour à la fin si le prospect répond à d’autres questions.
 
 - **RDV** pris dans les calendriers du sous-compte.
 - **Présence** : RDV au statut « showed » (présent).
-- **Vente** : opportunité passée au statut **Gagnée** (won).
+- **Vente** : **premier paiement réussi** du contact dans GoHighLevel (Paiements ›
+  Transactions), après sa réponse au tunnel. Montant et remboursements suivent les
+  transactions.
 
-Un workflow de remontée vers ScaleAIsy devient donc inutile. Pour qu’une vente
-compte, l’opportunité du contact doit être marquée **Gagnée** dans GoHighLevel.
+Un workflow de remontée vers ScaleAIsy devient donc inutile. Les opportunités ne
+sont pas lues : une opportunité marquée **Gagnée** ne compte pas comme vente. Si
+la personne encaisse hors de GoHighLevel (paiement direct, virement…), ses ventes
+n’apparaîtront pas dans ScaleAIsy par ce relevé : dis-le lui.
