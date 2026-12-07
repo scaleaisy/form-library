@@ -72,10 +72,13 @@ Seuls Claude, ChatGPT et les agents qui tournent sur l’ordinateur de l’utili
   modifications ». Sinon, activez-les plus tard dans *Paramètres › Connecteurs IA*.
 - **Espace pro (agence)** : seul le propriétaire de l’agence peut connecter un
   assistant. Pour les modifications, ouvrez *Espace pro › Connecteurs IA*, acceptez
-  les conditions et cliquez « Activer les modifications ». Elles portent sur tous
-  les comptes clients de l’agence (créés, rattachés ou accompagnés) : réglages,
-  tunnels, mise en ligne et sur mesure. La suppression d’un compte reste réservée à
-  son titulaire.
+  les conditions et cliquez « Activer les modifications ». Ce qu’elles permettent :
+  - tunnels, mise en ligne et sur mesure sur les comptes clients modifiables ;
+  - réglages du compte et suppression définitive de tunnels **seulement sur les
+    comptes créés par l’agence** ;
+  - un compte **accompagné** n’est modifiable que si son titulaire l’a autorisé
+    (champ `modifiable` de `lister_mes_clients`) ;
+  - la suppression d’un compte reste réservée à son titulaire.
 - Une **nouvelle connexion** (ou un autre assistant) repart en lecture seule :
   réactivez les modifications, puis **ouvrez une nouvelle conversation** pour que
   l’agent voie ses nouveaux outils.
@@ -156,6 +159,7 @@ ScaleAIsy :
 | `desactive` | Désactivés | Publié au moins une fois, puis retiré (choix du moment). Une modification passe par la validation, comme un tunnel en ligne. |
 | `brouillon` | Brouillons | Jamais publié, en construction. |
 | `archive` | Archivés | Rangé ; seul statut supprimable. |
+| `hors_ligne` | Actifs | `lister_tunnels` seulement : publié, mais non servi aux prospects (essai terminé, paiement en échec ou aucun forfait). Le motif et le lien à donner sont dans `horsLigne`. |
 
 Ce que l’agent ne fait jamais : archiver ou supprimer un tunnel en ligne. Sur son
 propre compte, l’utilisateur publie dans le builder ; dans l’espace pro, l’agent peut
@@ -191,6 +195,14 @@ Un tunnel créé sans `pilot` arrive « À classer » : rappelez-le à l’utili
   l’agent est aussi connecté à GoHighLevel, il guide la connexion puis crée le
   pipeline et les workflows : suivre [`ghl/README.md`](../ghl/README.md). La clé
   n’est jamais donnée à l’agent.
+
+### Deux refus fréquents
+
+- **« Le titulaire du compte doit lire et accepter les conditions »** : de nouvelles
+  conditions ont été publiées. Donnez à l’utilisateur le lien renvoyé ; il les valide
+  dans ScaleAIsy, puis l’agent reprend.
+- **ChatGPT ne propose pas d’ajouter le connecteur** : les connecteurs personnalisés
+  demandent d’activer le mode développeur dans les paramètres de ChatGPT.
 
 ## 5. Par quoi commencer
 
