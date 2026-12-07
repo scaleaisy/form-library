@@ -119,5 +119,5 @@ mis à jour à la fin si le prospect répond à d’autres questions.
 
 Un workflow de remontée vers ScaleAIsy devient donc inutile. Les opportunités ne
 sont pas lues : une opportunité marquée **Gagnée** ne compte pas comme vente. Si
-la personne encaisse hors de GoHighLevel (Stripe direct, virement…), ses ventes
+la personne encaisse hors de GoHighLevel (paiement direct, virement…), ses ventes
 n’apparaîtront pas dans ScaleAIsy par ce relevé : dis-le lui.
