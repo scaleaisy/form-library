@@ -37,8 +37,10 @@ avec le MCP officiel HighLevel.
 | 6 | Écarté | workflow d’aiguillage (`qualified:not_interesting`, `disqualified`) |
 
 Gagné et Perdu ne sont pas des étapes : ce sont les **statuts** de
-l’opportunité. Une vente ne remonte dans ScaleAIsy que si l’opportunité passe au
-statut **Gagnée**.
+l’opportunité. Ils servent au suivi de l’équipe, pas à ScaleAIsy : une vente y
+remonte au **premier paiement réussi** du contact dans GoHighLevel (Paiements ›
+Transactions). Une opportunité marquée Gagnée sans paiement dans GoHighLevel ne
+compte pas.
 
 Valeur de l’opportunité : le panier moyen de la personne (demande-le, ou lis-le
 dans son compte ScaleAIsy avec le connecteur).
