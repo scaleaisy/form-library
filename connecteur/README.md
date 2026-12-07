@@ -128,6 +128,7 @@ modifier, rappelle-lui comment activer les modifications (section 2).
 | `lire_tunnel` | Contenu d’un tunnel au format ScaleAIsy. |
 | `format_tunnel` | Tout ce que permet le builder : à lire avant de concevoir un tunnel. |
 | `etat_sur_mesure` | Étape d’un tunnel sur mesure et prochaine action. |
+| `videotheque` | Vidéos de la Vidéothèque (nom, dossier, hébergement, tunnels qui les utilisent, script), dossiers et place restante selon le forfait. |
 | `connexion_ghl` | Compte ScaleAIsy : état de la connexion GoHighLevel par API, droits exacts à cocher, lien où l’utilisateur colle sa clé. Guide : [`ghl/`](../ghl/README.md). |
 | `historique_actions` | Dernières modifications faites par l’agent et leur statut (espace pro : seulement les modifications faites par l’agence). |
 
@@ -145,6 +146,7 @@ outil prend alors `compte_client`.
 | `archiver_tunnels` | Range des brouillons dans « Archivé » ; un tunnel désactivé seulement nommément, sur demande. | Directe |
 | `supprimer_tunnels` | Supprime définitivement des tunnels archivés. | Aperçu + lien |
 | `activer_sur_mesure` / `modifier_sur_mesure` | Remise en service du sur mesure (sa première activation se fait dans ScaleAIsy), sites autorisés, clés, suspension. | Aperçu + lien si un accès s’ouvre ou se coupe |
+| `ajouter_videos` | Ajoute jusqu’à 10 vidéos à la Vidéothèque par leur lien direct `.mp4` (pas YouTube, Vimeo ni Google Drive), avec un nom et au besoin un dossier. Plafond du forfait : 25 vidéos au 97 €, 50 au 297 € et au 497 €. Espace pro : compte accompagné seulement si son titulaire l’autorise. | Directe |
 | `annuler_action` | Annule une modification de moins de 24 heures. | Directe |
 
 Statut d’un tunnel (`statut` de `lister_tunnels` et `lire_tunnel`), comme les onglets de
@@ -164,9 +166,14 @@ s’annule pendant 24 heures (sauf une mise en ligne et une suppression définit
 dans *Connecteurs IA*. La création d’un tunnel ne s’annule que si son brouillon n’a
 été ni modifié, ni publié, et n’a reçu aucune réponse.
 
+Vidéos : l’agent les ajoute à la Vidéothèque du compte avec `ajouter_videos`
+(lire `videotheque` avant, pour la place restante et les doublons) ; l’utilisateur
+les choisit ensuite dans le builder. L’ajout s’annule pendant 24 heures tant
+qu’aucun tunnel publié n’utilise la vidéo.
+
 Ce que le connecteur ne crée ni ne modifie : les tunnels VSL (classique, dynamique
-ou adaptative), qui se construisent dans le builder, et les vidéos, qui s’ajoutent à
-la Vidéothèque du compte puis se choisissent dans le builder.
+ou adaptative), qui se construisent dans le builder, et la place des vidéos dans un
+tunnel, qui se choisit dans le builder.
 
 ### Nom d’un tunnel
 
