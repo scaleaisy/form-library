@@ -72,10 +72,14 @@ Seuls Claude, ChatGPT et les agents qui tournent sur l’ordinateur de l’utili
   modifications ». Sinon, activez-les plus tard dans *Paramètres › Connecteurs IA*.
 - **Espace pro (agence)** : seul le propriétaire de l’agence peut connecter un
   assistant. Pour les modifications, ouvrez *Espace pro › Connecteurs IA*, acceptez
-  les conditions et cliquez « Activer les modifications ». Elles portent sur tous
-  les comptes clients de l’agence (créés, rattachés ou accompagnés) : réglages,
-  tunnels, mise en ligne et sur mesure. La suppression d’un compte reste réservée à
-  son titulaire.
+  les conditions et cliquez « Activer les modifications ». Ce qu’elles permettent :
+  - tunnels, mise en ligne, sur mesure et ajout de vidéos à la Vidéothèque sur les
+    comptes clients modifiables ;
+  - réglages du compte et suppression définitive de tunnels **seulement sur les
+    comptes créés par l’agence** ;
+  - un compte **accompagné** n’est modifiable que si son titulaire l’a autorisé
+    (champ `modifiable` de `lister_mes_clients`) ;
+  - la suppression d’un compte reste réservée à son titulaire.
 - Une **nouvelle connexion** (ou un autre assistant) repart en lecture seule :
   réactivez les modifications, puis **ouvrez une nouvelle conversation** pour que
   l’agent voie ses nouveaux outils.
@@ -128,6 +132,7 @@ modifier, rappelle-lui comment activer les modifications (section 2).
 | `lire_tunnel` | Contenu d’un tunnel au format ScaleAIsy. |
 | `format_tunnel` | Tout ce que permet le builder : à lire avant de concevoir un tunnel. |
 | `etat_sur_mesure` | Étape d’un tunnel sur mesure et prochaine action. |
+| `videotheque` | Vidéos de la Vidéothèque (nom, dossier, hébergement, tunnels qui les utilisent, script), dossiers et place restante selon le forfait. |
 | `connexion_ghl` | Compte ScaleAIsy : état de la connexion GoHighLevel par API, droits exacts à cocher, lien où l’utilisateur colle sa clé. Guide : [`ghl/`](../ghl/README.md). |
 | `historique_actions` | Dernières modifications faites par l’agent et leur statut (espace pro : seulement les modifications faites par l’agence). |
 
@@ -145,6 +150,7 @@ outil prend alors `compte_client`.
 | `archiver_tunnels` | Range des brouillons dans « Archivé » ; un tunnel désactivé seulement nommément, sur demande. | Directe |
 | `supprimer_tunnels` | Supprime définitivement des tunnels archivés. | Aperçu + lien |
 | `activer_sur_mesure` / `modifier_sur_mesure` | Remise en service du sur mesure (sa première activation se fait dans ScaleAIsy), sites autorisés, clés, suspension. | Aperçu + lien si un accès s’ouvre ou se coupe |
+| `ajouter_videos` | Ajoute jusqu’à 10 vidéos à la Vidéothèque par leur lien direct `.mp4` (pas YouTube, Vimeo ni Google Drive), avec un nom et au besoin un dossier. Plafond du forfait : 25 vidéos au 97 €, 50 au 297 € et au 497 €. Espace pro : compte accompagné seulement si son titulaire l’autorise. | Directe |
 | `annuler_action` | Annule une modification de moins de 24 heures. | Directe |
 
 Statut d’un tunnel (`statut` de `lister_tunnels` et `lire_tunnel`), comme les onglets de
@@ -156,6 +162,7 @@ ScaleAIsy :
 | `desactive` | Désactivés | Publié au moins une fois, puis retiré (choix du moment). Une modification passe par la validation, comme un tunnel en ligne. |
 | `brouillon` | Brouillons | Jamais publié, en construction. |
 | `archive` | Archivés | Rangé ; seul statut supprimable. |
+| `hors_ligne` | Actifs | `lister_tunnels` seulement : publié, mais non servi aux prospects (essai terminé, paiement en échec ou aucun forfait). Le motif et le lien à donner sont dans `horsLigne`. |
 
 Ce que l’agent ne fait jamais : archiver ou supprimer un tunnel en ligne. Sur son
 propre compte, l’utilisateur publie dans le builder ; dans l’espace pro, l’agent peut
@@ -164,9 +171,14 @@ s’annule pendant 24 heures (sauf une mise en ligne et une suppression définit
 dans *Connecteurs IA*. La création d’un tunnel ne s’annule que si son brouillon n’a
 été ni modifié, ni publié, et n’a reçu aucune réponse.
 
+Vidéos : l’agent les ajoute à la Vidéothèque du compte avec `ajouter_videos`
+(lire `videotheque` avant, pour la place restante et les doublons) ; l’utilisateur
+les choisit ensuite dans le builder. L’ajout s’annule pendant 24 heures tant
+qu’aucun tunnel publié n’utilise la vidéo.
+
 Ce que le connecteur ne crée ni ne modifie : les tunnels VSL (classique, dynamique
-ou adaptative), qui se construisent dans le builder, et les vidéos, qui s’ajoutent à
-la Vidéothèque du compte puis se choisissent dans le builder.
+ou adaptative), qui se construisent dans le builder, et la place des vidéos dans un
+tunnel, qui se choisit dans le builder.
 
 ### Nom d’un tunnel
 
@@ -191,6 +203,14 @@ Un tunnel créé sans `pilot` arrive « À classer » : rappelez-le à l’utili
   l’agent est aussi connecté à GoHighLevel, il guide la connexion puis crée le
   pipeline et les workflows : suivre [`ghl/README.md`](../ghl/README.md). La clé
   n’est jamais donnée à l’agent.
+
+### Deux refus fréquents
+
+- **« Le titulaire du compte doit lire et accepter les conditions »** : de nouvelles
+  conditions ont été publiées. Donnez à l’utilisateur le lien renvoyé ; il les valide
+  dans ScaleAIsy, puis l’agent reprend.
+- **ChatGPT ne propose pas d’ajouter le connecteur** : les connecteurs personnalisés
+  demandent d’activer le mode développeur dans les paramètres de ChatGPT.
 
 ## 5. Par quoi commencer
 

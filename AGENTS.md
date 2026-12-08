@@ -95,3 +95,8 @@ créer le pipeline et les workflows.
 
 Écris les textes dans la langue du public visé (`language` : `fr`, `en`, `es`
 ou `de`). Vouvoie par défaut en français.
+
+Attention : les textes système du formulaire (boutons, champs de contact,
+consignes du micro, messages d’erreur) restent **en français** pour l’instant,
+quelle que soit la langue choisie. Préviens l’utilisateur avant de créer un
+tunnel en anglais, en espagnol ou en allemand.

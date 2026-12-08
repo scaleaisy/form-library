@@ -45,7 +45,7 @@
 - **Format d’affichage** [spec] (`display.mode`) : Standard (formulaire intégrable dans une page) ou formats vidéo : Intégré et Full Page. Les formats vidéo demandent au moins une vidéo, à choisir dans la Vidéothèque du compte depuis le builder avant publication.
 - **Taille** [spec] (`display.size`) : Petit, moyen ou grand.
 - **Design** [spec] (`design`) : Un thème de la bibliothèque design, éventuellement ajusté couleur par couleur.
-- **Vidéothèque** [builder] : Menu Vidéothèque du compte : chaque vidéo s’y ajoute une fois, puis se choisit dans le builder et se réutilise dans plusieurs tunnels. Le format ne contient aucune vidéo.
+- **Vidéothèque** [builder] : Menu Vidéothèque du compte : chaque vidéo s’y ajoute une fois (dans l’application, ou par le connecteur avec ajouter_videos à partir d’un lien direct .mp4), puis se choisit dans le builder et se réutilise dans plusieurs tunnels. Le format ne contient aucune vidéo.
 - **Logo et marque blanche** [builder] : Logo du compte et retrait de la mention ScaleAIsy selon le forfait.
 
 ### Intégrations

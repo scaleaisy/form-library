@@ -83,7 +83,7 @@ export const FEATURE_CATALOG: FeatureGroup[] = [
       { id: 'display-mode', title: 'Format d’affichage', availability: 'spec', specPath: 'display.mode', description: 'Standard (formulaire intégrable dans une page) ou formats vidéo : Intégré et Full Page. Les formats vidéo demandent au moins une vidéo, à choisir dans la Vidéothèque du compte depuis le builder avant publication.' },
       { id: 'display-size', title: 'Taille', availability: 'spec', specPath: 'display.size', description: 'Petit, moyen ou grand.' },
       { id: 'design', title: 'Design', availability: 'spec', specPath: 'design', description: 'Un thème de la bibliothèque design, éventuellement ajusté couleur par couleur.' },
-      { id: 'video-library', title: 'Vidéothèque', availability: 'builder', description: 'Menu Vidéothèque du compte : chaque vidéo s’y ajoute une fois, puis se choisit dans le builder et se réutilise dans plusieurs tunnels. Le format ne contient aucune vidéo.' },
+      { id: 'video-library', title: 'Vidéothèque', availability: 'builder', description: 'Menu Vidéothèque du compte : chaque vidéo s’y ajoute une fois (dans l’application, ou par le connecteur avec ajouter_videos à partir d’un lien direct .mp4), puis se choisit dans le builder et se réutilise dans plusieurs tunnels. Le format ne contient aucune vidéo.' },
       { id: 'branding', title: 'Logo et marque blanche', availability: 'builder', description: 'Logo du compte et retrait de la mention ScaleAIsy selon le forfait.' },
     ],
   },
