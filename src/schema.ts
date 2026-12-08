@@ -27,7 +27,8 @@ export const FORM_SPEC_TUNNEL_ROLES = ['principal', 'secondaire', 'test'] as con
 export const FORM_SPEC_TUNNEL_STRATEGIES = ['acquisition', 'ventes', 'analyse'] as const
 /** Profils de fin, reliés aux réponses des questions à choix ou à échelle. */
 export const FORM_SPEC_PROFILES = ['A', 'B', 'C', 'D'] as const
-export const FORM_SPEC_PROFILE_DESTINATIONS = ['screen', 'redirect', 'calendar'] as const
+/** screen, redirect, calendar : fin du parcours. continue : écran du résultat (étape « result »), puis le parcours continue. */
+export const FORM_SPEC_PROFILE_DESTINATIONS = ['screen', 'redirect', 'calendar', 'continue'] as const
 export const FORM_SPEC_VIDEO_FORMATS = ['portrait', 'landscape'] as const
 /** Repères de placement d’une étape (`steps[].after`), en plus des clés de questions et d’étapes. */
 export const FORM_SPEC_STEP_START = 'start' as const
@@ -224,7 +225,17 @@ const calendarStep = z.strictObject({
   calendarUrl: httpsUrl,
 })
 
-const step = z.discriminatedUnion('type', [videoStep, calendarStep])
+/**
+ * Écran du résultat personnalisé (profils en destination « continue ») : le prospect voit le résultat de son profil,
+ * puis le parcours continue vers les étapes placées après lui. Une seule par formulaire.
+ */
+const resultStep = z.strictObject({
+  key: key('La clé de l’étape'),
+  type: z.literal('result'),
+  after: z.string().min(1),
+})
+
+const step = z.discriminatedUnion('type', [videoStep, calendarStep, resultStep])
 
 /** Fin propre à un profil : écran, redirection ou agenda. */
 const profileOutcome = z.strictObject({
@@ -238,6 +249,12 @@ const profileOutcome = z.strictObject({
   redirectUrl: httpsUrl.optional(),
   calendarUrl: httpsUrl.optional(),
   calendarButton: calendarButton.optional(),
+  /** Destination « continue » : bouton qui poursuit le parcours après le résultat. */
+  continueButton: z.strictObject({
+    label: text(120).default('Continuer'),
+    /** true : visible dès le début de la vidéo du résultat. */
+    alwaysVisible: z.boolean().default(false),
+  }).optional(),
 })
 
 const profiles = z.strictObject({
@@ -378,6 +395,7 @@ export const formSpecSchema = z.strictObject({
     }
     stepKeys.add(item.key)
     if (item.type === 'video' && item.video.abTestVideoId === item.video.videoId) ctx.addIssue({ code: 'custom', path: ['steps', index, 'video', 'abTestVideoId'], message: 'La vidéo B doit être différente de la vidéo A.' })
+    if (item.type === 'result' && (spec.steps ?? []).findIndex(other => other.type === 'result') !== index) ctx.addIssue({ code: 'custom', path: ['steps', index, 'type'], message: 'Un formulaire contient au plus une étape « result ».' })
     if (item.type === 'video' && item.autoContinue && item.button.delaySeconds) ctx.addIssue({ code: 'custom', path: ['steps', index, 'button', 'delaySeconds'], message: 'Sans bouton (autoContinue), aucun délai de bouton.' })
   })
   const journey = formSpecJourney(spec)
@@ -398,6 +416,22 @@ export const formSpecSchema = z.strictObject({
     if (outcome.destination === 'redirect' && (outcome.video || outcome.button || outcome.title || outcome.subtitle)) ctx.addIssue({ code: 'custom', path, message: 'Une redirection n’affiche ni écran, ni vidéo, ni bouton.' })
     if (outcome.destination === 'calendar' && outcome.button) ctx.addIssue({ code: 'custom', path: [...path, 'button'], message: 'Un profil avec agenda n’a pas de bouton de lien : utilisez calendarButton.' })
     if (outcome.calendarButton && !outcome.video) ctx.addIssue({ code: 'custom', path: [...path, 'calendarButton'], message: 'Le bouton d’agenda s’affiche sous la vidéo d’avant agenda : ajoutez « video ».' })
+    if (outcome.destination === 'continue' && outcome.button) ctx.addIssue({ code: 'custom', path: [...path, 'button'], message: 'Un profil qui continue n’a pas de bouton de lien : utilisez continueButton.' })
+    if (outcome.destination !== 'continue' && outcome.continueButton) ctx.addIssue({ code: 'custom', path: [...path, 'continueButton'], message: 'continueButton demande destination « continue ».' })
+  }
+  const resultIndex = (spec.steps ?? []).findIndex(item => item.type === 'result')
+  const continues = FORM_SPEC_PROFILES.some(name => profilesSpec?.[name]?.destination === 'continue')
+  if (continues && resultIndex < 0) ctx.addIssue({ code: 'custom', path: ['steps'], message: 'Un profil en destination « continue » demande une étape « result » qui place l’écran du résultat dans le parcours.' })
+  if (!continues && resultIndex >= 0) ctx.addIssue({ code: 'custom', path: ['steps', resultIndex], message: 'L’étape « result » demande au moins un profil en destination « continue ».' })
+  if (resultIndex >= 0) {
+    const resultKey = spec.steps![resultIndex].key
+    const profiled = spec.questions.filter(item => (
+      (item.type === 'choice' && item.options.some(option => option.profile))
+      || (item.type === 'scale' && item.ranges.some(range => range.profile))
+    ))
+    if (profiled.some(item => (journeyIndex.get(item.key) ?? -1) > (journeyIndex.get(resultKey) ?? -1))) {
+      ctx.addIssue({ code: 'custom', path: ['steps', resultIndex, 'after'], message: 'Placez l’étape « result » après toutes les questions qui attribuent un profil.' })
+    }
   }
   const qualifiedEnding = spec.endings.qualified
   if (qualifiedEnding?.calendarVideo && !qualifiedEnding.calendarUrl) ctx.addIssue({ code: 'custom', path: ['endings', 'qualified', 'calendarVideo'], message: 'La vidéo d’avant agenda demande un lien d’agenda (calendarUrl).' })
