@@ -226,7 +226,8 @@ const calendarStep = z.strictObject({
   key: key('La clé de l’étape'),
   type: z.literal('calendar'),
   after: z.string().min(1),
-  calendarUrl: httpsUrl,
+  /** Lien de l’agenda (adresse https, jamais de code HTML). Absent : agenda à compléter. */
+  calendarUrl: httpsUrl.optional(),
 })
 
 /**

@@ -868,8 +868,7 @@
             "required": [
               "key",
               "type",
-              "after",
-              "calendarUrl"
+              "after"
             ],
             "additionalProperties": false
           },
