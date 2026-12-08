@@ -95,13 +95,16 @@ const calendarButton = z.strictObject({
 })
 
 const profile = z.enum(FORM_SPEC_PROFILES)
+const profileWeight = z.number().int().min(1, 'Le poids d’un profil va de 1 à 10.').max(10, 'Le poids d’un profil va de 1 à 10.')
 
 const choiceOption = z.strictObject({
   key: key('La clé du choix'),
   label: text(500),
   impact: z.enum(FORM_SPEC_ANSWER_IMPACTS).default('neutral'),
-  /** Profil auquel cette réponse donne un point. */
+  /** Profil auquel cette réponse donne des points. */
   profile: profile.optional(),
+  /** Points donnés au profil (1 à 10, 1 par défaut). Un poids fort fait décider la question ; les autres départagent. */
+  profileWeight: profileWeight.optional(),
 })
 
 const scaleRange = z.strictObject({
@@ -111,6 +114,7 @@ const scaleRange = z.strictObject({
   to: z.number().int().min(0),
   impact: z.enum(FORM_SPEC_ANSWER_IMPACTS).default('neutral'),
   profile: profile.optional(),
+  profileWeight: profileWeight.optional(),
 })
 
 const aiAnalysis = z.strictObject({
@@ -462,6 +466,7 @@ export const formSpecSchema = z.strictObject({
     if (item.type === 'choice') {
       const optionKeys = new Set<string>()
       item.options.forEach((option, optionIndex) => {
+        if (option.profileWeight && !option.profile) ctx.addIssue({ code: 'custom', path: ['questions', index, 'options', optionIndex, 'profileWeight'], message: 'Un poids demande un profil (« profile ») sur ce choix.' })
         if (optionKeys.has(option.key)) ctx.addIssue({ code: 'custom', path: ['questions', index, 'options', optionIndex, 'key'], message: `La clé de choix « ${option.key} » est utilisée plusieurs fois.` })
         optionKeys.add(option.key)
       })
@@ -489,6 +494,7 @@ export const formSpecSchema = z.strictObject({
       const ranges = [...item.ranges].sort((a, b) => a.from - b.from)
       const rangeKeys = new Set<string>()
       item.ranges.forEach((range, rangeIndex) => {
+        if (range.profileWeight && !range.profile) ctx.addIssue({ code: 'custom', path: ['questions', index, 'ranges', rangeIndex, 'profileWeight'], message: 'Un poids demande un profil (« profile ») sur cette plage.' })
         if (rangeKeys.has(range.key)) ctx.addIssue({ code: 'custom', path: ['questions', index, 'ranges', rangeIndex, 'key'], message: `La clé de plage « ${range.key} » est utilisée plusieurs fois.` })
         rangeKeys.add(range.key)
         if (range.to < range.from) ctx.addIssue({ code: 'custom', path: ['questions', index, 'ranges', rangeIndex], message: 'La fin d’une plage doit être supérieure ou égale à son début.' })
