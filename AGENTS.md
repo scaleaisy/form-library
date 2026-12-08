@@ -80,9 +80,13 @@ et précis donnent une qualification juste ; une phrase courte ne suffit pas.
   étape, `{ "alwaysVisible": true, "fromPercent": 0 }` pour un agenda. Pour une
   vidéo après la réservation, mets l’agenda en étape (`"type": "calendar"`) et
   l’étape vidéo juste après. Un test A/B oppose deux vidéos (`abTestVideoId`).
+  Vidéo en 16:9 : ajoute `"format": "landscape"` à côté du `videoId`.
 - **Profils A à D** : relie chaque réponse décisive à un profil (`profile` sur le
   choix) et décris la fin de chaque profil dans `profiles` (écran, redirection
-  ou agenda avec sa vidéo).
+  ou agenda avec sa vidéo). Pour afficher le résultat puis **continuer** le
+  parcours (vidéo avant de réserver, agenda, confirmation), mets les profils en
+  `"destination": "continue"` et place une étape `{ "type": "result" }` avant
+  ces étapes, qui sont communes à tous les profils.
 - **Modifier sans rien écraser** : lis le tunnel avec `lire_tunnel`, change
   seulement ce qui est demandé, et renvoie tout le formulaire à `modifier_tunnel`.
   Une vidéo de la Vidéothèque, une étape ou un profil absent du formulaire renvoyé
