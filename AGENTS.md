@@ -70,9 +70,24 @@ et précis donnent une qualification juste ; une phrase courte ne suffit pas.
 - **Design** : choisis un thème de [`designs/`](designs) avec `design.preset`.
   Ajuste au besoin une couleur, en gardant un texte lisible.
 - **Formats** : **Standard** (`classic`) par défaut ; les formats vidéo
-  **Intégré** (`immersive`) et **Full Page** (`fullPage`) exigent une vidéo, que
-  l’utilisateur ajoute à la **Vidéothèque** du compte puis choisit depuis le
-  builder. Sans vidéo, utilise `classic`.
+  **Intégré** (`immersive`) et **Full Page** (`fullPage`) exigent une vidéo de la
+  **Vidéothèque** du compte. Sans vidéo, utilise `classic`.
+- **Vidéos** : ajoute-les d’abord à la Vidéothèque (outil `ajouter_videos`), puis
+  pose chacune par son identifiant (`videoId`, donné par l’outil `videotheque`) :
+  sur une question (`questions[].video`), aux coordonnées (`contact.video`), en
+  étape du parcours (`steps`, placée avec `after`), sur les fins et avant l’agenda
+  (`endings`). Un bouton visible dès le début : pas de `delaySeconds` sur une
+  étape, `{ "alwaysVisible": true, "fromPercent": 0 }` pour un agenda. Pour une
+  vidéo après la réservation, mets l’agenda en étape (`"type": "calendar"`) et
+  l’étape vidéo juste après. Un test A/B oppose deux vidéos (`abTestVideoId`).
+- **Profils A à D** : relie chaque réponse décisive à un profil (`profile` sur le
+  choix) et décris la fin de chaque profil dans `profiles` (écran, redirection
+  ou agenda avec sa vidéo).
+- **Modifier sans rien écraser** : lis le tunnel avec `lire_tunnel`, change
+  seulement ce qui est demandé, et renvoie tout le formulaire à `modifier_tunnel`.
+  Une vidéo de la Vidéothèque, une étape ou un profil absent du formulaire renvoyé
+  est retiré ; ce
+  que le format ne décrit pas (`reglages_hors_format`) reste tel quel.
 - **VSL** : une VSL (classique, dynamique ou adaptative) se construit dans le
   builder ; le connecteur ne la crée ni ne la modifie. La VSL dynamique est une
   option d’une VSL classique, la VSL adaptative un format à part.

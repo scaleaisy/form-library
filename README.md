@@ -29,8 +29,9 @@ droits nécessaires, puis y crée le pipeline et les workflows : voir [`ghl/`](g
 2. **Donnez-lui ce dépôt** :
    > Lis https://github.com/scaleaisy/form-library, puis crée-moi un tunnel ScaleAIsy
    > pour [votre offre, votre cible, votre objectif].
-3. **Relisez le brouillon** dans le builder ScaleAIsy, choisissez vos vidéos dans la
-   Vidéothèque si besoin, vérifiez son classement (bouton **Pilotage**), puis publiez.
+3. **Relisez le brouillon** dans le builder ScaleAIsy (les vidéos de la Vidéothèque
+   peuvent être posées par le format ou dans le builder), vérifiez son classement
+   (bouton **Pilotage**), puis publiez.
 
 ## Ce que contient le dépôt
 
