@@ -82,7 +82,8 @@ et précis donnent une qualification juste ; une phrase courte ne suffit pas.
   l’étape vidéo juste après. Un test A/B oppose deux vidéos (`abTestVideoId`).
   Vidéo en 16:9 : ajoute `"format": "landscape"` à côté du `videoId`.
 - **Profils A à D** : relie chaque réponse décisive à un profil (`profile` sur le
-  choix) et décris la fin de chaque profil dans `profiles` (écran, redirection
+  choix, 1 point ; `profileWeight` jusqu’à 10 pour qu’une question pivot décide
+  et que les autres départagent) et décris la fin de chaque profil dans `profiles` (écran, redirection
   ou agenda avec sa vidéo). Pour afficher le résultat puis **continuer** le
   parcours (vidéo avant de réserver, agenda, confirmation), mets les profils en
   `"destination": "continue"` et place une étape `{ "type": "result" }` avant
