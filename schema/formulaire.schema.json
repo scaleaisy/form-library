@@ -196,6 +196,26 @@
             }
           },
           "additionalProperties": false
+        },
+        "video": {
+          "type": "object",
+          "properties": {
+            "videoId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "portrait",
+                "landscape"
+              ]
+            }
+          },
+          "required": [
+            "videoId"
+          ],
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
@@ -281,6 +301,30 @@
                 ],
                 "additionalProperties": false
               },
+              "video": {
+                "type": "object",
+                "properties": {
+                  "videoId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "portrait",
+                      "landscape"
+                    ]
+                  },
+                  "abTestVideoId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  }
+                },
+                "required": [
+                  "videoId"
+                ],
+                "additionalProperties": false
+              },
               "type": {
                 "type": "string",
                 "const": "voice"
@@ -362,6 +406,30 @@
                 ],
                 "additionalProperties": false
               },
+              "video": {
+                "type": "object",
+                "properties": {
+                  "videoId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "portrait",
+                      "landscape"
+                    ]
+                  },
+                  "abTestVideoId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  }
+                },
+                "required": [
+                  "videoId"
+                ],
+                "additionalProperties": false
+              },
               "type": {
                 "type": "string",
                 "const": "text"
@@ -437,6 +505,30 @@
                 ],
                 "additionalProperties": false
               },
+              "video": {
+                "type": "object",
+                "properties": {
+                  "videoId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "portrait",
+                      "landscape"
+                    ]
+                  },
+                  "abTestVideoId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  }
+                },
+                "required": [
+                  "videoId"
+                ],
+                "additionalProperties": false
+              },
               "type": {
                 "type": "string",
                 "const": "choice"
@@ -470,6 +562,15 @@
                         "neutral",
                         "negative",
                         "disqualifying"
+                      ]
+                    },
+                    "profile": {
+                      "type": "string",
+                      "enum": [
+                        "A",
+                        "B",
+                        "C",
+                        "D"
                       ]
                     }
                   },
@@ -542,6 +643,30 @@
                 ],
                 "additionalProperties": false
               },
+              "video": {
+                "type": "object",
+                "properties": {
+                  "videoId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "portrait",
+                      "landscape"
+                    ]
+                  },
+                  "abTestVideoId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  }
+                },
+                "required": [
+                  "videoId"
+                ],
+                "additionalProperties": false
+              },
               "type": {
                 "type": "string",
                 "const": "scale"
@@ -587,6 +712,15 @@
                         "negative",
                         "disqualifying"
                       ]
+                    },
+                    "profile": {
+                      "type": "string",
+                      "enum": [
+                        "A",
+                        "B",
+                        "C",
+                        "D"
+                      ]
                     }
                   },
                   "required": [
@@ -610,6 +744,543 @@
           }
         ]
       }
+    },
+    "steps": {
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"
+              },
+              "type": {
+                "type": "string",
+                "const": "video"
+              },
+              "after": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "video": {
+                "type": "object",
+                "properties": {
+                  "videoId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "portrait",
+                      "landscape"
+                    ]
+                  },
+                  "abTestVideoId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  }
+                },
+                "required": [
+                  "videoId"
+                ],
+                "additionalProperties": false
+              },
+              "button": {
+                "default": {
+                  "label": "Continuer",
+                  "position": "floating"
+                },
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "default": "Continuer",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "position": {
+                    "default": "floating",
+                    "type": "string",
+                    "enum": [
+                      "floating",
+                      "fixed"
+                    ]
+                  },
+                  "delaySeconds": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 7200
+                  }
+                },
+                "additionalProperties": false
+              },
+              "autoContinue": {
+                "default": false,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "key",
+              "type",
+              "after",
+              "video"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"
+              },
+              "type": {
+                "type": "string",
+                "const": "calendar"
+              },
+              "after": {
+                "type": "string",
+                "minLength": 1
+              },
+              "calendarUrl": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "key",
+              "type",
+              "after",
+              "calendarUrl"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "profiles": {
+      "type": "object",
+      "properties": {
+        "tieBreakOrder": {
+          "minItems": 4,
+          "maxItems": 4,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          }
+        },
+        "A": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 70
+            },
+            "destination": {
+              "default": "screen",
+              "type": "string",
+              "enum": [
+                "screen",
+                "redirect",
+                "calendar"
+              ]
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 240
+            },
+            "subtitle": {
+              "type": "string",
+              "maxLength": 1200
+            },
+            "video": {
+              "type": "object",
+              "properties": {
+                "videoId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "format": {
+                  "type": "string",
+                  "enum": [
+                    "portrait",
+                    "landscape"
+                  ]
+                }
+              },
+              "required": [
+                "videoId"
+              ],
+              "additionalProperties": false
+            },
+            "button": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 2000
+                }
+              },
+              "required": [
+                "label",
+                "url"
+              ],
+              "additionalProperties": false
+            },
+            "redirectUrl": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "calendarUrl": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "calendarButton": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
+                "alwaysVisible": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "fromPercent": {
+                  "default": 20,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 90
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "label"
+          ],
+          "additionalProperties": false
+        },
+        "B": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 70
+            },
+            "destination": {
+              "default": "screen",
+              "type": "string",
+              "enum": [
+                "screen",
+                "redirect",
+                "calendar"
+              ]
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 240
+            },
+            "subtitle": {
+              "type": "string",
+              "maxLength": 1200
+            },
+            "video": {
+              "type": "object",
+              "properties": {
+                "videoId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "format": {
+                  "type": "string",
+                  "enum": [
+                    "portrait",
+                    "landscape"
+                  ]
+                }
+              },
+              "required": [
+                "videoId"
+              ],
+              "additionalProperties": false
+            },
+            "button": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 2000
+                }
+              },
+              "required": [
+                "label",
+                "url"
+              ],
+              "additionalProperties": false
+            },
+            "redirectUrl": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "calendarUrl": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "calendarButton": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
+                "alwaysVisible": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "fromPercent": {
+                  "default": 20,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 90
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "label"
+          ],
+          "additionalProperties": false
+        },
+        "C": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 70
+            },
+            "destination": {
+              "default": "screen",
+              "type": "string",
+              "enum": [
+                "screen",
+                "redirect",
+                "calendar"
+              ]
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 240
+            },
+            "subtitle": {
+              "type": "string",
+              "maxLength": 1200
+            },
+            "video": {
+              "type": "object",
+              "properties": {
+                "videoId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "format": {
+                  "type": "string",
+                  "enum": [
+                    "portrait",
+                    "landscape"
+                  ]
+                }
+              },
+              "required": [
+                "videoId"
+              ],
+              "additionalProperties": false
+            },
+            "button": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 2000
+                }
+              },
+              "required": [
+                "label",
+                "url"
+              ],
+              "additionalProperties": false
+            },
+            "redirectUrl": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "calendarUrl": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "calendarButton": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
+                "alwaysVisible": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "fromPercent": {
+                  "default": 20,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 90
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "label"
+          ],
+          "additionalProperties": false
+        },
+        "D": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 70
+            },
+            "destination": {
+              "default": "screen",
+              "type": "string",
+              "enum": [
+                "screen",
+                "redirect",
+                "calendar"
+              ]
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 240
+            },
+            "subtitle": {
+              "type": "string",
+              "maxLength": 1200
+            },
+            "video": {
+              "type": "object",
+              "properties": {
+                "videoId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "format": {
+                  "type": "string",
+                  "enum": [
+                    "portrait",
+                    "landscape"
+                  ]
+                }
+              },
+              "required": [
+                "videoId"
+              ],
+              "additionalProperties": false
+            },
+            "button": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 2000
+                }
+              },
+              "required": [
+                "label",
+                "url"
+              ],
+              "additionalProperties": false
+            },
+            "redirectUrl": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "calendarUrl": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "calendarButton": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
+                "alwaysVisible": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "fromPercent": {
+                  "default": 20,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 90
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "label"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
     },
     "endings": {
       "default": {},
@@ -645,9 +1316,63 @@
               ],
               "additionalProperties": false
             },
+            "video": {
+              "type": "object",
+              "properties": {
+                "videoId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                }
+              },
+              "required": [
+                "videoId"
+              ],
+              "additionalProperties": false
+            },
             "calendarUrl": {
               "type": "string",
               "maxLength": 2000
+            },
+            "calendarVideo": {
+              "type": "object",
+              "properties": {
+                "videoId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "format": {
+                  "type": "string",
+                  "enum": [
+                    "portrait",
+                    "landscape"
+                  ]
+                }
+              },
+              "required": [
+                "videoId"
+              ],
+              "additionalProperties": false
+            },
+            "calendarButton": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
+                "alwaysVisible": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "fromPercent": {
+                  "default": 20,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 90
+                }
+              },
+              "additionalProperties": false
             }
           },
           "additionalProperties": false
@@ -679,6 +1404,19 @@
               "required": [
                 "label",
                 "url"
+              ],
+              "additionalProperties": false
+            },
+            "video": {
+              "type": "object",
+              "properties": {
+                "videoId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                }
+              },
+              "required": [
+                "videoId"
               ],
               "additionalProperties": false
             }

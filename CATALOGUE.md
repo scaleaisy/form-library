@@ -10,14 +10,15 @@
 - **Question écrite** [spec] (`questions[].type = "text"`) : Réponse libre au clavier, analysable par l’IA comme une réponse vocale.
 - **Question à choix** [spec] (`questions[].type = "choice"`) : Choix unique ou multiple, de 2 à 20 réponses. Chaque réponse porte un impact sur la qualification.
 - **Curseur chiffré** [spec] (`questions[].type = "scale"`) : Le prospect choisit une valeur de 0 au maximum. Des plages consécutives donnent l’impact de chaque valeur.
-- **Vidéo sur une question** [builder] : Une vidéo de la Vidéothèque accompagne la question, avec test A/B possible et déverrouillage après un délai.
+- **Vidéo sur une question** [spec] (`questions[].video`) : Une vidéo de la Vidéothèque accompagne la question : { "videoId": "…", "format": "portrait" | "landscape" }. L’identifiant vient de l’outil videotheque. Le déverrouillage après un délai se règle dans le builder.
+- **Test A/B vidéo** [spec] (`questions[].video.abTestVideoId`) : Deux vidéos pour une même question ou étape vidéo : la moitié des prospects voit la vidéo A, l’autre la vidéo B (« abTestVideoId »), et les statistiques les comparent. Un test « vidéo contre pas de vidéo » n’existe pas.
 
 ### Qualification IA
 
 - **Contexte de qualification** [spec] (`qualification`) : Offre, cible, engagement demandé et critères rédhibitoires : l’IA s’en sert pour classer chaque prospect en chaud, tiède, froid ou éliminé.
 - **Analyse par question** [spec] (`questions[].ai`) : Pour chaque question vocale ou écrite : réponse idéale, peu intéressante et disqualifiante.
 - **Impact des réponses** [spec] (`questions[].options[].impact`) : Très positif, positif, neutre, négatif ou disqualifiant. Une réponse disqualifiante envoie vers la fin « non retenu ».
-- **Profils A à D** [builder] : Les réponses orientent vers jusqu’à quatre profils, chacun avec sa propre fin : écran, redirection ou agenda.
+- **Profils A à D** [spec] (`profiles`) : Chaque réponse d’une question à choix ou à échelle peut donner un point à un profil (`options[].profile` ou `ranges[].profile`). Le profil qui a le plus de points gagne ; `tieBreakOrder` départage les égalités. Chaque profil décrit (`profiles.A` à `profiles.D`) a sa fin : `destination` « screen » (titre, texte, vidéo, bouton), « redirect » (`redirectUrl`) ou « calendar » (`calendarUrl`, `video` avant l’agenda et `calendarButton`). Un prospect non retenu voit toujours la fin « non retenu ». Une fin de profil qui s’affiche puis continue le parcours se règle dans le builder.
 
 ### Parcours
 
@@ -26,9 +27,10 @@
 - **Position du contact** [spec] (`contact.position`) : Coordonnées demandées avant ou après les questions.
 - **Logique conditionnelle** [spec] (`questions[].routes`) : Selon le choix, le prospect passe à une question plus loin ou termine les questions. Une destination par défaut est obligatoire.
 - **Question conditionnelle** [spec] (`questions[].showIf`) : La question s’affiche seulement si une question à choix ou à échelle placée avant a reçu l’une des réponses indiquées (clés de choix ou de plages). Sinon, elle est sautée : jamais obligatoire, hors analyse IA. Exemple : { "question": "budget", "answers": ["pas-d-investissement"] }.
-- **Fins retenu / non retenu** [spec] (`endings`) : Deux écrans de fin distincts, avec titre, texte et bouton.
-- **Agenda en fin de parcours** [spec] (`endings.qualified.calendarUrl`) : Les prospects retenus accèdent à votre agenda externe.
-- **Étapes vidéo** [builder] : Vidéos de la Vidéothèque intercalées dans le parcours, avec bouton d’action et fenêtre de relance à la pause.
+- **Fins retenu / non retenu** [spec] (`endings`) : Deux écrans de fin distincts, avec titre, texte, bouton et vidéo (`video`).
+- **Agenda en fin de parcours** [spec] (`endings.qualified.calendarUrl`) : Les prospects retenus accèdent à votre agenda externe. `calendarVideo` ajoute une vidéo juste avant l’agenda, et `calendarButton` règle son bouton : visible dès le début avec { "alwaysVisible": true, "fromPercent": 0 }. L’agenda de fin garde sa propre confirmation : pour une étape après la réservation, utilisez une étape agenda dans le parcours.
+- **Étapes vidéo** [spec] (`steps[].type = "video"`) : Vidéos de la Vidéothèque intercalées dans le parcours. `after` place l’étape juste après « start » (début), « contact », une question ou une étape décrite plus haut dans la liste. Bouton : `label`, `position` « floating » ou « fixed », et `delaySeconds` (absent = visible dès le début). `autoContinue` enchaîne sans bouton. Une route peut mener à une étape placée plus loin ; « end » mène à la première étape après les questions. La fenêtre de relance à la pause se règle dans le builder.
+- **Agenda dans le parcours** [spec] (`steps[].type = "calendar"`) : Votre agenda externe en étape du parcours : le formulaire reprend après la réservation, par exemple avec une étape vidéo de confirmation placée juste après.
 - **Diagnostic chiffré** [builder] : Un score calculé à partir des réponses et un récapitulatif affiché au prospect.
 - **VSL adaptative** [builder] : Format de tunnel à part : une vidéo de vente découpée en chapitres, jouée dans l’ordre qui correspond aux réponses du prospect.
 - **VSL dynamique** [builder] : Option d’une VSL classique (une seule vidéo), à ne pas confondre avec la VSL adaptative : des questions apparaissent au bon moment dans la vidéo. Les tunnels VSL (classique, dynamique ou adaptative) se créent et se modifient uniquement dans le builder : le format ne les décrit pas.
@@ -38,14 +40,15 @@
 ### Contact et conformité
 
 - **Champs de contact** [spec] (`contact`) : Prénom, e-mail et téléphone, avec nom et indicatif pays en option.
+- **Vidéo des coordonnées** [spec] (`contact.video`) : Une vidéo de la Vidéothèque affichée à l’étape des coordonnées. Si le contact est demandé avant les questions, c’est la vidéo d’ouverture.
 - **Consentement au recontact** [spec] (`contact.consent`) : Case de consentement facultative ou obligatoire, avec un texte modifiable.
 
 ### Affichage
 
-- **Format d’affichage** [spec] (`display.mode`) : Standard (formulaire intégrable dans une page) ou formats vidéo : Intégré et Full Page. Les formats vidéo demandent au moins une vidéo, à choisir dans la Vidéothèque du compte depuis le builder avant publication.
+- **Format d’affichage** [spec] (`display.mode`) : Standard (formulaire intégrable dans une page) ou formats vidéo : Intégré et Full Page. Les formats vidéo demandent au moins une vidéo de la Vidéothèque du compte avant publication.
 - **Taille** [spec] (`display.size`) : Petit, moyen ou grand.
 - **Design** [spec] (`design`) : Un thème de la bibliothèque design, éventuellement ajusté couleur par couleur.
-- **Vidéothèque** [builder] : Menu Vidéothèque du compte : chaque vidéo s’y ajoute une fois (dans l’application, ou par le connecteur avec ajouter_videos à partir d’un lien direct .mp4), puis se choisit dans le builder et se réutilise dans plusieurs tunnels. Le format ne contient aucune vidéo.
+- **Vidéothèque** [builder] : Menu Vidéothèque du compte : chaque vidéo s’y ajoute une fois (dans l’application, ou par le connecteur avec ajouter_videos), puis se réutilise dans plusieurs tunnels. Le format désigne une vidéo par son identifiant (outil videotheque) ; une vidéo posée dans le builder hors Vidéothèque n’est pas décrite, et reste inchangée.
 - **Logo et marque blanche** [builder] : Logo du compte et retrait de la mention ScaleAIsy selon le forfait.
 
 ### Intégrations

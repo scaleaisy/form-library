@@ -25,6 +25,14 @@ export const FORM_SPEC_END_TARGET = 'end' as const
 export const FORM_SPEC_TUNNEL_ROLES = ['principal', 'secondaire', 'test'] as const
 /** Stratégie du tunnel : Acquisition, Ventes ou Analyse. */
 export const FORM_SPEC_TUNNEL_STRATEGIES = ['acquisition', 'ventes', 'analyse'] as const
+/** Profils de fin, reliés aux réponses des questions à choix ou à échelle. */
+export const FORM_SPEC_PROFILES = ['A', 'B', 'C', 'D'] as const
+export const FORM_SPEC_PROFILE_DESTINATIONS = ['screen', 'redirect', 'calendar'] as const
+export const FORM_SPEC_VIDEO_FORMATS = ['portrait', 'landscape'] as const
+/** Repères de placement d’une étape (`steps[].after`), en plus des clés de questions et d’étapes. */
+export const FORM_SPEC_STEP_START = 'start' as const
+export const FORM_SPEC_STEP_CONTACT = 'contact' as const
+const RESERVED_STEP_KEYS = new Set(['start', 'contact', 'end', 'intro', 'completion'])
 
 /** Règles produit visibles dans le builder : elles conditionnent la validité d’un formulaire. */
 export const FORM_SPEC_RULES = {
@@ -34,10 +42,13 @@ export const FORM_SPEC_RULES = {
   maxVoiceDurationSeconds: 180,
   maxChoiceOptions: 20,
   maxScaleMaximum: 99_000_000,
+  maxSteps: 20,
+  maxCtaDelaySeconds: 7_200,
 } as const
 
 const KEY_PATTERN = /^[a-z0-9][a-z0-9-]{0,39}$/
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 const key = (label: string) => z.string().regex(KEY_PATTERN, `${label} : utilisez 1 à 40 caractères parmi a-z, 0-9 et « - ».`)
 /** Balise HTML (« <b> », « </p> », « <img … », « <!-- ») : les textes s'affichent toujours tels quels, jamais en HTML. « < 5 » reste permis. */
@@ -56,10 +67,40 @@ const httpsUrl = z.string().max(2_000).refine(value => {
   }
 }, 'Utilisez une adresse https:// complète.')
 
+/** Vidéo de la Vidéothèque du compte, désignée par son identifiant (outil videotheque). */
+const videoId = z.string().regex(UUID, 'Utilisez l’identifiant d’une vidéo de la Vidéothèque du compte, donné par l’outil videotheque.')
+const videoFormat = z.enum(FORM_SPEC_VIDEO_FORMATS).optional()
+const video = z.strictObject({
+  videoId,
+  /** portrait (9:16, par défaut) ou landscape (16:9). Absent : format actuel conservé. */
+  format: videoFormat,
+})
+/** Vidéo avec test A/B facultatif : la moitié des prospects voit la vidéo B. */
+const abVideo = z.strictObject({
+  videoId,
+  format: videoFormat,
+  abTestVideoId: videoId.optional(),
+})
+/** Vidéo d’un écran de fin : le format suit l’écran. */
+const endVideo = z.strictObject({ videoId })
+
+/** Bouton qui ouvre l’agenda sous la vidéo d’avant agenda. Visible dès le début : alwaysVisible true et fromPercent 0. */
+const calendarButton = z.strictObject({
+  label: text(60).optional(),
+  /** Bouton flottant affiché pendant la vidéo (sinon l’agenda vient après la vidéo). */
+  alwaysVisible: z.boolean().default(false),
+  /** Progression de la vidéo (en %) à partir de laquelle le bouton flottant apparaît. */
+  fromPercent: z.number().int().min(0).max(90).default(20),
+})
+
+const profile = z.enum(FORM_SPEC_PROFILES)
+
 const choiceOption = z.strictObject({
   key: key('La clé du choix'),
   label: text(500),
   impact: z.enum(FORM_SPEC_ANSWER_IMPACTS).default('neutral'),
+  /** Profil auquel cette réponse donne un point. */
+  profile: profile.optional(),
 })
 
 const scaleRange = z.strictObject({
@@ -68,6 +109,7 @@ const scaleRange = z.strictObject({
   from: z.number().int().min(0),
   to: z.number().int().min(0),
   impact: z.enum(FORM_SPEC_ANSWER_IMPACTS).default('neutral'),
+  profile: profile.optional(),
 })
 
 const aiAnalysis = z.strictObject({
@@ -93,6 +135,8 @@ const questionBase = {
   required: z.boolean().default(true),
   /** Sinon, la question est sautée (jamais obligatoire, hors analyse IA). */
   showIf,
+  /** Vidéo affichée avec la question. */
+  video: abVideo.optional(),
 }
 
 const voiceQuestion = z.strictObject({
@@ -138,12 +182,71 @@ const consent = z.strictObject({
   text: optionalText(500),
 })
 
+const button = z.strictObject({ label: text(80), url: httpsUrl })
+
 const ending = z.strictObject({
   title: optionalText(240),
   subtitle: optionalText(1_200),
-  button: z.strictObject({ label: text(80), url: httpsUrl }).optional(),
+  button: button.optional(),
+  /** Vidéo de l’écran de fin. */
+  video: endVideo.optional(),
   /** Lien d’agenda externe proposé à la fin (prospects retenus uniquement). */
   calendarUrl: httpsUrl.optional(),
+  /** Vidéo affichée juste avant l’agenda de fin. */
+  calendarVideo: video.optional(),
+  calendarButton: calendarButton.optional(),
+})
+
+/** Étape vidéo intercalée dans le parcours. */
+const videoStep = z.strictObject({
+  key: key('La clé de l’étape'),
+  type: z.literal('video'),
+  /** Placement : juste après « start » (début), « contact », une question ou une étape placée avant dans cette liste. */
+  after: z.string().min(1),
+  name: optionalText(120),
+  video: abVideo,
+  button: z.strictObject({
+    label: text(120).default('Continuer'),
+    /** floating : bulle compacte ; fixed : bouton complet en bas (ou sous une vidéo 16:9). */
+    position: z.enum(['floating', 'fixed']).default('floating'),
+    /** Délai avant l’apparition du bouton, en secondes. Absent : visible dès le début. */
+    delaySeconds: z.number().int().min(1).max(FORM_SPEC_RULES.maxCtaDelaySeconds).optional(),
+  }).default({ label: 'Continuer', position: 'floating' }),
+  /** La suite se lance seule à la fin de la vidéo, sans bouton. */
+  autoContinue: z.boolean().default(false),
+})
+
+/** Agenda intégré au parcours : le formulaire reprend après la réservation. */
+const calendarStep = z.strictObject({
+  key: key('La clé de l’étape'),
+  type: z.literal('calendar'),
+  after: z.string().min(1),
+  calendarUrl: httpsUrl,
+})
+
+const step = z.discriminatedUnion('type', [videoStep, calendarStep])
+
+/** Fin propre à un profil : écran, redirection ou agenda. */
+const profileOutcome = z.strictObject({
+  label: text(70),
+  destination: z.enum(FORM_SPEC_PROFILE_DESTINATIONS).default('screen'),
+  title: optionalText(240),
+  subtitle: optionalText(1_200),
+  /** Écran : vidéo du profil. Agenda : vidéo affichée avant l’agenda. */
+  video: video.optional(),
+  button: button.optional(),
+  redirectUrl: httpsUrl.optional(),
+  calendarUrl: httpsUrl.optional(),
+  calendarButton: calendarButton.optional(),
+})
+
+const profiles = z.strictObject({
+  /** Priorité en cas d’égalité de points, les quatre profils une fois chacun. */
+  tieBreakOrder: z.array(profile).length(4).optional(),
+  A: profileOutcome.optional(),
+  B: profileOutcome.optional(),
+  C: profileOutcome.optional(),
+  D: profileOutcome.optional(),
 })
 
 const design = z.strictObject({
@@ -169,6 +272,37 @@ const pilot = z.strictObject({
   strategy: z.enum(FORM_SPEC_TUNNEL_STRATEGIES).nullable().optional(),
 })
 
+type JourneyInput = {
+  contact: { position: 'beforeQuestions' | 'afterQuestions' }
+  questions: ReadonlyArray<{ key: string }>
+  steps?: ReadonlyArray<{ key: string; after: string }>
+}
+
+/**
+ * Ordre du parcours (hors accueil et fin) : « contact », clés des questions et des étapes.
+ * Chaque étape se place juste après son repère, à la suite des étapes déjà placées après ce même repère.
+ * Une étape au repère inconnu n’est pas placée (erreur signalée par la validation).
+ */
+export function formSpecJourney(spec: JourneyInput): string[] {
+  const questions = spec.questions.map(item => item.key)
+  const order = spec.contact.position === 'afterQuestions' ? [...questions, FORM_SPEC_STEP_CONTACT] : [FORM_SPEC_STEP_CONTACT, ...questions]
+  const lastPlaced = new Map<string, string>()
+  for (const item of spec.steps ?? []) {
+    const previous = lastPlaced.get(item.after)
+    let index: number
+    if (previous) index = order.indexOf(previous) + 1
+    else if (item.after === FORM_SPEC_STEP_START) index = 0
+    else {
+      const anchor = order.indexOf(item.after)
+      if (anchor < 0) continue
+      index = anchor + 1
+    }
+    order.splice(index, 0, item.key)
+    lastPlaced.set(item.after, item.key)
+  }
+  return order
+}
+
 export const formSpecSchema = z.strictObject({
   specVersion: z.literal(FORM_SPEC_VERSION),
   name: text(120),
@@ -187,6 +321,8 @@ export const formSpecSchema = z.strictObject({
     lastNameRequired: z.boolean().default(false),
     countrySelector: z.boolean().default(false),
     consent: consent.optional(),
+    /** Vidéo de l’étape des coordonnées. */
+    video: video.optional(),
   }).default({ position: 'beforeQuestions', phoneRequired: true, lastNameRequired: false, countrySelector: false }),
   qualification: z.strictObject({
     offer: optionalText(1_600),
@@ -198,9 +334,13 @@ export const formSpecSchema = z.strictObject({
     disqualifyingProfile: optionalText(4_000),
   }).optional(),
   questions: z.array(question).min(1, 'Ajoutez au moins une question.').max(FORM_SPEC_RULES.maxQuestions),
+  /** Étapes vidéo et agendas intercalés dans le parcours. */
+  steps: z.array(step).max(FORM_SPEC_RULES.maxSteps).optional(),
+  /** Profils A à D et leurs fins. */
+  profiles: profiles.optional(),
   endings: z.strictObject({
     qualified: ending.optional(),
-    disqualified: ending.omit({ calendarUrl: true }).optional(),
+    disqualified: ending.omit({ calendarUrl: true, calendarVideo: true, calendarButton: true }).optional(),
   }).default({}),
 }).superRefine((spec, ctx) => {
   const preset = findDesignPreset(spec.design.preset)
@@ -218,6 +358,7 @@ export const formSpecSchema = z.strictObject({
   const keys = new Set<string>()
   spec.questions.forEach((item, index) => {
     if (keys.has(item.key)) ctx.addIssue({ code: 'custom', path: ['questions', index, 'key'], message: `La clé « ${item.key} » est utilisée plusieurs fois.` })
+    if (item.key === FORM_SPEC_STEP_START || item.key === FORM_SPEC_STEP_CONTACT || item.key === FORM_SPEC_END_TARGET) ctx.addIssue({ code: 'custom', path: ['questions', index, 'key'], message: `La clé « ${item.key} » est réservée au parcours : choisissez-en une autre.` })
     keys.add(item.key)
   })
 
@@ -227,7 +368,45 @@ export const formSpecSchema = z.strictObject({
   }
 
   const positionOf = new Map(spec.questions.map((item, index) => [item.key, index]))
+  const questionKeys = new Set(spec.questions.map(item => item.key))
+  const stepKeys = new Set<string>()
+  ;(spec.steps ?? []).forEach((item, index) => {
+    if (RESERVED_STEP_KEYS.has(item.key) || item.key.startsWith('question-')) ctx.addIssue({ code: 'custom', path: ['steps', index, 'key'], message: `La clé « ${item.key} » est réservée : choisissez-en une autre.` })
+    else if (questionKeys.has(item.key) || stepKeys.has(item.key)) ctx.addIssue({ code: 'custom', path: ['steps', index, 'key'], message: `La clé « ${item.key} » est déjà utilisée par une question ou une étape.` })
+    if (item.after !== FORM_SPEC_STEP_START && item.after !== FORM_SPEC_STEP_CONTACT && !questionKeys.has(item.after) && !stepKeys.has(item.after)) {
+      ctx.addIssue({ code: 'custom', path: ['steps', index, 'after'], message: `Placez l’étape après « start », « contact », une question ou une étape placée avant dans cette liste (« ${item.after} » est inconnue).` })
+    }
+    stepKeys.add(item.key)
+    if (item.type === 'video' && item.video.abTestVideoId === item.video.videoId) ctx.addIssue({ code: 'custom', path: ['steps', index, 'video', 'abTestVideoId'], message: 'La vidéo B doit être différente de la vidéo A.' })
+    if (item.type === 'video' && item.autoContinue && item.button.delaySeconds) ctx.addIssue({ code: 'custom', path: ['steps', index, 'button', 'delaySeconds'], message: 'Sans bouton (autoContinue), aucun délai de bouton.' })
+  })
+  const journey = formSpecJourney(spec)
+  const journeyIndex = new Map(journey.map((item, index) => [item, index]))
+
+  const profilesSpec = spec.profiles
+  if (profilesSpec?.tieBreakOrder && new Set(profilesSpec.tieBreakOrder).size !== FORM_SPEC_PROFILES.length) {
+    ctx.addIssue({ code: 'custom', path: ['profiles', 'tieBreakOrder'], message: 'Indiquez chacun des profils A, B, C et D une seule fois.' })
+  }
+  for (const name of FORM_SPEC_PROFILES) {
+    const outcome = profilesSpec?.[name]
+    if (!outcome) continue
+    const path = ['profiles', name]
+    if (outcome.destination === 'redirect' && !outcome.redirectUrl) ctx.addIssue({ code: 'custom', path: [...path, 'redirectUrl'], message: 'Indiquez l’adresse de redirection de ce profil.' })
+    if (outcome.destination === 'calendar' && !outcome.calendarUrl) ctx.addIssue({ code: 'custom', path: [...path, 'calendarUrl'], message: 'Indiquez le lien d’agenda de ce profil.' })
+    if (outcome.destination !== 'redirect' && outcome.redirectUrl) ctx.addIssue({ code: 'custom', path: [...path, 'redirectUrl'], message: 'Une adresse de redirection demande destination « redirect ».' })
+    if (outcome.destination !== 'calendar' && (outcome.calendarUrl || outcome.calendarButton)) ctx.addIssue({ code: 'custom', path: [...path, 'calendarUrl'], message: 'Un agenda demande destination « calendar ».' })
+    if (outcome.destination === 'redirect' && (outcome.video || outcome.button || outcome.title || outcome.subtitle)) ctx.addIssue({ code: 'custom', path, message: 'Une redirection n’affiche ni écran, ni vidéo, ni bouton.' })
+    if (outcome.destination === 'calendar' && outcome.button) ctx.addIssue({ code: 'custom', path: [...path, 'button'], message: 'Un profil avec agenda n’a pas de bouton de lien : utilisez calendarButton.' })
+    if (outcome.calendarButton && !outcome.video) ctx.addIssue({ code: 'custom', path: [...path, 'calendarButton'], message: 'Le bouton d’agenda s’affiche sous la vidéo d’avant agenda : ajoutez « video ».' })
+  }
+  const qualifiedEnding = spec.endings.qualified
+  if (qualifiedEnding?.calendarVideo && !qualifiedEnding.calendarUrl) ctx.addIssue({ code: 'custom', path: ['endings', 'qualified', 'calendarVideo'], message: 'La vidéo d’avant agenda demande un lien d’agenda (calendarUrl).' })
+  if (qualifiedEnding?.calendarButton && !qualifiedEnding.calendarVideo) ctx.addIssue({ code: 'custom', path: ['endings', 'qualified', 'calendarButton'], message: 'Le bouton d’agenda s’affiche sous la vidéo d’avant agenda : ajoutez « calendarVideo ».' })
+
   spec.questions.forEach((item, index) => {
+    if (item.video?.abTestVideoId && item.video.abTestVideoId === item.video.videoId) {
+      ctx.addIssue({ code: 'custom', path: ['questions', index, 'video', 'abTestVideoId'], message: 'La vidéo B doit être différente de la vidéo A.' })
+    }
     if (item.showIf) {
       const sourceIndex = positionOf.get(item.showIf.question)
       const source = sourceIndex === undefined ? undefined : spec.questions[sourceIndex]
@@ -266,9 +445,9 @@ export const formSpecSchema = z.strictObject({
       }
       for (const [path, target] of targets) {
         if (target === FORM_SPEC_END_TARGET) continue
-        const targetIndex = positionOf.get(target)
-        if (targetIndex === undefined) ctx.addIssue({ code: 'custom', path, message: `La question « ${target} » n’existe pas.` })
-        else if (targetIndex <= index) ctx.addIssue({ code: 'custom', path, message: 'Une route doit mener vers une question placée plus loin, pour éviter les boucles.' })
+        const targetIndex = journeyIndex.get(target)
+        if (targetIndex === undefined || target === FORM_SPEC_STEP_CONTACT) ctx.addIssue({ code: 'custom', path, message: `La question ou l’étape « ${target} » n’existe pas.` })
+        else if (targetIndex <= journeyIndex.get(item.key)!) ctx.addIssue({ code: 'custom', path, message: 'Une route doit mener vers une question ou une étape placée plus loin, pour éviter les boucles.' })
       }
     }
 
