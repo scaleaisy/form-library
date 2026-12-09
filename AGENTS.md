@@ -66,7 +66,9 @@ et précis donnent une qualification juste ; une phrase courte ne suffit pas.
 - **Contact** : avant les questions pour capter un maximum de prospects, après
   pour un parcours plus engageant.
 - **Fins** : soigne les deux. La fin « non retenu » doit rester bienveillante et
-  proposer une ressource utile.
+  proposer une ressource utile. Chaque fin peut avoir deux boutons (lien ou
+  WhatsApp) ou rediriger vers une page (`redirectUrl`) ; les non retenus peuvent
+  aussi accéder à l’agenda (`useQualifiedCalendar`).
 - **Design** : choisis un thème de [`designs/`](designs) avec `design.preset`.
   Ajuste au besoin une couleur, en gardant un texte lisible.
 - **Formats** : **Standard** (`classic`) par défaut ; les formats vidéo

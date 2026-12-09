@@ -27,7 +27,8 @@
 - **Position du contact** [spec] (`contact.position`) : Coordonnées demandées avant ou après les questions.
 - **Logique conditionnelle** [spec] (`questions[].routes`) : Selon le choix, le prospect passe à une question plus loin ou termine les questions. Une destination par défaut est obligatoire.
 - **Question conditionnelle** [spec] (`questions[].showIf`) : La question s’affiche seulement si une question à choix ou à échelle placée avant a reçu l’une des réponses indiquées (clés de choix ou de plages). Sinon, elle est sautée : jamais obligatoire, hors analyse IA. Exemple : { "question": "budget", "answers": ["pas-d-investissement"] }.
-- **Fins retenu / non retenu** [spec] (`endings`) : Deux écrans de fin distincts, avec titre, texte, bouton et vidéo (`video`).
+- **Fins retenu / non retenu** [spec] (`endings`) : Deux écrans de fin distincts, avec titre, texte (aussi utilisé comme message de confirmation), bouton, second bouton (`secondaryButton`) et vidéo (`video`). Un bouton mène à un lien (`url`) ou à WhatsApp (`whatsapp` : `phone` au format international ou `group` en lien https://chat.whatsapp.com/…, et `message` prérempli avec les variables {prenom}, {email}, {telephone}, {source}, {formulaire}). `redirectUrl` envoie sur une page au lieu de l’écran de fin. Pour `secondaryButton` et `redirectUrl` : `null` retire, absent laisse inchangé.
+- **Agenda proposé aux non retenus** [spec] (`endings.disqualified.useQualifiedCalendar`) : Les prospects non retenus accèdent aussi à l’agenda de fin des retenus (`endings.qualified.calendarUrl` requis).
 - **Agenda en fin de parcours** [spec] (`endings.qualified.calendarUrl`) : Les prospects retenus accèdent à votre agenda externe. `calendarVideo` ajoute une vidéo juste avant l’agenda, et `calendarButton` règle son bouton : visible dès le début avec { "alwaysVisible": true, "fromPercent": 0 }. L’agenda de fin garde sa propre confirmation : pour une étape après la réservation, utilisez une étape agenda dans le parcours.
 - **Étapes vidéo** [spec] (`steps[].type = "video"`) : Vidéos de la Vidéothèque intercalées dans le parcours. `after` place l’étape juste après « start » (début), « contact », une question ou une étape décrite plus haut dans la liste. Bouton : `label`, `position` « floating » ou « fixed », et `delaySeconds` (absent = visible dès le début). `autoContinue` enchaîne sans bouton. Une route peut mener à une étape placée plus loin ; « end » mène à la première étape après les questions. La fenêtre de relance à la pause se règle dans le builder.
 - **Écran du résultat dans le parcours** [spec] (`steps[].type = "result"`) : Place l’écran du résultat de chaque profil en destination « continue » (une seule étape `result`, après les questions qui attribuent un profil). Exemple : coordonnées → vidéo « avant le résultat » → `result` → vidéo « avant de réserver » → agenda (`calendar`) → vidéo de confirmation.
@@ -43,6 +44,8 @@
 - **Champs de contact** [spec] (`contact`) : Prénom, e-mail et téléphone, avec nom et indicatif pays en option.
 - **Vidéo des coordonnées** [spec] (`contact.video`) : Une vidéo de la Vidéothèque affichée à l’étape des coordonnées. Si le contact est demandé avant les questions, c’est la vidéo d’ouverture.
 - **Consentement au recontact** [spec] (`contact.consent`) : Case de consentement facultative ou obligatoire, avec un texte modifiable.
+- **Consentement Meta** [spec] (`contact.metaConsent`) : Case de consentement à la mesure des campagnes Meta (`required`, `text`). `false` la retire ; absent : inchangé.
+- **Contacts partiels** [spec] (`contact.partialCapture`) : Enregistre le contact dès ses coordonnées saisies, même s’il ne termine pas le formulaire.
 
 ### Affichage
 
@@ -51,7 +54,8 @@
 - **Design** [spec] (`design`) : Un thème de la bibliothèque design, éventuellement ajusté couleur par couleur.
 - **Config générale** [spec] (`general`) : Réglages communs à toutes les étapes, actuelles et futures : `showVideoTime` (temps des vidéos), `allowFastForward` (avance rapide ; désactivée, le retour en arrière reste possible), `playbackSpeedChoice` (vitesses 1×, 1,25× et 1,5×), `videoFormat` (« portrait » ou « landscape » pour toutes les vidéos), `buttonPosition` (« floating » ou « fixed »), `confirmBeforeContinue` (confirmation avant de quitter une vidéo), `stepCounter` (« Étape X sur Y ») et `answerHints` (consignes sous les questions). Chaque réglage est facultatif : absent, il ne change pas. Fourni, il s’applique à toutes les étapes concernées et remplace les exceptions réglées étape par étape. Pour garder une exception (une seule vidéo en paysage, par exemple), laissez ce réglage tel que lire_tunnel l’a renvoyé, ou absent, et réglez la vidéo elle-même.
 - **Vidéothèque** [builder] : Menu Vidéothèque du compte : chaque vidéo s’y ajoute une fois (dans l’application, ou par le connecteur avec ajouter_videos), puis se réutilise dans plusieurs tunnels. Le format désigne une vidéo par son identifiant (outil videotheque) ; une vidéo posée dans le builder hors Vidéothèque n’est pas décrite, et reste inchangée.
-- **Logo et marque blanche** [builder] : Logo du compte et retrait de la mention ScaleAIsy selon le forfait.
+- **Logo** [spec] (`design.logoUrl`) : Logo affiché en haut du formulaire : adresse https d’une image. `null` le retire.
+- **Marque blanche** [builder] : Retrait de la mention ScaleAIsy selon le forfait.
 
 ### Intégrations
 
