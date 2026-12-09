@@ -297,6 +297,177 @@
     "qualification": {
       "type": "object",
       "properties": {
+        "desiredAction": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "strictness": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "profileInterest": {
+          "type": "object",
+          "properties": {
+            "A": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "interesting",
+                    "lowInterest",
+                    "notInteresting"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "B": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "interesting",
+                    "lowInterest",
+                    "notInteresting"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "C": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "interesting",
+                    "lowInterest",
+                    "notInteresting"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "D": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "interesting",
+                    "lowInterest",
+                    "notInteresting"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "videoWeighting": {
+          "type": "object",
+          "properties": {
+            "videoShare": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "referenceVideo": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "referenceShare": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "referenceThresholds": {
+              "type": "object",
+              "properties": {
+                "favorable": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 99
+                },
+                "veryFavorable": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "favorable",
+                "veryFavorable"
+              ],
+              "additionalProperties": false
+            },
+            "otherVideosThresholds": {
+              "type": "object",
+              "properties": {
+                "favorable": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 99
+                },
+                "veryFavorable": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "favorable",
+                "veryFavorable"
+              ],
+              "additionalProperties": false
+            },
+            "bonusSteps": {
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              }
+            },
+            "bonusAfterReference": {
+              "type": "boolean"
+            },
+            "bonusMultiplier": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "const": 1.5
+                },
+                {
+                  "type": "number",
+                  "const": 2
+                },
+                {
+                  "type": "number",
+                  "const": 3
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
         "offer": {
           "type": "string",
           "maxLength": 1600
@@ -324,6 +495,50 @@
         "disqualifyingProfile": {
           "type": "string",
           "maxLength": 4000
+        }
+      },
+      "additionalProperties": false
+    },
+    "sales": {
+      "type": "object",
+      "properties": {
+        "priorities": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "arguments": {
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "detail": {
+                "type": "string",
+                "maxLength": 1000
+              }
+            },
+            "required": [
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "dealValue": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 99999999.99
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "additionalProperties": false

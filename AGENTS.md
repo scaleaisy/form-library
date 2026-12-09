@@ -54,6 +54,10 @@ et précis donnent une qualification juste ; une phrase courte ne suffit pas.
 - **Qualifie à chaque question.** Pour un choix, donne un `impact` à chaque
   réponse. Pour une question vocale ou écrite, décris dans `ai` la réponse
   idéale, peu intéressante et disqualifiante.
+- **Qualification fine** : `qualification.strictness` (1 à 5), l’action attendue,
+  la qualification imposée par profil (`profileInterest`) et, pour un tunnel avec
+  vidéos, `videoWeighting` (part du visionnage, VSL de référence, étapes bonus).
+  `sales` prépare l’équipe commerciale (priorités, arguments, valeur d’une vente).
 - **Éliminatoire avec parcimonie** : `disqualifying` envoie vers la fin « non
   retenu ». Réserve-le aux critères vraiment rédhibitoires.
 - **Logique conditionnelle** : sur une question à choix unique, `routes` envoie un
