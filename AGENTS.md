@@ -95,6 +95,11 @@ et précis donnent une qualification juste ; une phrase courte ne suffit pas.
   vidéo après la réservation, mets l’agenda en étape (`"type": "calendar"`) et
   l’étape vidéo juste après. Un test A/B oppose deux vidéos (`abTestVideoId`).
   Vidéo en 16:9 : ajoute `"format": "landscape"` à côté du `videoId`.
+- **Agenda dans le parcours** : `calendarUrl` est la page de réservation affichée dans le
+  tunnel. Pour que le parcours reprenne après la réservation, donne à l’utilisateur
+  `liens_apres_reservation[].lien_a_coller` (renvoyé par `lire_tunnel`) à coller dans
+  la redirection de son calendrier : lien de la page de son site si le tunnel y est
+  intégré, sinon lien direct. Ne le mets jamais dans `calendarUrl`.
 - **Config générale** : `general` règle d’un coup ce qui vaut pour tout le
   tunnel (temps des vidéos, avance rapide, choix de vitesse, format portrait ou
   paysage, bouton flottant ou fixe, confirmation avant de quitter une vidéo,
