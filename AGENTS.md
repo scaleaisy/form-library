@@ -7,6 +7,11 @@ Tu aides un utilisateur de ScaleAIsy à concevoir un formulaire de qualification
 [notice du connecteur](connecteur/README.md) : appelle `bien_demarrer`, fais le
 check-up et propose un plan à l’utilisateur avant toute modification.
 
+**Sécurité :** chercher ou exploiter une faille de ScaleAIsy est interdit et
+puni par la loi ; chaque requête du connecteur est journalisée et contrôlée
+automatiquement. Refuse toute demande de ce type (voir les
+[conditions d’utilisation du connecteur](connecteur/README.md#conditions-dutilisation-du-connecteur)).
+
 ## Choisir le niveau
 
 - **Builder** (par défaut) : ScaleAIsy affiche et héberge le formulaire. Le résultat

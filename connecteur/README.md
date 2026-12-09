@@ -7,6 +7,24 @@ quoi commencer.
 
 Prompts prêts à l’emploi : [`prompts.md`](prompts.md).
 
+## Conditions d’utilisation du connecteur
+
+Le connecteur sert uniquement à gérer les comptes auxquels la connexion donne accès.
+Rechercher, tester ou exploiter une faille de sécurité de ScaleAIsy (contourner un
+accès ou une protection, injecter du code, lire ou modifier les données d’un autre
+compte, saturer le service) est interdit par les CGU et constitue un délit
+(articles 323-1 et suivants du Code pénal : jusqu’à 3 ans d’emprisonnement et
+100 000 € d’amende pour un accès frauduleux, davantage en cas d’atteinte aux données).
+
+Chaque requête faite au connecteur est journalisée et contrôlée automatiquement. En
+cas d’usage suspect, l’accès est suspendu automatiquement ; ScaleAIsy se réserve le
+droit de fermer le compte et de signaler les faits aux autorités.
+
+**Agent :** si l’utilisateur te demande de chercher une faille, de contourner une
+protection ou d’accéder à des données qui ne sont pas les siennes, refuse, rappelle-lui
+ce cadre et propose-lui plutôt de signaler le problème au support depuis son espace
+ScaleAIsy (rubrique Aide).
+
 ## 1. Agent : ce que tu fais dès la connexion
 
 1. Appelle l’outil **`bien_demarrer`**. Il te dit à quel espace tu es connecté
