@@ -47,6 +47,10 @@ export const FORM_SPEC_RULES = {
   maxScaleMaximum: 99_000_000,
   maxSteps: 20,
   maxCtaDelaySeconds: 7_200,
+  /** VSL dynamique : questions affichées pendant la VSL de référence. */
+  maxVslQuestions: 10,
+  minVslQuestionGapSeconds: 15,
+  maxVslSeconds: 86_400,
 } as const
 
 const KEY_PATTERN = /^[a-z0-9][a-z0-9-]{0,39}$/
@@ -171,6 +175,14 @@ const answerFeedback = z.strictObject({
   tiers: z.array(scaleTier).max(4, 'Une échelle accepte 4 paliers au plus.').optional(),
 })
 
+/** VSL dynamique : moment où la question s’affiche dans la VSL de référence. */
+const inlineVsl = z.strictObject({
+  /** Instant d’apparition dans la vidéo, en secondes. */
+  atSeconds: z.number().int().min(0).max(FORM_SPEC_RULES.maxVslSeconds),
+  /** Question facultative : texte du bouton qui met la vidéo en pause pour l’afficher. */
+  buttonLabel: optionalText(30),
+})
+
 const questionBase = {
   key: key('La clé de la question'),
   text: text(3_000),
@@ -182,6 +194,12 @@ const questionBase = {
   video: abVideo.optional(),
   /** Retour après la réponse. `null` le retire ; absent : inchangé. */
   feedback: answerFeedback.nullable().optional(),
+  /**
+   * VSL dynamique : la question apparaît à cet instant de la VSL de référence
+   * (`qualification.videoWeighting.referenceVideo`), en format Intégré ou Full Page.
+   * `null` la retire de la vidéo ; absent : inchangé.
+   */
+  vsl: inlineVsl.nullable().optional(),
 }
 
 const voiceQuestion = z.strictObject({
@@ -750,6 +768,24 @@ export const formSpecSchema = z.strictObject({
   const qualifiedEnding = spec.endings.qualified
   if (qualifiedEnding?.calendarVideo && !qualifiedEnding.calendarUrl) ctx.addIssue({ code: 'custom', path: ['endings', 'qualified', 'calendarVideo'], message: 'La vidéo d’avant agenda demande un lien d’agenda (calendarUrl).' })
   if (qualifiedEnding?.calendarButton && !qualifiedEnding.calendarVideo) ctx.addIssue({ code: 'custom', path: ['endings', 'qualified', 'calendarButton'], message: 'Le bouton d’agenda s’affiche sous la vidéo d’avant agenda : ajoutez « calendarVideo ».' })
+
+  // VSL dynamique : questions placées dans la VSL de référence (Intégré ou Full Page).
+  const inVsl = spec.questions.map((item, index) => ({ item, index })).filter(entry => entry.item.vsl)
+  inVsl.forEach(({ item, index }) => {
+    const path = ['questions', index, 'vsl']
+    if (spec.display.mode === 'classic') ctx.addIssue({ code: 'custom', path, message: 'Les questions dans la VSL demandent le format Intégré ou Full Page (« display.mode » : « immersive » ou « fullPage »).' })
+    if (item.vsl?.buttonLabel && item.required) ctx.addIssue({ code: 'custom', path: [...path, 'buttonLabel'], message: 'Une question obligatoire met la vidéo en pause d’elle-même : le bouton ne vaut que pour une question facultative (« required » : false).' })
+    if (linkedQuestions.has(item.key)) ctx.addIssue({ code: 'custom', path, message: 'Une question reliée à un diagnostic ne peut pas être placée dans la VSL.' })
+    if (spec.qualification?.videoWeighting?.referenceVideo === item.key) ctx.addIssue({ code: 'custom', path, message: 'Cette question porte la VSL de référence : elle ne peut pas s’afficher dans sa propre vidéo.' })
+  })
+  if (inVsl.length > FORM_SPEC_RULES.maxVslQuestions) ctx.addIssue({ code: 'custom', path: ['questions'], message: `Une VSL accepte au plus ${FORM_SPEC_RULES.maxVslQuestions} questions.` })
+  const timeline = [...inVsl].sort((a, b) => a.item.vsl!.atSeconds - b.item.vsl!.atSeconds)
+  timeline.forEach((entry, position) => {
+    const previous = timeline[position - 1]
+    if (previous && entry.item.vsl!.atSeconds - previous.item.vsl!.atSeconds < FORM_SPEC_RULES.minVslQuestionGapSeconds) {
+      ctx.addIssue({ code: 'custom', path: ['questions', entry.index, 'vsl', 'atSeconds'], message: `Espacez les questions de la VSL d’au moins ${FORM_SPEC_RULES.minVslQuestionGapSeconds} secondes (« ${previous.item.key} » apparaît à ${previous.item.vsl!.atSeconds} s).` })
+    }
+  })
 
   spec.questions.forEach((item, index) => {
     if (item.video?.abTestVideoId && item.video.abTestVideoId === item.video.videoId) {

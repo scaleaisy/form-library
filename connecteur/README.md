@@ -177,8 +177,9 @@ Vidéos : l’agent les ajoute à la Vidéothèque du compte avec `ajouter_video
 les choisit ensuite dans le builder. L’ajout s’annule pendant 24 heures tant
 qu’aucun tunnel publié n’utilise la vidéo.
 
-Ce que le connecteur ne crée ni ne modifie : les tunnels VSL (classique, dynamique
-ou adaptative), qui se construisent dans le builder.
+VSL : le connecteur pose une VSL classique (étape vidéo désignée comme VSL de
+référence) et les questions d’une VSL dynamique (`questions[].vsl`). La VSL
+adaptative se construit uniquement dans le builder.
 
 ### Un tunnel prêt à publier
 
