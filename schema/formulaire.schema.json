@@ -181,6 +181,33 @@
               "type": "null"
             }
           ]
+        },
+        "questionBackground": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "white",
+                    "tinted"
+                  ]
+                },
+                "color": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                }
+              },
+              "required": [
+                "mode"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "additionalProperties": false
@@ -270,6 +297,20 @@
               "additionalProperties": false
             }
           ]
+        },
+        "heading": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 160
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hideLabels": {
+          "type": "boolean"
         },
         "video": {
           "type": "object",
@@ -690,6 +731,53 @@
                 ],
                 "additionalProperties": false
               },
+              "feedback": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "echo": {
+                        "type": "string",
+                        "maxLength": 600
+                      },
+                      "signature": {
+                        "type": "string",
+                        "maxLength": 40
+                      },
+                      "tiers": {
+                        "maxItems": 4,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "title": {
+                              "type": "string",
+                              "maxLength": 60
+                            },
+                            "text": {
+                              "type": "string",
+                              "maxLength": 320
+                            }
+                          },
+                          "required": [
+                            "from"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "type": {
                 "type": "string",
                 "const": "voice"
@@ -795,6 +883,53 @@
                 ],
                 "additionalProperties": false
               },
+              "feedback": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "echo": {
+                        "type": "string",
+                        "maxLength": 600
+                      },
+                      "signature": {
+                        "type": "string",
+                        "maxLength": 40
+                      },
+                      "tiers": {
+                        "maxItems": 4,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "title": {
+                              "type": "string",
+                              "maxLength": 60
+                            },
+                            "text": {
+                              "type": "string",
+                              "maxLength": 320
+                            }
+                          },
+                          "required": [
+                            "from"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "type": {
                 "type": "string",
                 "const": "text"
@@ -894,6 +1029,53 @@
                 ],
                 "additionalProperties": false
               },
+              "feedback": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "echo": {
+                        "type": "string",
+                        "maxLength": 600
+                      },
+                      "signature": {
+                        "type": "string",
+                        "maxLength": 40
+                      },
+                      "tiers": {
+                        "maxItems": 4,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "title": {
+                              "type": "string",
+                              "maxLength": 60
+                            },
+                            "text": {
+                              "type": "string",
+                              "maxLength": 320
+                            }
+                          },
+                          "required": [
+                            "from"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "type": {
                 "type": "string",
                 "const": "choice"
@@ -942,6 +1124,17 @@
                       "type": "integer",
                       "minimum": 1,
                       "maximum": 10
+                    },
+                    "echo": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 600
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
                     }
                   },
                   "required": [
@@ -1036,6 +1229,53 @@
                   "videoId"
                 ],
                 "additionalProperties": false
+              },
+              "feedback": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "echo": {
+                        "type": "string",
+                        "maxLength": 600
+                      },
+                      "signature": {
+                        "type": "string",
+                        "maxLength": 40
+                      },
+                      "tiers": {
+                        "maxItems": 4,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "title": {
+                              "type": "string",
+                              "maxLength": 60
+                            },
+                            "text": {
+                              "type": "string",
+                              "maxLength": 320
+                            }
+                          },
+                          "required": [
+                            "from"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               },
               "type": {
                 "type": "string",
@@ -1200,6 +1440,79 @@
               "autoContinue": {
                 "default": false,
                 "type": "boolean"
+              },
+              "pausePopup": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "fromPercent": {
+                        "default": 20,
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "message": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 600
+                      },
+                      "action": {
+                        "type": "string",
+                        "enum": [
+                          "link",
+                          "whatsapp",
+                          "nextStep"
+                        ]
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "url": {
+                        "type": "string",
+                        "maxLength": 2000
+                      },
+                      "whatsapp": {
+                        "type": "object",
+                        "properties": {
+                          "phone": {
+                            "type": "string",
+                            "pattern": "^\\+?[0-9][0-9 ().-]{6,22}$"
+                          },
+                          "message": {
+                            "type": "string",
+                            "maxLength": 1200
+                          }
+                        },
+                        "required": [
+                          "phone"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "allowEarly": {
+                        "default": false,
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "message",
+                      "action",
+                      "label"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [

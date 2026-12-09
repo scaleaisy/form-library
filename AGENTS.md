@@ -92,6 +92,11 @@ et précis donnent une qualification juste ; une phrase courte ne suffit pas.
   paysage, bouton flottant ou fixe, confirmation avant de quitter une vidéo,
   compteur d’étapes, consignes de réponse). Un réglage fourni remplace les
   exceptions étape par étape ; laissez-le absent pour n’y rien changer.
+- **Parcours soigné** : un message après la réponse (`feedback` : `echo`,
+  `signature`, paliers `tiers` d’une échelle ; `options[].echo` par choix), un
+  titre pour les coordonnées (`contact.heading`, `hideLabels`), un fond de
+  questions (`design.questionBackground`) et une pop-up quand le prospect met une
+  étape vidéo en pause (`steps[].pausePopup`). `null` retire, absent ne change rien.
 - **Profils A à D** : relie chaque réponse décisive à un profil (`profile` sur le
   choix, 1 point ; `profileWeight` jusqu’à 10 pour qu’une question pivot décide
   et que les autres départagent) et décris la fin de chaque profil dans `profiles` (écran, redirection

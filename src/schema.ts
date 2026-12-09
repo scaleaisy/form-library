@@ -107,6 +107,8 @@ const choiceOption = z.strictObject({
   profile: profile.optional(),
   /** Points donnés au profil (1 à 10, 1 par défaut). Un poids fort fait décider la question ; les autres départagent. */
   profileWeight: profileWeight.optional(),
+  /** Message affiché juste après ce choix (choix unique), à la place de celui de la question. `null` le retire ; absent : inchangé. */
+  echo: optionalText(600).nullable(),
 })
 
 const scaleRange = z.strictObject({
@@ -135,6 +137,23 @@ const showIf = z.strictObject({
   answers: z.array(z.string()).min(1, 'Indiquez au moins une réponse qui affiche la question.').max(20),
 }).optional()
 
+/** Palier d’une échelle : texte affiché à partir de la valeur `from`, jusqu’au palier suivant. */
+const scaleTier = z.strictObject({
+  from: z.number().int().min(0),
+  title: optionalText(60),
+  text: optionalText(320),
+}).refine(tier => Boolean(tier.title || tier.text), 'Un palier demande un titre ou un texte.')
+
+/** Retour affiché au prospect juste après sa réponse. Purement visuel : jamais utilisé pour la qualification. */
+const answerFeedback = z.strictObject({
+  /** Message affiché après la réponse. */
+  echo: optionalText(600),
+  /** Nom affiché au-dessus du message (prénom du coach, par exemple). */
+  signature: optionalText(40),
+  /** Paliers d’une question à échelle (4 au plus). */
+  tiers: z.array(scaleTier).max(4, 'Une échelle accepte 4 paliers au plus.').optional(),
+})
+
 const questionBase = {
   key: key('La clé de la question'),
   text: text(3_000),
@@ -144,6 +163,8 @@ const questionBase = {
   showIf,
   /** Vidéo affichée avec la question. */
   video: abVideo.optional(),
+  /** Retour après la réponse. `null` le retire ; absent : inchangé. */
+  feedback: answerFeedback.nullable().optional(),
 }
 
 const voiceQuestion = z.strictObject({
@@ -223,6 +244,27 @@ const ending = z.strictObject({
   calendarButton: calendarButton.optional(),
 })
 
+/** Pop-up affichée quand le prospect met la vidéo en pause, après une part de la vidéo. */
+const pausePopup = z.strictObject({
+  /** Part de la vidéo vue (en %) avant que la pop-up puisse s’afficher. */
+  fromPercent: z.number().int().min(0).max(100).default(20),
+  title: text(120),
+  message: text(600),
+  /** link : ouvre une page ; whatsapp : ouvre une conversation ; nextStep : passe à l’étape suivante. */
+  action: z.enum(['link', 'whatsapp', 'nextStep']),
+  label: text(80),
+  url: httpsUrl.optional(),
+  whatsapp: z.strictObject({
+    phone: z.string().regex(/^\+?[0-9][0-9 ().-]{6,22}$/, 'Indiquez un numéro international, par exemple +33612345678.'),
+    message: optionalText(1_200),
+  }).optional(),
+  /** nextStep : permet de passer avant l’apparition du bouton de la vidéo. */
+  allowEarly: z.boolean().default(false),
+}).superRefine((popup, ctx) => {
+  if (popup.action === 'link' && !popup.url) ctx.addIssue({ code: 'custom', path: ['url'], message: 'L’action « link » demande « url ».' })
+  if (popup.action === 'whatsapp' && !popup.whatsapp) ctx.addIssue({ code: 'custom', path: ['whatsapp'], message: 'L’action « whatsapp » demande « whatsapp.phone ».' })
+})
+
 /** Étape vidéo intercalée dans le parcours. */
 const videoStep = z.strictObject({
   key: key('La clé de l’étape'),
@@ -240,6 +282,8 @@ const videoStep = z.strictObject({
   }).default({ label: 'Continuer', position: 'floating' }),
   /** La suite se lance seule à la fin de la vidéo, sans bouton. */
   autoContinue: z.boolean().default(false),
+  /** Pop-up à la pause. `null` la désactive ; absent : inchangée. */
+  pausePopup: pausePopup.nullable().optional(),
 })
 
 /** Agenda intégré au parcours : le formulaire reprend après la réservation. */
@@ -304,6 +348,8 @@ const design = z.strictObject({
   darkMode: z.boolean().optional(),
   /** Logo affiché en haut du formulaire (adresse https d’une image). `null` le retire ; absent : inchangé. */
   logoUrl: httpsUrl.nullable().optional(),
+  /** Fond des questions : blanc, ou blanc légèrement teinté de `color`. `null` revient au fond par défaut ; absent : inchangé. */
+  questionBackground: z.strictObject({ mode: z.enum(['white', 'tinted']), color: color.optional() }).nullable().optional(),
 })
 
 /**
@@ -455,6 +501,10 @@ export const formSpecSchema = z.strictObject({
     partialCapture: z.boolean().optional(),
     /** Case de consentement à la mesure des campagnes Meta. `false` la retire ; absent : inchangé. */
     metaConsent: z.union([z.literal(false), consent]).optional(),
+    /** Titre de l’étape des coordonnées. `null` revient au titre par défaut ; absent : inchangé. */
+    heading: optionalText(160).nullable(),
+    /** Masque les intitulés au-dessus des champs (les champs gardent leur texte d’exemple). Absent : inchangé. */
+    hideLabels: z.boolean().optional(),
     /** Vidéo de l’étape des coordonnées. */
     video: video.optional(),
   }).default({ position: 'beforeQuestions', phoneRequired: true, lastNameRequired: false, countrySelector: false }),
@@ -513,6 +563,16 @@ export const formSpecSchema = z.strictObject({
       ctx.addIssue({ code: 'custom', path: ['design'], message: `Couleurs ajustées peu lisibles. ${message}` })
     }
   }
+
+  spec.questions.forEach((item, index) => {
+    const tiers = item.feedback?.tiers
+    if (!tiers?.length) return
+    if (item.type !== 'scale') ctx.addIssue({ code: 'custom', path: ['questions', index, 'feedback', 'tiers'], message: 'Les paliers ne valent que pour une question à échelle.' })
+    else tiers.forEach((tier, tierIndex) => {
+      if (tier.from > item.maximum) ctx.addIssue({ code: 'custom', path: ['questions', index, 'feedback', 'tiers', tierIndex, 'from'], message: `Un palier commence au plus à ${item.maximum}.` })
+    })
+    if (new Set(tiers.map(tier => tier.from)).size !== tiers.length) ctx.addIssue({ code: 'custom', path: ['questions', index, 'feedback', 'tiers'], message: 'Deux paliers ne peuvent pas commencer à la même valeur.' })
+  })
 
   const keys = new Set<string>()
   spec.questions.forEach((item, index) => {
