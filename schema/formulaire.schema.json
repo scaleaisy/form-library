@@ -170,6 +170,17 @@
         },
         "darkMode": {
           "type": "boolean"
+        },
+        "logoUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "additionalProperties": false
@@ -234,6 +245,31 @@
             }
           },
           "additionalProperties": false
+        },
+        "partialCapture": {
+          "type": "boolean"
+        },
+        "metaConsent": {
+          "anyOf": [
+            {
+              "type": "boolean",
+              "const": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "required": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 500
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
         },
         "video": {
           "type": "object",
@@ -1446,13 +1482,84 @@
                 "url": {
                   "type": "string",
                   "maxLength": 2000
+                },
+                "whatsapp": {
+                  "type": "object",
+                  "properties": {
+                    "phone": {
+                      "type": "string",
+                      "pattern": "^\\+?[0-9][0-9 ().-]{6,22}$"
+                    },
+                    "group": {
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "message": {
+                      "type": "string",
+                      "maxLength": 1200
+                    }
+                  },
+                  "additionalProperties": false
                 }
               },
               "required": [
-                "label",
-                "url"
+                "label"
               ],
               "additionalProperties": false
+            },
+            "secondaryButton": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
+                    "url": {
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "whatsapp": {
+                      "type": "object",
+                      "properties": {
+                        "phone": {
+                          "type": "string",
+                          "pattern": "^\\+?[0-9][0-9 ().-]{6,22}$"
+                        },
+                        "group": {
+                          "type": "string",
+                          "maxLength": 2000
+                        },
+                        "message": {
+                          "type": "string",
+                          "maxLength": 1200
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "label"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "redirectUrl": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 2000
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
             "video": {
               "type": "object",
@@ -1537,13 +1644,84 @@
                 "url": {
                   "type": "string",
                   "maxLength": 2000
+                },
+                "whatsapp": {
+                  "type": "object",
+                  "properties": {
+                    "phone": {
+                      "type": "string",
+                      "pattern": "^\\+?[0-9][0-9 ().-]{6,22}$"
+                    },
+                    "group": {
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "message": {
+                      "type": "string",
+                      "maxLength": 1200
+                    }
+                  },
+                  "additionalProperties": false
                 }
               },
               "required": [
-                "label",
-                "url"
+                "label"
               ],
               "additionalProperties": false
+            },
+            "secondaryButton": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
+                    "url": {
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "whatsapp": {
+                      "type": "object",
+                      "properties": {
+                        "phone": {
+                          "type": "string",
+                          "pattern": "^\\+?[0-9][0-9 ().-]{6,22}$"
+                        },
+                        "group": {
+                          "type": "string",
+                          "maxLength": 2000
+                        },
+                        "message": {
+                          "type": "string",
+                          "maxLength": 1200
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "label"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "redirectUrl": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 2000
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
             "video": {
               "type": "object",
@@ -1557,6 +1735,9 @@
                 "videoId"
               ],
               "additionalProperties": false
+            },
+            "useQualifiedCalendar": {
+              "type": "boolean"
             }
           },
           "additionalProperties": false

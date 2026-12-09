@@ -189,10 +189,29 @@ const consent = z.strictObject({
 
 const button = z.strictObject({ label: text(80), url: httpsUrl })
 
+/** Numéro international (8 à 15 chiffres, « + », espaces et tirets permis) ou lien d’invitation à un groupe. */
+const whatsapp = z.strictObject({
+  phone: z.string().regex(/^\+?[0-9][0-9 ().-]{6,22}$/, 'Indiquez un numéro international, par exemple +33612345678.').optional(),
+  group: httpsUrl.refine(value => new URL(value).hostname.toLowerCase() === 'chat.whatsapp.com', 'Utilisez un lien d’invitation https://chat.whatsapp.com/….').optional(),
+  /** Message prérempli. Variables : {prenom}, {email}, {telephone}, {source}, {formulaire}. */
+  message: optionalText(1_200),
+}).refine(value => Boolean(value.phone) !== Boolean(value.group), 'Indiquez soit « phone », soit « group ».')
+
+/** Bouton d’un écran de fin : un lien (`url`) ou une conversation WhatsApp (`whatsapp`). */
+const endingButton = z.strictObject({
+  label: text(80),
+  url: httpsUrl.optional(),
+  whatsapp: whatsapp.optional(),
+}).refine(value => Boolean(value.url) !== Boolean(value.whatsapp), 'Un bouton mène soit à un lien (« url »), soit à WhatsApp (« whatsapp »).')
+
 const ending = z.strictObject({
   title: optionalText(240),
   subtitle: optionalText(1_200),
-  button: button.optional(),
+  button: endingButton.optional(),
+  /** Second bouton, sous le premier. `null` le retire ; absent : inchangé. */
+  secondaryButton: endingButton.nullable().optional(),
+  /** Envoie le prospect sur cette page au lieu d’afficher l’écran de fin. `null` revient à l’écran ; absent : inchangé. */
+  redirectUrl: httpsUrl.nullable().optional(),
   /** Vidéo de l’écran de fin. */
   video: endVideo.optional(),
   /** Lien d’agenda externe proposé à la fin (prospects retenus uniquement). */
@@ -281,6 +300,8 @@ const design = z.strictObject({
   buttonTextColor: color.optional(),
   transparentBackground: z.boolean().optional(),
   darkMode: z.boolean().optional(),
+  /** Logo affiché en haut du formulaire (adresse https d’une image). `null` le retire ; absent : inchangé. */
+  logoUrl: httpsUrl.nullable().optional(),
 })
 
 /**
@@ -369,6 +390,10 @@ export const formSpecSchema = z.strictObject({
     lastNameRequired: z.boolean().default(false),
     countrySelector: z.boolean().default(false),
     consent: consent.optional(),
+    /** Enregistre un contact dès ses coordonnées saisies, même s’il ne termine pas. Absent : inchangé. */
+    partialCapture: z.boolean().optional(),
+    /** Case de consentement à la mesure des campagnes Meta. `false` la retire ; absent : inchangé. */
+    metaConsent: z.union([z.literal(false), consent]).optional(),
     /** Vidéo de l’étape des coordonnées. */
     video: video.optional(),
   }).default({ position: 'beforeQuestions', phoneRequired: true, lastNameRequired: false, countrySelector: false }),
@@ -388,9 +413,22 @@ export const formSpecSchema = z.strictObject({
   profiles: profiles.optional(),
   endings: z.strictObject({
     qualified: ending.optional(),
-    disqualified: ending.omit({ calendarUrl: true, calendarVideo: true, calendarButton: true }).optional(),
+    disqualified: ending.omit({ calendarUrl: true, calendarVideo: true, calendarButton: true }).extend({
+      /** Les prospects non retenus accèdent aussi à l’agenda de fin des retenus. Absent : inchangé. */
+      useQualifiedCalendar: z.boolean().optional(),
+    }).optional(),
   }).default({}),
 }).superRefine((spec, ctx) => {
+  const { qualified, disqualified } = spec.endings
+  if (qualified?.calendarUrl && qualified.redirectUrl) {
+    ctx.addIssue({ code: 'custom', path: ['endings', 'qualified', 'redirectUrl'], message: 'La fin « retenu » mène soit à l’agenda (« calendarUrl »), soit à une page (« redirectUrl »).' })
+  }
+  if (disqualified?.useQualifiedCalendar && disqualified.redirectUrl) {
+    ctx.addIssue({ code: 'custom', path: ['endings', 'disqualified', 'redirectUrl'], message: 'La fin « non retenu » mène soit à l’agenda, soit à une page.' })
+  }
+  if (disqualified?.useQualifiedCalendar && !qualified?.calendarUrl) {
+    ctx.addIssue({ code: 'custom', path: ['endings', 'disqualified', 'useQualifiedCalendar'], message: 'L’agenda partagé demande un agenda de fin « retenu » (« endings.qualified.calendarUrl »).' })
+  }
   const preset = findDesignPreset(spec.design.preset)
   if (spec.design.preset && !preset) {
     ctx.addIssue({ code: 'custom', path: ['design', 'preset'], message: `Le thème « ${spec.design.preset} » n’existe pas dans la bibliothèque design.` })
