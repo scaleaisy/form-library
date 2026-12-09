@@ -123,9 +123,15 @@ et précis donnent une qualification juste ; une phrase courte ne suffit pas.
   Une vidéo de la Vidéothèque, une étape ou un profil absent du formulaire renvoyé
   est retiré ; ce
   que le format ne décrit pas (`reglages_hors_format`) reste tel quel.
-- **VSL** : une VSL (classique, dynamique ou adaptative) se construit dans le
-  builder ; le connecteur ne la crée ni ne la modifie. La VSL dynamique est une
-  option d’une VSL classique, la VSL adaptative un format à part.
+- **VSL classique** : une vidéo de vente principale, en format **Intégré** ou
+  **Full Page**. Pose-la en étape vidéo (`steps`) et désigne-la comme VSL de
+  référence (`qualification.videoWeighting.referenceVideo`).
+- **VSL dynamique** : une question s’affiche pendant la VSL de référence avec
+  `"vsl": { "atSeconds": 90 }` (10 au plus, espacées d’au moins 15 secondes).
+  Obligatoire, elle met la vidéo en pause ; facultative, elle propose un bouton
+  (`buttonLabel`). `null` la retire de la vidéo.
+- **VSL adaptative** : format à part, construit dans le builder ; le connecteur ne
+  la crée ni ne la modifie.
 - **Nom du tunnel** : ScaleAIsy affiche un nom structuré **rôle · catégorie ·
   stratégie · nom libre**. Le nom libre est `name` ; rôle, catégorie (dont
   Inscription) et stratégie se règlent dans `pilot` (clés de catégorie dans le

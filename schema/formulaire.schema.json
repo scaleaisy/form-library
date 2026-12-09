@@ -807,6 +807,31 @@
                   }
                 ]
               },
+              "vsl": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "atSeconds": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 86400
+                      },
+                      "buttonLabel": {
+                        "type": "string",
+                        "maxLength": 30
+                      }
+                    },
+                    "required": [
+                      "atSeconds"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "type": {
                 "type": "string",
                 "const": "voice"
@@ -959,6 +984,31 @@
                   }
                 ]
               },
+              "vsl": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "atSeconds": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 86400
+                      },
+                      "buttonLabel": {
+                        "type": "string",
+                        "maxLength": 30
+                      }
+                    },
+                    "required": [
+                      "atSeconds"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "type": {
                 "type": "string",
                 "const": "text"
@@ -1098,6 +1148,31 @@
                         }
                       }
                     },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "vsl": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "atSeconds": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 86400
+                      },
+                      "buttonLabel": {
+                        "type": "string",
+                        "maxLength": 30
+                      }
+                    },
+                    "required": [
+                      "atSeconds"
+                    ],
                     "additionalProperties": false
                   },
                   {
@@ -1330,6 +1405,31 @@
                         }
                       }
                     },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "vsl": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "atSeconds": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 86400
+                      },
+                      "buttonLabel": {
+                        "type": "string",
+                        "maxLength": 30
+                      }
+                    },
+                    "required": [
+                      "atSeconds"
+                    ],
                     "additionalProperties": false
                   },
                   {
