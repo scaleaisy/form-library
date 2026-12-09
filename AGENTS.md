@@ -38,8 +38,9 @@ check-up et propose un plan à l’utilisateur avant toute modification.
    Lis d’abord l’outil `format_tunnel`, qui donne la version à jour du format.
    Le formulaire arrive en brouillon : donne à l’utilisateur le lien renvoyé.
 6. **Rends-le publiable** : `creer_tunnel`, `modifier_tunnel` et `lire_tunnel`
-   renvoient `publication`. Tant que `prete` vaut `false`, corrige le point
-   `a_corriger` (`modifier_tunnel`, `configurer_compte` ou `regler_tunnel`), puis
+   renvoient `publication`. Tant que `prete` vaut `false`, corrige chaque point de
+   `a_corriger` à son `emplacement` (`modifier_tunnel`, `configurer_compte` ou
+   `regler_tunnel`) : ce sont les mêmes points que le bouton Publier. Puis
    relis le tunnel avec `lire_tunnel`, et recommence jusqu’à `prete` = `true`.
    N’attends pas que l’utilisateur découvre l’erreur au moment de publier. Si
    un point ne se règle que dans le builder, dis-lui lequel et où.

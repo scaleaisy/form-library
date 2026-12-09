@@ -184,12 +184,13 @@ adaptative se construit uniquement dans le builder.
 ### Un tunnel prêt à publier
 
 Après chaque `creer_tunnel` ou `modifier_tunnel`, et dans `lire_tunnel`, le bloc
-`publication` applique les règles du bouton **Publier** du builder :
+`publication` applique exactement les règles du bouton **Publier** du builder :
 
 1. `prete` = `true` : le tunnel peut être publié, passez à la suite.
-2. `prete` = `false` : lisez `a_corriger` (un point à la fois) et corrigez-le
-   aussitôt, avec `modifier_tunnel` (formulaire), `configurer_compte` (compte) ou
-   `regler_tunnel` (acquisition).
+2. `prete` = `false` : `a_corriger` liste tous les points bloquants, chacun avec
+   son `probleme` et son `emplacement` (question, étape, coordonnées, fin, design,
+   suivi ou compte). Corrigez-les tous aussitôt, avec `modifier_tunnel`
+   (formulaire), `configurer_compte` (compte) ou `regler_tunnel` (acquisition).
 3. Relisez le tunnel avec `lire_tunnel` et recommencez jusqu’à `prete` = `true`.
 4. Un point qui ne se règle que dans le builder : dites à l’utilisateur lequel et
    où le régler.
