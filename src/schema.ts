@@ -99,6 +99,19 @@ const calendarButton = z.strictObject({
 const profile = z.enum(FORM_SPEC_PROFILES)
 const profileWeight = z.number().int().min(1, 'Le poids d’un profil va de 1 à 10.').max(10, 'Le poids d’un profil va de 1 à 10.')
 
+/** Couleurs d’un diagnostic : rouge (à rattraper), orange (à consolider), vert (solide). */
+export const FORM_SPEC_DIAGNOSTIC_BANDS = ['red', 'orange', 'green'] as const
+const diagnosticBand = z.enum(FORM_SPEC_DIAGNOSTIC_BANDS)
+const diagnosticNumber = z.number().finite().min(-1_000_000_000).max(1_000_000_000)
+const diagnosticAnswer = z.strictObject({
+  band: diagnosticBand.optional(),
+  /** Valeur chiffrée de la réponse (ou bas de la fourchette). */
+  value: diagnosticNumber.optional(),
+  /** Haut de la fourchette (avec `value`). */
+  valueMax: diagnosticNumber.optional(),
+}).refine(value => value.band !== undefined || value.value !== undefined, 'Indiquez « band », « value » ou les deux.')
+  .refine(value => value.valueMax === undefined || (value.value !== undefined && value.valueMax >= value.value), '« valueMax » demande « value » et doit être au moins égal.')
+
 const choiceOption = z.strictObject({
   key: key('La clé du choix'),
   label: text(500),
@@ -109,6 +122,8 @@ const choiceOption = z.strictObject({
   profileWeight: profileWeight.optional(),
   /** Message affiché juste après ce choix (choix unique), à la place de celui de la question. `null` le retire ; absent : inchangé. */
   echo: optionalText(600).nullable(),
+  /** Diagnostic : couleur donnée par ce choix et/ou valeur chiffrée (calcul d’un ratio). `null` le retire ; absent : inchangé. */
+  diagnostic: diagnosticAnswer.nullable().optional(),
 })
 
 const scaleRange = z.strictObject({
@@ -119,6 +134,8 @@ const scaleRange = z.strictObject({
   impact: z.enum(FORM_SPEC_ANSWER_IMPACTS).default('neutral'),
   profile: profile.optional(),
   profileWeight: profileWeight.optional(),
+  /** Diagnostic : couleur imposée par cette plage. `null` la retire ; absent : inchangé. */
+  diagnosticBand: diagnosticBand.nullable().optional(),
 })
 
 const aiAnalysis = z.strictObject({
@@ -210,7 +227,6 @@ const consent = z.strictObject({
   text: optionalText(500),
 })
 
-const button = z.strictObject({ label: text(80), url: httpsUrl })
 
 /** Numéro international (8 à 15 chiffres, « + », espaces et tirets permis) ou lien d’invitation à un groupe. */
 const whatsapp = z.strictObject({
@@ -305,7 +321,57 @@ const resultStep = z.strictObject({
   after: z.string().min(1),
 })
 
-const step = z.discriminatedUnion('type', [videoStep, calendarStep, resultStep])
+/** Texte d’une couleur du diagnostic, affiché avec le résultat. */
+const diagnosticBandCopy = z.strictObject({
+  status: text(80),
+  improvement: text(400),
+  action: text(240),
+})
+
+/**
+ * Diagnostic (pilier) : calcule un indicateur à partir de 3 à 5 questions placées avant lui
+ * et affiche le résultat en rouge, orange ou vert. 4 diagnostics au plus.
+ */
+const diagnosticStep = z.strictObject({
+  key: key('La clé de l’étape'),
+  type: z.literal('diagnostic'),
+  after: z.string().min(1),
+  /** Nom du pilier. */
+  label: text(70),
+  /** Nom de l’indicateur affiché. */
+  metricLabel: text(80),
+  unit: optionalText(12),
+  /** percent : moyenne en % (ou position sur l’échelle) ; score : moyenne des réponses ; ratio : `numerator` ÷ `denominator`. */
+  metric: z.enum(['percent', 'score', 'ratio']).default('percent'),
+  /** higher : plus haut = mieux ; lower : plus bas = mieux. */
+  better: z.enum(['higher', 'lower']).default('higher'),
+  /** Seuils (0 à 100) à partir desquels le résultat passe en orange puis en vert. */
+  thresholds: z.strictObject({ orange: z.number().int().min(0).max(100), green: z.number().int().min(0).max(100) })
+    .refine(value => value.green >= value.orange, '« green » doit être au moins égal à « orange ».')
+    .default({ orange: 40, green: 70 }),
+  /** Clés des questions reliées (3 à 5, placées avant le diagnostic, à réponse unique). */
+  questions: z.array(z.string()).min(3, 'Un diagnostic demande au moins 3 questions.').max(5, 'Un diagnostic accepte 5 questions au plus.'),
+  /** Ratio : question du numérateur et du dénominateur (parmi `questions`). */
+  numerator: z.string().optional(),
+  denominator: z.string().optional(),
+  /** Objectif affiché sous le résultat (« Objectif : 30 % »). */
+  targetHint: optionalText(80),
+  /** Textes de chaque couleur. Absent : inchangés (textes par défaut à la création). */
+  bands: z.strictObject({ red: diagnosticBandCopy.optional(), orange: diagnosticBandCopy.optional(), green: diagnosticBandCopy.optional() }).optional(),
+})
+
+/** Récapitulatif des diagnostics, placé après le dernier. Un seul par formulaire. */
+const diagnosticRecapStep = z.strictObject({
+  key: key('La clé de l’étape'),
+  type: z.literal('diagnosticRecap'),
+  after: z.string().min(1),
+  headline: optionalText(160),
+  subheadline: optionalText(240),
+  /** Texte du bouton qui passe à l’étape suivante. `null` : texte par défaut ; absent : inchangé. */
+  buttonLabel: optionalText(80).nullable(),
+})
+
+const step = z.discriminatedUnion('type', [videoStep, calendarStep, resultStep, diagnosticStep, diagnosticRecapStep])
 
 /** Fin propre à un profil : écran, redirection ou agenda. */
 const profileOutcome = z.strictObject({
@@ -315,7 +381,10 @@ const profileOutcome = z.strictObject({
   subtitle: optionalText(1_200),
   /** Écran : vidéo du profil. Agenda : vidéo affichée avant l’agenda. */
   video: video.optional(),
-  button: button.optional(),
+  /** Écran : bouton vers un lien (`url`) ou WhatsApp (`whatsapp`). */
+  button: endingButton.optional(),
+  /** Écran : second bouton, sous le premier. `null` le retire ; absent : inchangé. */
+  secondaryButton: endingButton.nullable().optional(),
   redirectUrl: httpsUrl.optional(),
   calendarUrl: httpsUrl.optional(),
   calendarButton: calendarButton.optional(),
@@ -348,6 +417,8 @@ const design = z.strictObject({
   darkMode: z.boolean().optional(),
   /** Logo affiché en haut du formulaire (adresse https d’une image). `null` le retire ; absent : inchangé. */
   logoUrl: httpsUrl.nullable().optional(),
+  /** Nom de l’entreprise affiché en haut de chaque étape (sauf les vidéos). `null` le retire ; absent : inchangé. */
+  companyName: optionalText(80).nullable(),
   /** Fond des questions : blanc, ou blanc légèrement teinté de `color`. `null` revient au fond par défaut ; absent : inchangé. */
   questionBackground: z.strictObject({ mode: z.enum(['white', 'tinted']), color: color.optional() }).nullable().optional(),
 })
@@ -505,6 +576,8 @@ export const formSpecSchema = z.strictObject({
     heading: optionalText(160).nullable(),
     /** Masque les intitulés au-dessus des champs (les champs gardent leur texte d’exemple). Absent : inchangé. */
     hideLabels: z.boolean().optional(),
+    /** Avec des diagnostics : aperçu du récapitulatif à recevoir, au-dessus des coordonnées. `false` le masque ; absent : inchangé. */
+    diagnosticTeaser: z.union([z.literal(false), z.strictObject({ label: optionalText(120) })]).optional(),
     /** Vidéo de l’étape des coordonnées. */
     video: video.optional(),
   }).default({ position: 'beforeQuestions', phoneRequired: true, lastNameRequired: false, countrySelector: false }),
@@ -603,6 +676,35 @@ export const formSpecSchema = z.strictObject({
   const journey = formSpecJourney(spec)
   const journeyIndex = new Map(journey.map((item, index) => [item, index]))
 
+  // Diagnostics : 4 au plus, chacun relié à 3 à 5 questions à réponse unique placées avant lui, sans partage.
+  const diagnostics = (spec.steps ?? []).map((item, index) => ({ item, index })).filter(entry => entry.item.type === 'diagnostic')
+  if (diagnostics.length > 4) ctx.addIssue({ code: 'custom', path: ['steps'], message: 'Un formulaire contient au plus 4 diagnostics.' })
+  const linkedQuestions = new Set<string>()
+  for (const { item, index } of diagnostics) {
+    if (item.type !== 'diagnostic') continue
+    const path = ['steps', index]
+    const place = journeyIndex.get(item.key) ?? -1
+    item.questions.forEach((questionKey, questionIndex) => {
+      const source = spec.questions.find(question => question.key === questionKey)
+      if (!source) ctx.addIssue({ code: 'custom', path: [...path, 'questions', questionIndex], message: `La question « ${questionKey} » n’existe pas.` })
+      else if (source.type === 'choice' && source.multiple) ctx.addIssue({ code: 'custom', path: [...path, 'questions', questionIndex], message: `La question « ${questionKey} » accepte plusieurs réponses : un diagnostic demande une réponse unique.` })
+      else if ((journeyIndex.get(questionKey) ?? Infinity) > place) ctx.addIssue({ code: 'custom', path: [...path, 'after'], message: `Placez le diagnostic après ses questions (« ${questionKey} » vient après lui).` })
+      if (linkedQuestions.has(questionKey)) ctx.addIssue({ code: 'custom', path: [...path, 'questions', questionIndex], message: `La question « ${questionKey} » est déjà reliée à un diagnostic.` })
+      linkedQuestions.add(questionKey)
+    })
+    for (const field of ['numerator', 'denominator'] as const) {
+      const value = item[field]
+      if (value !== undefined && !item.questions.includes(value)) ctx.addIssue({ code: 'custom', path: [...path, field], message: `« ${field} » doit être l’une des questions du diagnostic.` })
+    }
+    if (item.metric === 'ratio' && (!item.numerator || !item.denominator)) ctx.addIssue({ code: 'custom', path: [...path, 'metric'], message: 'Un ratio demande « numerator » et « denominator ».' })
+  }
+  const recaps = (spec.steps ?? []).map((item, index) => ({ item, index })).filter(entry => entry.item.type === 'diagnosticRecap')
+  if (recaps.length > 1) ctx.addIssue({ code: 'custom', path: ['steps', recaps[1].index, 'type'], message: 'Un formulaire contient au plus un récapitulatif de diagnostic.' })
+  if (recaps.length && diagnostics.some(entry => (journeyIndex.get(entry.item.key) ?? -1) > (journeyIndex.get(recaps[0].item.key) ?? -1))) {
+    ctx.addIssue({ code: 'custom', path: ['steps', recaps[0].index, 'after'], message: 'Placez le récapitulatif après le dernier diagnostic.' })
+  }
+  if (spec.contact.diagnosticTeaser !== undefined && !diagnostics.length) ctx.addIssue({ code: 'custom', path: ['contact', 'diagnosticTeaser'], message: 'L’aperçu du récapitulatif demande au moins un diagnostic.' })
+
   const profilesSpec = spec.profiles
   if (profilesSpec?.tieBreakOrder && new Set(profilesSpec.tieBreakOrder).size !== FORM_SPEC_PROFILES.length) {
     ctx.addIssue({ code: 'custom', path: ['profiles', 'tieBreakOrder'], message: 'Indiquez chacun des profils A, B, C et D une seule fois.' })
@@ -618,6 +720,8 @@ export const formSpecSchema = z.strictObject({
     if (outcome.destination === 'redirect' && (outcome.video || outcome.button || outcome.title || outcome.subtitle)) ctx.addIssue({ code: 'custom', path, message: 'Une redirection n’affiche ni écran, ni vidéo, ni bouton.' })
     if (outcome.destination === 'calendar' && outcome.button) ctx.addIssue({ code: 'custom', path: [...path, 'button'], message: 'Un profil avec agenda n’a pas de bouton de lien : utilisez calendarButton.' })
     if (outcome.calendarButton && !outcome.video) ctx.addIssue({ code: 'custom', path: [...path, 'calendarButton'], message: 'Le bouton d’agenda s’affiche sous la vidéo d’avant agenda : ajoutez « video ».' })
+    if (outcome.destination !== 'screen' && outcome.secondaryButton) ctx.addIssue({ code: 'custom', path: [...path, 'secondaryButton'], message: 'Le second bouton ne s’affiche que sur un écran (destination « screen »).' })
+    if (outcome.secondaryButton && !outcome.button) ctx.addIssue({ code: 'custom', path: [...path, 'secondaryButton'], message: 'Un second bouton demande un premier bouton (« button »).' })
     if (outcome.destination === 'continue' && outcome.button) ctx.addIssue({ code: 'custom', path: [...path, 'button'], message: 'Un profil qui continue n’a pas de bouton de lien : utilisez continueButton.' })
     if (outcome.destination !== 'continue' && outcome.continueButton) ctx.addIssue({ code: 'custom', path: [...path, 'continueButton'], message: 'continueButton demande destination « continue ».' })
   }

@@ -99,11 +99,18 @@ et précis donnent une qualification juste ; une phrase courte ne suffit pas.
   étape vidéo en pause (`steps[].pausePopup`). `null` retire, absent ne change rien.
 - **Profils A à D** : relie chaque réponse décisive à un profil (`profile` sur le
   choix, 1 point ; `profileWeight` jusqu’à 10 pour qu’une question pivot décide
-  et que les autres départagent) et décris la fin de chaque profil dans `profiles` (écran, redirection
-  ou agenda avec sa vidéo). Pour afficher le résultat puis **continuer** le
+  et que les autres départagent) et décris la fin de chaque profil dans `profiles` (écran avec ses deux
+  boutons, lien ou WhatsApp, redirection ou agenda avec sa vidéo). Pour afficher le résultat puis **continuer** le
   parcours (vidéo avant de réserver, agenda, confirmation), mets les profils en
   `"destination": "continue"` et place une étape `{ "type": "result" }` avant
   ces étapes, qui sont communes à tous les profils.
+- **Diagnostics** : un diagnostic (`steps[].type = "diagnostic"`, 4 au plus) calcule un
+  indicateur à partir de 3 à 5 questions à réponse unique placées avant lui, et l’affiche en
+  rouge, orange ou vert (seuils `thresholds`, textes `bands`). Les réponses fixent leur couleur
+  ou leur valeur (`options[].diagnostic`, `ranges[].diagnosticBand`). Un récapitulatif
+  (`"type": "diagnosticRecap"`) se place après le dernier diagnostic ; `contact.diagnosticTeaser`
+  annonce ce récapitulatif au-dessus des coordonnées, `design.companyName` affiche le nom de
+  l’entreprise.
 - **Modifier sans rien écraser** : lis le tunnel avec `lire_tunnel`, change
   seulement ce qui est demandé, et renvoie tout le formulaire à `modifier_tunnel`.
   Une vidéo de la Vidéothèque, une étape ou un profil absent du formulaire renvoyé
