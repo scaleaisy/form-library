@@ -110,8 +110,8 @@ export const FEATURE_CATALOG: FeatureGroup[] = [
     title: 'Intégrations',
     features: [
       { id: 'notifications', title: 'Notification des leads', availability: 'builder', description: 'Chaque lead analysé est envoyé par e-mail au créateur.' },
-      { id: 'crm-export', title: 'Envoi vers un outil externe', availability: 'builder', description: 'Les résultats peuvent être transmis automatiquement à votre CRM : GoHighLevel par connexion directe (menu Compte, « GoHighLevel par API »), ou un autre outil branché depuis le builder.' },
-      { id: 'ads-tracking', title: 'Suivi publicitaire', availability: 'builder', description: 'Mesure des conversions pour vos campagnes publicitaires.' },
+      { id: 'crm-export', title: 'Envoi vers un outil externe', availability: 'spec', specPath: 'tracking.resultsUrl', description: 'Chaque résultat est envoyé à l’adresse https indiquée (CRM, automatisation). GoHighLevel se branche aussi par connexion directe (menu Compte, « GoHighLevel par API »). Toute modification est validée par l’utilisateur dans ScaleAIsy, même sur un brouillon.' },
+      { id: 'ads-tracking', title: 'Pixel Meta', availability: 'spec', specPath: 'tracking.metaPixel', description: 'Identifiant du pixel (`pixelId`) et événements envoyés : coordonnées saisies (`contact`), réponse vocale (`voiceAnswer`), formulaire terminé (`submission`) et « QualifiedLead » pour les décisions choisies (`qualifiedLead` : « veryFavorable », « favorable », « lowFavorable », « toConfirm », « disqualified »). Toute modification est validée par l’utilisateur dans ScaleAIsy, même sur un brouillon.' },
     ],
   },
   {

@@ -66,8 +66,8 @@
 ### Intégrations
 
 - **Notification des leads** [builder] : Chaque lead analysé est envoyé par e-mail au créateur.
-- **Envoi vers un outil externe** [builder] : Les résultats peuvent être transmis automatiquement à votre CRM : GoHighLevel par connexion directe (menu Compte, « GoHighLevel par API »), ou un autre outil branché depuis le builder.
-- **Suivi publicitaire** [builder] : Mesure des conversions pour vos campagnes publicitaires.
+- **Envoi vers un outil externe** [spec] (`tracking.resultsUrl`) : Chaque résultat est envoyé à l’adresse https indiquée (CRM, automatisation). GoHighLevel se branche aussi par connexion directe (menu Compte, « GoHighLevel par API »). Toute modification est validée par l’utilisateur dans ScaleAIsy, même sur un brouillon.
+- **Pixel Meta** [spec] (`tracking.metaPixel`) : Identifiant du pixel (`pixelId`) et événements envoyés : coordonnées saisies (`contact`), réponse vocale (`voiceAnswer`), formulaire terminé (`submission`) et « QualifiedLead » pour les décisions choisies (`qualifiedLead` : « veryFavorable », « favorable », « lowFavorable », « toConfirm », « disqualified »). Toute modification est validée par l’utilisateur dans ScaleAIsy, même sur un brouillon.
 
 ### Selon le forfait
 
