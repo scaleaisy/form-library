@@ -178,8 +178,22 @@ les choisit ensuite dans le builder. L’ajout s’annule pendant 24 heures tant
 qu’aucun tunnel publié n’utilise la vidéo.
 
 Ce que le connecteur ne crée ni ne modifie : les tunnels VSL (classique, dynamique
-ou adaptative), qui se construisent dans le builder, et la place des vidéos dans un
-tunnel, qui se choisit dans le builder.
+ou adaptative), qui se construisent dans le builder.
+
+### Un tunnel prêt à publier
+
+Après chaque `creer_tunnel` ou `modifier_tunnel`, et dans `lire_tunnel`, le bloc
+`publication` applique les règles du bouton **Publier** du builder :
+
+1. `prete` = `true` : le tunnel peut être publié, passez à la suite.
+2. `prete` = `false` : lisez `a_corriger` (un point à la fois) et corrigez-le
+   aussitôt, avec `modifier_tunnel` (formulaire), `configurer_compte` (compte) ou
+   `regler_tunnel` (acquisition).
+3. Relisez le tunnel avec `lire_tunnel` et recommencez jusqu’à `prete` = `true`.
+4. Un point qui ne se règle que dans le builder : dites à l’utilisateur lequel et
+   où le régler.
+
+Ne rendez pas la main sur un tunnel qui ne peut pas être publié sans l’avoir dit.
 
 ### Nom d’un tunnel
 

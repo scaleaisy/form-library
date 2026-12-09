@@ -37,6 +37,12 @@ check-up et propose un plan à l’utilisateur avant toute modification.
 5. **Envoie le formulaire** avec l’outil `creer_tunnel` du connecteur ScaleAIsy.
    Lis d’abord l’outil `format_tunnel`, qui donne la version à jour du format.
    Le formulaire arrive en brouillon : donne à l’utilisateur le lien renvoyé.
+6. **Rends-le publiable** : `creer_tunnel`, `modifier_tunnel` et `lire_tunnel`
+   renvoient `publication`. Tant que `prete` vaut `false`, corrige le point
+   `a_corriger` (`modifier_tunnel`, `configurer_compte` ou `regler_tunnel`), puis
+   relis le tunnel avec `lire_tunnel`, et recommence jusqu’à `prete` = `true`.
+   N’attends pas que l’utilisateur découvre l’erreur au moment de publier. Si
+   un point ne se règle que dans le builder, dis-lui lequel et où.
 
 ## Configurer le compte
 
@@ -68,7 +74,8 @@ et précis donnent une qualification juste ; une phrase courte ne suffit pas.
   (clé de choix ou de plage), par exemple une relance écrite pour qui ne veut pas
   investir. Sinon elle est sautée. Une seule condition par question.
 - **Contact** : avant les questions pour capter un maximum de prospects, après
-  pour un parcours plus engageant.
+  pour un parcours plus engageant. Jamais après une question vocale ni après un
+  agenda : avec une question vocale, place le contact avant les questions.
 - **Fins** : soigne les deux. La fin « non retenu » doit rester bienveillante et
   proposer une ressource utile. Chaque fin peut avoir deux boutons (lien ou
   WhatsApp) ou rediriger vers une page (`redirectUrl`) ; les non retenus peuvent
