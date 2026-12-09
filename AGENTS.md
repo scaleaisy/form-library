@@ -81,6 +81,11 @@ et précis donnent une qualification juste ; une phrase courte ne suffit pas.
   vidéo après la réservation, mets l’agenda en étape (`"type": "calendar"`) et
   l’étape vidéo juste après. Un test A/B oppose deux vidéos (`abTestVideoId`).
   Vidéo en 16:9 : ajoute `"format": "landscape"` à côté du `videoId`.
+- **Config générale** : `general` règle d’un coup ce qui vaut pour tout le
+  tunnel (temps des vidéos, avance rapide, choix de vitesse, format portrait ou
+  paysage, bouton flottant ou fixe, confirmation avant de quitter une vidéo,
+  compteur d’étapes, consignes de réponse). Un réglage fourni remplace les
+  exceptions étape par étape ; laissez-le absent pour n’y rien changer.
 - **Profils A à D** : relie chaque réponse décisive à un profil (`profile` sur le
   choix, 1 point ; `profileWeight` jusqu’à 10 pour qu’une question pivot décide
   et que les autres départagent) et décris la fin de chaque profil dans `profiles` (écran, redirection
