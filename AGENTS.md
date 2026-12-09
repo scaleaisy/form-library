@@ -123,7 +123,9 @@ et précis donnent une qualification juste ; une phrase courte ne suffit pas.
   seulement ce qui est demandé, et renvoie tout le formulaire à `modifier_tunnel`.
   Une vidéo de la Vidéothèque, une étape ou un profil absent du formulaire renvoyé
   est retiré ; ce
-  que le format ne décrit pas (`reglages_hors_format`) reste tel quel.
+  que le format ne décrit pas (`reglages_hors_format`) reste tel quel. Le format
+  d’affichage (`display`) et l’accueil (`intro`) absents restent tels quels ;
+  `"intro": null` retire l’accueil.
 - **VSL classique** : une vidéo de vente principale, en format **Intégré** ou
   **Full Page**. Pose-la en étape vidéo (`steps`) et désigne-la comme VSL de
   référence (`qualification.videoWeighting.referenceVideo`).

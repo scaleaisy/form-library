@@ -583,7 +583,7 @@ export const formSpecSchema = z.strictObject({
   /** Config générale du builder (vidéos, boutons, compteur d’étapes, consignes). */
   general: general.optional(),
   design: design.default({}),
-  intro: z.strictObject({ title: text(120), subtitle: optionalText(260) }).optional(),
+  intro: z.strictObject({ title: text(120), subtitle: optionalText(260) }).nullable().optional(),
   contact: z.strictObject({
     position: z.enum(['beforeQuestions', 'afterQuestions']).default('beforeQuestions'),
     phoneRequired: z.boolean().default(true),
