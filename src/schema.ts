@@ -51,6 +51,10 @@ export const FORM_SPEC_RULES = {
   maxVslQuestions: 10,
   minVslQuestionGapSeconds: 15,
   maxVslSeconds: 86_400,
+  /** Formats Intégré et Full Page : question à choix et réponses affichées sur la vidéo. */
+  videoChoiceQuestionLength: 150,
+  videoChoiceOptionLength: 72,
+  videoChoiceOptions: 10,
 } as const
 
 const KEY_PATTERN = /^[a-z0-9][a-z0-9-]{0,39}$/
@@ -768,6 +772,18 @@ export const formSpecSchema = z.strictObject({
   const qualifiedEnding = spec.endings.qualified
   if (qualifiedEnding?.calendarVideo && !qualifiedEnding.calendarUrl) ctx.addIssue({ code: 'custom', path: ['endings', 'qualified', 'calendarVideo'], message: 'La vidéo d’avant agenda demande un lien d’agenda (calendarUrl).' })
   if (qualifiedEnding?.calendarButton && !qualifiedEnding.calendarVideo) ctx.addIssue({ code: 'custom', path: ['endings', 'qualified', 'calendarButton'], message: 'Le bouton d’agenda s’affiche sous la vidéo d’avant agenda : ajoutez « calendarVideo ».' })
+
+  // Intégré et Full Page : les questions à choix s'affichent sur la vidéo, avec des textes courts.
+  if (spec.display.mode !== 'classic') {
+    spec.questions.forEach((item, index) => {
+      if (item.type !== 'choice') return
+      if (item.text.length > FORM_SPEC_RULES.videoChoiceQuestionLength) ctx.addIssue({ code: 'custom', path: ['questions', index, 'text'], message: `Au format Intégré ou Full Page, une question à choix tient en ${FORM_SPEC_RULES.videoChoiceQuestionLength} caractères (${item.text.length} ici).` })
+      if (item.options.length > FORM_SPEC_RULES.videoChoiceOptions) ctx.addIssue({ code: 'custom', path: ['questions', index, 'options'], message: `Au format Intégré ou Full Page, une question à choix propose au plus ${FORM_SPEC_RULES.videoChoiceOptions} choix.` })
+      item.options.forEach((option, optionIndex) => {
+        if (option.label.length > FORM_SPEC_RULES.videoChoiceOptionLength) ctx.addIssue({ code: 'custom', path: ['questions', index, 'options', optionIndex, 'label'], message: `Au format Intégré ou Full Page, une réponse tient en ${FORM_SPEC_RULES.videoChoiceOptionLength} caractères (${option.label.length} ici).` })
+      })
+    })
+  }
 
   // VSL dynamique : questions placées dans la VSL de référence (Intégré ou Full Page).
   const inVsl = spec.questions.map((item, index) => ({ item, index })).filter(entry => entry.item.vsl)

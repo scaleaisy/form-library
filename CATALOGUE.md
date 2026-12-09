@@ -61,7 +61,7 @@
 
 ### Affichage
 
-- **Format d’affichage** [spec] (`display.mode`) : Standard (formulaire intégrable dans une page) ou formats vidéo : Intégré et Full Page. Les formats vidéo demandent au moins une vidéo de la Vidéothèque du compte avant publication.
+- **Format d’affichage** [spec] (`display.mode`) : Standard (formulaire intégrable dans une page) ou formats vidéo : Intégré et Full Page. Les formats vidéo demandent au moins une vidéo de la Vidéothèque du compte avant publication. En Intégré et Full Page, une question à choix tient en 150 caractères, chaque réponse en 72, avec 10 choix au plus.
 - **Taille** [spec] (`display.size`) : Petit, moyen ou grand.
 - **Design** [spec] (`design`) : Un thème de la bibliothèque design, éventuellement ajusté couleur par couleur.
 - **Config générale** [spec] (`general`) : Réglages communs à toutes les étapes, actuelles et futures : `showVideoTime` (temps des vidéos), `allowFastForward` (avance rapide ; désactivée, le retour en arrière reste possible), `playbackSpeedChoice` (vitesses 1×, 1,25× et 1,5×), `videoFormat` (« portrait » ou « landscape » pour toutes les vidéos), `buttonPosition` (« floating » ou « fixed »), `confirmBeforeContinue` (confirmation avant de quitter une vidéo), `stepCounter` (« Étape X sur Y ») et `answerHints` (consignes sous les questions). Chaque réglage est facultatif : absent, il ne change pas. Fourni, il s’applique à toutes les étapes concernées et remplace les exceptions réglées étape par étape. Pour garder une exception (une seule vidéo en paysage, par exemple), laissez ce réglage tel que lire_tunnel l’a renvoyé, ou absent, et réglez la vidéo elle-même.
