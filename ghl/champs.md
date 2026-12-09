@@ -105,7 +105,7 @@ Légende de la rubrique **Collecte** :
 | Champ | Type | Contenu et valeurs possibles | Collecte | Peut rester vide si |
 | --- | --- | --- | --- | --- |
 | `ScaleAIsy · Situation · Synthèse IA` | LARGE_TEXT | Synthèse complète mise en forme, en sections numérotées (1. Contact, 2. Qualification, 3. Parcours, …), prête à être insérée dans la notification du closer. | IA | pas d’analyse IA |
-| `ScaleAIsy · Situation · Réponses` | LARGE_TEXT | Toutes les questions du tunnel et les réponses du prospect, en texte lisible (réponses vocales transcrites). Commence par l’accueil vidéo s’il y en a un. | Formulaire | jamais vide en pratique |
+| `ScaleAIsy · Situation · Réponses` | LARGE_TEXT | Toutes les questions du tunnel et les réponses du prospect, en texte lisible (réponses vocales transcrites). Quand la question a un écho, il suit la réponse sur une ligne `Écho (signature) : …`. Commence par l’accueil vidéo s’il y en a un. | Formulaire | jamais vide en pratique |
 | `ScaleAIsy · Situation · Réponses qualification` | LARGE_TEXT | Seulement les questions posées hors de la vidéo de vente (les questions de qualification), avec les réponses du prospect, numérotées dans l’ordre du tunnel. Commence par l’accueil vidéo s’il y en a un. À placer en premier dans une notification. | Formulaire | jamais vide : `Aucune question hors de la VSL.` si toutes les questions sont dans la vidéo |
 | `ScaleAIsy · Situation · Réponses VSL` | LARGE_TEXT | Seulement les questions affichées pendant la vidéo de vente (VSL dynamique) **qui ont reçu une réponse**, précédées d’une ligne `N réponses sur M questions de la VSL`. Les questions sans réponse sont omises. | Formulaire | jamais vide : `Aucune réponse aux M questions de la VSL.` ou `Aucune question posée pendant la VSL.` |
 | `ScaleAIsy · Situation · Synthèse express` | LARGE_TEXT | Résumé en une ou deux phrases. | IA | pas d’analyse IA |
@@ -182,7 +182,9 @@ Il contient l’export JSON de la réponse. Principales clés :
 - `informations_principales` : coordonnées, `profil`, `informations_media_buying`
   (UTM, fbclid, page d’arrivée, événements), `analyse_ia` (synthèses, maturité,
   signaux, recommandations, analyse audio), `questions_et_reponses` (texte) et
-  `questions_et_reponses_structurees` (liste question par question),
+  `questions_et_reponses_structurees` (liste question par question ; `reponse`
+  reste la valeur brute, l’écho affiché au prospect est à part dans `echo` et
+  `echo_signature`),
   `performances_engagement`, `profil_de_qualification_finale` (niveau, clé de
   décision, score, confiance, priorité) ;
 - `informations_techniques` : type d’envoi, ID réponse, mode test, dates, tunnel,

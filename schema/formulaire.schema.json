@@ -99,6 +99,44 @@
       },
       "additionalProperties": false
     },
+    "general": {
+      "type": "object",
+      "properties": {
+        "showVideoTime": {
+          "type": "boolean"
+        },
+        "allowFastForward": {
+          "type": "boolean"
+        },
+        "playbackSpeedChoice": {
+          "type": "boolean"
+        },
+        "videoFormat": {
+          "type": "string",
+          "enum": [
+            "portrait",
+            "landscape"
+          ]
+        },
+        "buttonPosition": {
+          "type": "string",
+          "enum": [
+            "floating",
+            "fixed"
+          ]
+        },
+        "confirmBeforeContinue": {
+          "type": "boolean"
+        },
+        "stepCounter": {
+          "type": "boolean"
+        },
+        "answerHints": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
     "design": {
       "default": {},
       "type": "object",

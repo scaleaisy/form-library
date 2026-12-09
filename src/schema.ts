@@ -325,6 +325,30 @@ export function formSpecJourney(spec: JourneyInput): string[] {
   return order
 }
 
+/**
+ * Config générale du builder : réglages communs à toutes les étapes, actuelles et futures.
+ * Chaque réglage est facultatif : absent, il reste tel qu’il est. Un réglage fourni s’applique
+ * à toutes les étapes concernées (il remplace les exceptions réglées étape par étape).
+ */
+const general = z.strictObject({
+  /** Affiche le temps de lecture sur les vidéos. */
+  showVideoTime: z.boolean().optional(),
+  /** Autorise l’avance rapide. Désactivée : retour en arrière autorisé, sans sauter les passages non visionnés. */
+  allowFastForward: z.boolean().optional(),
+  /** Affiche les vitesses 1×, 1,25× et 1,5× dans le lecteur vidéo intégré. */
+  playbackSpeedChoice: z.boolean().optional(),
+  /** Cadre de toutes les vidéos : portrait (9:16) ou landscape (16:9), sans modifier les fichiers. */
+  videoFormat: z.enum(FORM_SPEC_VIDEO_FORMATS).optional(),
+  /** Position des boutons compatibles : floating (flottant) ou fixed (fixe en bas en portrait, sous la vidéo en paysage). */
+  buttonPosition: z.enum(['floating', 'fixed']).optional(),
+  /** Étapes vidéo manuelles : demande confirmation avant de passer à la suite avant la fin de la vidéo. */
+  confirmBeforeContinue: z.boolean().optional(),
+  /** Affiche « Étape X sur Y » (questions et coordonnées seulement). */
+  stepCounter: z.boolean().optional(),
+  /** Ajoute de courtes consignes sous les questions (« Une seule réponse », « Appuyez pour enregistrer »). */
+  answerHints: z.boolean().optional(),
+})
+
 export const formSpecSchema = z.strictObject({
   specVersion: z.literal(FORM_SPEC_VERSION),
   name: text(120),
@@ -335,6 +359,8 @@ export const formSpecSchema = z.strictObject({
     mode: z.enum(FORM_SPEC_DISPLAY_MODES).default('classic'),
     size: z.enum(FORM_SPEC_DISPLAY_SIZES).default('medium'),
   }).default({ mode: 'classic', size: 'medium' }),
+  /** Config générale du builder (vidéos, boutons, compteur d’étapes, consignes). */
+  general: general.optional(),
   design: design.default({}),
   intro: z.strictObject({ title: text(120), subtitle: optionalText(260) }).optional(),
   contact: z.strictObject({
