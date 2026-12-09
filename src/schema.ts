@@ -30,6 +30,8 @@ export const FORM_SPEC_PROFILES = ['A', 'B', 'C', 'D'] as const
 /** screen, redirect, calendar : fin du parcours. continue : écran du résultat (étape « result »), puis le parcours continue. */
 export const FORM_SPEC_PROFILE_DESTINATIONS = ['screen', 'redirect', 'calendar', 'continue'] as const
 export const FORM_SPEC_VIDEO_FORMATS = ['portrait', 'landscape'] as const
+/** Qualification imposée par un profil : intéressant, à nourrir, pas intéressant. */
+export const FORM_SPEC_INTEREST_LEVELS = ['interesting', 'lowInterest', 'notInteresting'] as const
 /** Repères de placement d’une étape (`steps[].after`), en plus des clés de questions et d’étapes. */
 export const FORM_SPEC_STEP_START = 'start' as const
 export const FORM_SPEC_STEP_CONTACT = 'contact' as const
@@ -346,6 +348,42 @@ export function formSpecJourney(spec: JourneyInput): string[] {
   return order
 }
 
+/** Seuils de visionnage : en dessous de `favorable`, défavorable ; au-delà de `veryFavorable`, très favorable. */
+const thresholds = z.strictObject({
+  favorable: z.number().int().min(1).max(99),
+  veryFavorable: z.number().int().min(2).max(100),
+}).refine(value => value.veryFavorable > value.favorable, 'Le seuil « veryFavorable » doit dépasser « favorable ».')
+const tenths = (label: string) => z.number().int().min(0).max(100).refine(value => value % 10 === 0, `${label} : un multiple de 10, de 0 à 100.`)
+
+/** Pondération de la qualification entre réponses et visionnage des vidéos. */
+const videoWeighting = z.strictObject({
+  /** Part des vidéos dans la qualification (le reste : questions-réponses). */
+  videoShare: tenths('videoShare').optional(),
+  /** VSL de référence : clé d’une étape vidéo, d’une question avec vidéo, ou « contact » (vidéo des coordonnées). `null` : aucune. */
+  referenceVideo: z.string().min(1).max(60).nullable().optional(),
+  /** Part de la VSL de référence parmi les vidéos (le reste : vidéos annexes). */
+  referenceShare: tenths('referenceShare').optional(),
+  referenceThresholds: thresholds.optional(),
+  otherVideosThresholds: thresholds.optional(),
+  /** Étapes bonus (clés d’étapes vidéo ou de questions) : non atteintes, elles ne pénalisent pas ; atteintes, elles comptent davantage. */
+  bonusSteps: z.array(z.string().min(1).max(60)).max(50).optional(),
+  /** Toutes les étapes après la VSL de référence sont bonus. */
+  bonusAfterReference: z.boolean().optional(),
+  bonusMultiplier: z.union([z.literal(1.5), z.literal(2), z.literal(3)]).optional(),
+})
+
+const interest = z.enum(FORM_SPEC_INTEREST_LEVELS).nullable().optional()
+
+/** Préparation commerciale : privée, pour l’équipe, sans effet sur la qualification. */
+const sales = z.strictObject({
+  /** Priorités commerciales temporaires (campagne, offre, contrainte du moment). */
+  priorities: optionalText(2_000),
+  /** Arguments de l’équipe : l’IA s’en sert pour conseiller la prochaine action. Remplace la liste entière. */
+  arguments: z.array(z.strictObject({ label: text(120), detail: optionalText(1_000) })).max(20).optional(),
+  /** Valeur moyenne d’une vente, en euros. `null` la retire. */
+  dealValue: z.number().min(0).max(99_999_999.99).nullable().optional(),
+})
+
 /**
  * Config générale du builder : réglages communs à toutes les étapes, actuelles et futures.
  * Chaque réglage est facultatif : absent, il reste tel qu’il est. Un réglage fourni s’applique
@@ -398,6 +436,14 @@ export const formSpecSchema = z.strictObject({
     video: video.optional(),
   }).default({ position: 'beforeQuestions', phoneRequired: true, lastNameRequired: false, countrySelector: false }),
   qualification: z.strictObject({
+    /** Action attendue du prospect (facultatif). */
+    desiredAction: optionalText(800),
+    /** Sévérité de l’IA, de 1 (souple) à 5 (exigeante). */
+    strictness: z.number().int().min(1).max(5).optional(),
+    /** Qualification imposée par chaque profil : remplace le score pondéré. `null` revient au score. */
+    profileInterest: z.strictObject({ A: interest, B: interest, C: interest, D: interest }).optional(),
+    /** Poids des vidéos dans la qualification (visionnage). Chaque champ absent reste inchangé. */
+    videoWeighting: videoWeighting.optional(),
     offer: optionalText(1_600),
     targetAudience: optionalText(1_600),
     priceOrCommitment: optionalText(600),
@@ -406,6 +452,8 @@ export const formSpecSchema = z.strictObject({
     lowInterestProfile: optionalText(4_000),
     disqualifyingProfile: optionalText(4_000),
   }).optional(),
+  /** Préparation commerciale (priorités, arguments, valeur d’une vente). */
+  sales: sales.optional(),
   questions: z.array(question).min(1, 'Ajoutez au moins une question.').max(FORM_SPEC_RULES.maxQuestions),
   /** Étapes vidéo et agendas intercalés dans le parcours. */
   steps: z.array(step).max(FORM_SPEC_RULES.maxSteps).optional(),
