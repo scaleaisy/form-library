@@ -10,7 +10,7 @@
     "subtitle": "3 minutes, quelques questions, dont une à l’oral."
   },
   "contact": {
-    "position": "afterQuestions",
+    "position": "beforeQuestions",
     "phoneRequired": true,
     "consent": { "required": true, "text": "J’accepte d’être recontacté(e) au sujet de ma demande." }
   },

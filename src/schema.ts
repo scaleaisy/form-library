@@ -676,6 +676,14 @@ export const formSpecSchema = z.strictObject({
   const journey = formSpecJourney(spec)
   const journeyIndex = new Map(journey.map((item, index) => [item, index]))
 
+  // Coordonnées : où l'on veut, sauf après une question vocale ou un agenda.
+  const contactPlace = journeyIndex.get(FORM_SPEC_STEP_CONTACT) ?? -1
+  const lateVoice = spec.questions.find(item => item.type === 'voice' && (journeyIndex.get(item.key) ?? Infinity) < contactPlace)
+  if (lateVoice) ctx.addIssue({ code: 'custom', path: ['contact', 'position'], message: `Placez les coordonnées avant la première question vocale (« ${lateVoice.key} ») : utilisez « beforeQuestions ».` })
+  ;(spec.steps ?? []).forEach((item, index) => {
+    if (item.type === 'calendar' && (journeyIndex.get(item.key) ?? Infinity) < contactPlace) ctx.addIssue({ code: 'custom', path: ['steps', index, 'after'], message: 'Placez l’agenda après les coordonnées.' })
+  })
+
   // Diagnostics : 4 au plus, chacun relié à 3 à 5 questions à réponse unique placées avant lui, sans partage.
   const diagnostics = (spec.steps ?? []).map((item, index) => ({ item, index })).filter(entry => entry.item.type === 'diagnostic')
   if (diagnostics.length > 4) ctx.addIssue({ code: 'custom', path: ['steps'], message: 'Un formulaire contient au plus 4 diagnostics.' })
