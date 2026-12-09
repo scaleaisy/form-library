@@ -543,6 +543,82 @@
       },
       "additionalProperties": false
     },
+    "tracking": {
+      "type": "object",
+      "properties": {
+        "resultsUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metaPixel": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "pixelId": {
+                  "type": "string",
+                  "pattern": "^\\d{5,30}$"
+                },
+                "events": {
+                  "default": {
+                    "contact": false,
+                    "voiceAnswer": false,
+                    "submission": false,
+                    "qualifiedLead": []
+                  },
+                  "type": "object",
+                  "properties": {
+                    "contact": {
+                      "default": false,
+                      "type": "boolean"
+                    },
+                    "voiceAnswer": {
+                      "default": false,
+                      "type": "boolean"
+                    },
+                    "submission": {
+                      "default": false,
+                      "type": "boolean"
+                    },
+                    "qualifiedLead": {
+                      "default": [],
+                      "maxItems": 5,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "veryFavorable",
+                          "favorable",
+                          "lowFavorable",
+                          "toConfirm",
+                          "disqualified"
+                        ]
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "pixelId"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "questions": {
       "minItems": 1,
       "maxItems": 30,

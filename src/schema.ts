@@ -374,6 +374,29 @@ const videoWeighting = z.strictObject({
 
 const interest = z.enum(FORM_SPEC_INTEREST_LEVELS).nullable().optional()
 
+/** Décisions de qualification qui déclenchent l’événement Meta « QualifiedLead ». */
+export const FORM_SPEC_META_LEAD_LEVELS = ['veryFavorable', 'favorable', 'lowFavorable', 'toConfirm', 'disqualified'] as const
+
+/** Suivi publicitaire et envoi des résultats. Toute modification est validée par l’utilisateur dans ScaleAIsy. */
+const tracking = z.strictObject({
+  /** Adresse https qui reçoit chaque résultat (CRM, automatisation). `null` la retire ; absent : inchangé. */
+  resultsUrl: httpsUrl.nullable().optional(),
+  /** Pixel Meta et ses événements. `null` le retire ; absent : inchangé. */
+  metaPixel: z.strictObject({
+    pixelId: z.string().regex(/^\d{5,30}$/, 'Un identifiant de pixel Meta : 5 à 30 chiffres.'),
+    events: z.strictObject({
+      /** Coordonnées saisies (Lead). */
+      contact: z.boolean().default(false),
+      /** Réponse vocale envoyée. */
+      voiceAnswer: z.boolean().default(false),
+      /** Formulaire terminé (CompleteRegistration). */
+      submission: z.boolean().default(false),
+      /** Décisions qui déclenchent « QualifiedLead » ; liste vide : désactivé. */
+      qualifiedLead: z.array(z.enum(FORM_SPEC_META_LEAD_LEVELS)).max(5).default([]),
+    }).default({ contact: false, voiceAnswer: false, submission: false, qualifiedLead: [] }),
+  }).nullable().optional(),
+})
+
 /** Préparation commerciale : privée, pour l’équipe, sans effet sur la qualification. */
 const sales = z.strictObject({
   /** Priorités commerciales temporaires (campagne, offre, contrainte du moment). */
@@ -454,6 +477,8 @@ export const formSpecSchema = z.strictObject({
   }).optional(),
   /** Préparation commerciale (priorités, arguments, valeur d’une vente). */
   sales: sales.optional(),
+  /** Suivi publicitaire et envoi des résultats (toujours validés par l’utilisateur). */
+  tracking: tracking.optional(),
   questions: z.array(question).min(1, 'Ajoutez au moins une question.').max(FORM_SPEC_RULES.maxQuestions),
   /** Étapes vidéo et agendas intercalés dans le parcours. */
   steps: z.array(step).max(FORM_SPEC_RULES.maxSteps).optional(),
