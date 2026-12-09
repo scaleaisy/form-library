@@ -30,7 +30,7 @@
 ### Parcours
 
 - **Objectif du tunnel** [spec] (`goal`) : optin : prise de contact, sans agenda ; beforeCalendar (par défaut) : qualifier avant de proposer un rendez-vous ; afterCalendar : après la réservation, recueillir du contexte pour préparer le rendez-vous ; reactivation : relancer d’anciens contacts et faire remonter ceux à rappeler en priorité.
-- **Écran d’accueil** [spec] (`intro`) : Titre et sous-titre affichés avant la première étape.
+- **Écran d’accueil** [spec] (`intro`) : Titre et sous-titre affichés avant la première étape. En modification : absent laisse l’accueil inchangé, `null` le retire.
 - **Position du contact** [spec] (`contact.position`) : Coordonnées demandées avant ou après les questions, ou après un résultat. Jamais après une question vocale ni après un agenda : avec une question vocale, utilisez « beforeQuestions » ; placez un agenda (`steps[].type = "calendar"`) après les coordonnées.
 - **Logique conditionnelle** [spec] (`questions[].routes`) : Selon le choix, le prospect passe à une question plus loin ou termine les questions. Une destination par défaut est obligatoire.
 - **Question conditionnelle** [spec] (`questions[].showIf`) : La question s’affiche seulement si une question à choix ou à échelle placée avant a reçu l’une des réponses indiquées (clés de choix ou de plages). Sinon, elle est sautée : jamais obligatoire, hors analyse IA. Exemple : { "question": "budget", "answers": ["pas-d-investissement"] }.
@@ -62,7 +62,7 @@
 ### Affichage
 
 - **Format d’affichage** [spec] (`display.mode`) : Standard (formulaire intégrable dans une page) ou formats vidéo : Intégré et Full Page. Les formats vidéo demandent au moins une vidéo de la Vidéothèque du compte avant publication. En Intégré et Full Page, une question à choix tient en 150 caractères, chaque réponse en 72, avec 10 choix au plus.
-- **Taille** [spec] (`display.size`) : Petit, moyen ou grand.
+- **Taille** [spec] (`display.size`) : Petit, moyen ou grand. En modification, un `display` absent (ou un réglage absent dedans) laisse le format et la taille inchangés.
 - **Design** [spec] (`design`) : Un thème de la bibliothèque design, éventuellement ajusté couleur par couleur.
 - **Config générale** [spec] (`general`) : Réglages communs à toutes les étapes, actuelles et futures : `showVideoTime` (temps des vidéos), `allowFastForward` (avance rapide ; désactivée, le retour en arrière reste possible), `playbackSpeedChoice` (vitesses 1×, 1,25× et 1,5×), `videoFormat` (« portrait » ou « landscape » pour toutes les vidéos), `buttonPosition` (« floating » ou « fixed »), `confirmBeforeContinue` (confirmation avant de quitter une vidéo), `stepCounter` (« Étape X sur Y ») et `answerHints` (consignes sous les questions). Chaque réglage est facultatif : absent, il ne change pas. Fourni, il s’applique à toutes les étapes concernées et remplace les exceptions réglées étape par étape. Pour garder une exception (une seule vidéo en paysage, par exemple), laissez ce réglage tel que lire_tunnel l’a renvoyé, ou absent, et réglez la vidéo elle-même.
 - **Vidéothèque** [builder] : Menu Vidéothèque du compte : chaque vidéo s’y ajoute une fois (dans l’application, ou par le connecteur avec ajouter_videos), puis se réutilise dans plusieurs tunnels. Le format désigne une vidéo par son identifiant (outil videotheque) ; une vidéo posée dans le builder hors Vidéothèque n’est pas décrite, et reste inchangée.

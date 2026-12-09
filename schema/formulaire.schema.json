@@ -224,22 +224,29 @@
       "additionalProperties": false
     },
     "intro": {
-      "type": "object",
-      "properties": {
-        "title": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 120
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "subtitle": {
+              "type": "string",
+              "maxLength": 260
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "additionalProperties": false
         },
-        "subtitle": {
-          "type": "string",
-          "maxLength": 260
+        {
+          "type": "null"
         }
-      },
-      "required": [
-        "title"
-      ],
-      "additionalProperties": false
+      ]
     },
     "contact": {
       "default": {
