@@ -225,7 +225,7 @@ tester lui-même ou le transmettre à un collaborateur.
 
 - Les réponses envoyées par ce lien restent des tests : elles apparaissent dans les
   contacts marquées « [TEST] … (lien partagé) » et ne sont transmises à aucun outil
-  (webhook, GoHighLevel, Pipeline).
+  (envoi automatique, GoHighLevel, Pipeline).
 - Le lien est valable 14 jours (`valable_jusqu_au`). L’utilisateur le renouvelle ou le
   coupe depuis la page de test du tunnel, dans ScaleAIsy.
 - Un tunnel archivé n’a pas de lien de test. Sur un compte en lecture seule, le lien
