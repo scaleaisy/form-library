@@ -215,6 +215,22 @@ Après chaque `creer_tunnel` ou `modifier_tunnel`, et dans `lire_tunnel`, le blo
 
 Ne rendez pas la main sur un tunnel qui ne peut pas être publié sans l’avoir dit.
 
+### Faire tester le parcours
+
+`creer_tunnel`, `modifier_tunnel` et `lire_tunnel` renvoient `lien_test` : un lien
+public vers le dernier brouillon enregistré, en mode test **Débloqué** (avance rapide
+libre, boutons vidéo disponibles tout de suite), qui s’ouvre **sans connexion**.
+Donnez son `url` à l’utilisateur après chaque création ou modification : il peut
+tester lui-même ou le transmettre à un collaborateur.
+
+- Les réponses envoyées par ce lien restent des tests : elles apparaissent dans les
+  contacts marquées « [TEST] … (lien partagé) » et ne sont transmises à aucun outil
+  (webhook, GoHighLevel, Pipeline).
+- Le lien est valable 14 jours (`valable_jusqu_au`). L’utilisateur le renouvelle ou le
+  coupe depuis la page de test du tunnel, dans ScaleAIsy.
+- Un tunnel archivé n’a pas de lien de test. Sur un compte en lecture seule, le lien
+  n’est renvoyé que s’il a déjà été créé.
+
 ### Nom d’un tunnel
 
 `lister_tunnels` et `lire_tunnel` donnent le nom structuré (rôle · catégorie ·
