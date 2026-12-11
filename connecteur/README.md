@@ -145,7 +145,7 @@ modifier, rappelle-lui comment activer les modifications (section 2).
 | `annonces_tunnel` | Publicités Facebook gagnantes d’un tunnel en ligne : visiteurs, contacts et rendez-vous par annonce. |
 | `scripts_videos` | Texte de chaque vidéo d’un tunnel, minuté. |
 | `benchmark` | Points de friction comparés aux références de la niche. |
-| `analyse_compte` | Tableau de bord : bilan par étape commerciale, classement des tunnels, ROAS estimé. |
+| `analyse_compte` | Tableau de bord : bilan par étape commerciale, classement des tunnels, ROAS (CA ÷ spend). |
 | `lister_contacts` / `lire_reponse` | Leads, réponses transcrites, qualification par l’IA. |
 | `lire_tunnel` | Contenu d’un tunnel au format ScaleAIsy. |
 | `format_tunnel` | Tout ce que permet le builder : à lire avant de concevoir un tunnel. |
@@ -156,6 +156,23 @@ modifier, rappelle-lui comment activer les modifications (section 2).
 
 Espace pro, en plus : `lister_mes_clients` et `synthese_portefeuille`. Chaque autre
 outil prend alors `compte_client`.
+
+### Lire les chiffres
+
+Les chiffres du connecteur sont ceux du Tableau de bord, avec les mêmes règles :
+
+- **Jours terminés** : « 28 jours » va de J−28 à J−1 (heure de Paris), jamais
+  aujourd’hui. Idem pour 7 et 90 jours.
+- **Présence** = shows ÷ rendez-vous pris sur la période, partout.
+- **Spend du compte** (situation, ROAS du compte) = tout le spend Meta relevé, y
+  compris celui qui n’est rattaché à aucun tunnel (`depenseNonRattachee`). Le spend
+  d’un tunnel ne compte que sa part. `sourceDepense` dit si le spend est réel ou
+  estimé ; quand le réel ne couvre qu’une partie de la période, `depenseEstimee`
+  donne la part estimée des jours manquants.
+- **RDV replacé** : un rendez-vous annulé puis recréé par l’équipe dans GoHighLevel
+  compte pour **1** RDV. Une vraie nouvelle prise de rendez-vous un autre jour en
+  compte 2.
+- `null` = « non mesuré », jamais zéro.
 
 ### Modifier (si les modifications sont actives)
 
@@ -225,7 +242,7 @@ tester lui-même ou le transmettre à un collaborateur.
 
 - Les réponses envoyées par ce lien restent des tests : elles apparaissent dans les
   contacts marquées « [TEST] … (lien partagé) » et ne sont transmises à aucun outil
-  (webhook, GoHighLevel, Pipeline).
+  (envoi automatique, GoHighLevel, Pipeline).
 - Le lien est valable 14 jours (`valable_jusqu_au`). L’utilisateur le renouvelle ou le
   coupe depuis la page de test du tunnel, dans ScaleAIsy.
 - Un tunnel archivé n’a pas de lien de test. Sur un compte en lecture seule, le lien
