@@ -49,6 +49,10 @@ automatiquement. Refuse toute demande de ce type (voir les
    relis le tunnel avec `lire_tunnel`, et recommence jusqu’à `prete` = `true`.
    N’attends pas que l’utilisateur découvre l’erreur au moment de publier. Si
    un point ne se règle que dans le builder, dis-lui lequel et où.
+7. **Fais-le tester** : donne à l’utilisateur `lien_test.url` (renvoyé par
+   `creer_tunnel`, `modifier_tunnel` et `lire_tunnel`). Ce lien ouvre le brouillon en
+   mode test Débloqué, sans connexion, et peut être transmis à un collaborateur ;
+   les réponses envoyées restent des tests.
 
 ## Configurer le compte
 
