@@ -99,8 +99,10 @@ Seuls Claude, ChatGPT et les agents qui tournent sur l’ordinateur de l’utili
     (champ `modifiable` de `lister_mes_clients`) ;
   - la suppression d’un compte reste réservée à son titulaire.
 - Une **nouvelle connexion** (ou un autre assistant) repart en lecture seule :
-  réactivez les modifications, puis **ouvrez une nouvelle conversation** pour que
-  l’agent voie ses nouveaux outils.
+  réactivez les modifications **après** la connexion. Les outils de modification
+  sont toujours visibles ; ils répondent « lecture seule » tant que les
+  modifications ne sont pas activées, puis fonctionnent aussitôt, sans nouvelle
+  conversation.
 
 ## 3. Check-up de la connexion
 
