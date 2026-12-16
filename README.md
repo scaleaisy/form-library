@@ -45,6 +45,7 @@ droits nécessaires, puis y crée le pipeline et les workflows : voir [`ghl/`](g
 | [`designs/`](designs) | Les thèmes de couleurs du builder. |
 | [`compte/`](compte) | Gabarits pour configurer le compte (contexte de qualification, profils). |
 | [`sur-mesure/`](sur-mesure) | Guide, exemple et banc de test des formulaires sur mesure. |
+| [`skills/`](skills) | Skills gratuits pour ton agent IA, dont le Rapport du lundi. |
 | [`src/`](src) | Le format officiel et le validateur. |
 
 ## Valider un formulaire hors ligne
