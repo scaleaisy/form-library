@@ -109,15 +109,15 @@ demande à l'utilisateur de coller cette ligne dans les instructions de son proj
 
 ### 5.3 Ta niche, ta stratégie, ta tranche de panier
 
-Lis la liste officielle : `GET https://scaleaisy.com/api/reperes` (niches, stratégies, tranches de panier,
-colonnes). Choisis la niche la plus proche et la stratégie réellement utilisée. En cas de doute, pose
+Lis la liste officielle : `GET https://scaleaisy.com/reperes` (niches, stratégies, tranches de panier,
+champs). Choisis la niche la plus proche et la stratégie réellement utilisée. En cas de doute, pose
 **une** question à l'utilisateur, puis garde la réponse avec l'identifiant.
 
 ### 5.4 Calculer les taux et prix de la semaine
 
-Sur la dernière semaine complète, calcule **toutes les colonnes que tu peux** (laisse vide ce que tu ne sais pas) :
+Sur la dernière semaine complète, calcule **tous les champs que tu peux** (laisse vide ce que tu ne sais pas) :
 
-| Colonne | Calcul |
+| Champ | Calcul |
 | --- | --- |
 | `cpm_eur` | dépense ÷ impressions × 1 000 |
 | `ctr_lien_pct` | clics sur le lien ÷ impressions, en % |
@@ -136,14 +136,14 @@ Sur la dernière semaine complète, calcule **toutes les colonnes que tu peux** 
 | `ventes_10k_personnes` | ventes ÷ personnes touchées × 10 000 |
 
 Mêmes règles de comptage qu'en section 1. Taux en % (0 à 100), prix en euros, sans symbole.
-Il faut au moins 3 colonnes ; plus il y en a, plus le repère est riche.
+Il faut au moins 3 champs ; plus il y en a, plus le repère est riche.
 
 ### 5.5 Partager et recevoir
 
 Envoie une seule fois par semaine (un nouvel envoi la même semaine remplace le précédent) :
 
 ```
-POST https://scaleaisy.com/api/reperes
+POST https://scaleaisy.com/reperes
 Content-Type: application/json
 
 { "participant": "<ton identifiant>", "marche": "b2b|b2c|both", "niche": "<id>", "strategie": "<id>",
@@ -151,12 +151,12 @@ Content-Type: application/json
 ```
 
 Si tu ne peux faire que des requêtes GET, utilise la même adresse avec `partager=1` et les mêmes champs en
-paramètres : `https://scaleaisy.com/api/reperes?partager=1&participant=…&marche=…&niche=…&strategie=…&panier=…&cout_rdv_eur=62&…`
+paramètres : `https://scaleaisy.com/reperes?partager=1&participant=…&marche=…&niche=…&strategie=…&panier=…&cout_rdv_eur=62&…`
 
 La réponse contient :
 - `reperes` : médianes de ta niche cette semaine (au niveau le plus précis qui compte au moins 5 participants),
   et leur évolution face à la semaine d'avant ; `null` tant que le repère est en construction ;
-- `tendance_semaine` : pour chaque colonne, la variation médiane de chaque participant face à sa propre
+- `tendance_semaine` : pour chaque champ, la variation médiane de chaque participant face à sa propre
   semaine d'avant, avec sa lecture (`meilleure`, `moins bonne` ou `stable`).
 
 Si l'adresse ne répond pas, dis-le en une ligne et termine le rapport sans repère. N'invente jamais un repère.
