@@ -21,6 +21,7 @@ l’emploi sont dans [`connecteur/prompts.md`](connecteur/prompts.md).
 
 Vous utilisez GoHighLevel ? Votre agent connecte votre sous-compte avec les seuls
 droits nécessaires, puis y crée le pipeline et les workflows : voir [`ghl/`](ghl/README.md).
+Sur Zoho CRM, la connexion se fait en un clic, sans clé : voir [`zoho/`](zoho/README.md).
 
 ## Démarrer en 3 étapes
 

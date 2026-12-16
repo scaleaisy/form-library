@@ -164,6 +164,12 @@ lien où l’utilisateur colle sa clé, jamais dans la conversation), puis, si t
 aussi connecté à GoHighLevel, [`ghl/mise-en-place.md`](ghl/mise-en-place.md) pour
 créer le pipeline et les workflows.
 
+## Connecter Zoho CRM
+
+Si l’utilisateur travaille avec Zoho CRM, suis [`zoho/README.md`](zoho/README.md) :
+la connexion se fait par un bouton dans ScaleAIsy, sans clé à copier ; un seul
+CRM par compte.
+
 ## Langue
 
 Écris les textes dans la langue du public visé (`language` : `fr`, `en`, `es`

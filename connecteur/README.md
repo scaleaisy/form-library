@@ -154,6 +154,7 @@ modifier, rappelle-lui comment activer les modifications (section 2).
 | `etat_sur_mesure` | Étape d’un tunnel sur mesure et prochaine action. |
 | `videotheque` | Vidéos de la Vidéothèque (nom, dossier, hébergement, tunnels qui les utilisent, script), dossiers et place restante selon le forfait. |
 | `connexion_ghl` | Compte ScaleAIsy : état de la connexion GoHighLevel par API, droits exacts à cocher, lien où l’utilisateur colle sa clé. Guide : [`ghl/`](../ghl/README.md). |
+| `connexion_zoho` | Compte ScaleAIsy : état de la connexion Zoho CRM par API (bouton de connexion, sans clé), champs créés, derniers envois et relevés. Guide : [`zoho/`](../zoho/README.md). |
 | `historique_actions` | Dernières modifications faites par l’agent et leur statut (espace pro : seulement les modifications faites par l’agence). |
 
 Espace pro, en plus : `lister_mes_clients` et `synthese_portefeuille`. Chaque autre
