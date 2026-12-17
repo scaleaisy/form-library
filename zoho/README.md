@@ -37,6 +37,24 @@ tout. **Il n’y a aucune clé à copier.**
    elle dans Zoho CRM que la fiche existe, avec le tag `scaleaisy`, les champs
    remplis et la note « Analyse ScaleAIsy ».
 
+## Le CRM appartient à votre client
+
+Une agence gère souvent le compte ScaleAIsy, alors que le CRM est celui de son
+client. Le client n’a pas besoin de compte ScaleAIsy ni de vous donner d’accès :
+
+1. Appelle **`lien_connexion_crm`**. La création du lien est soumise à la
+   validation de l’utilisateur (ou du propriétaire de l’agence) dans ScaleAIsy :
+   donne-lui le lien de validation renvoyé.
+2. Une fois validé, rappelle `lien_connexion_crm` : il renvoie `lien_a_envoyer`.
+3. L’utilisateur envoie ce lien à son client. Le client l’ouvre, choisit
+   Zoho CRM (bouton) ou GoHighLevel (clé collée sur la page) et se connecte
+   lui-même.
+
+Le lien ne sert qu’une fois, reste valable 7 jours et peut être annulé dans le menu
+**Compte**. Le titulaire du compte reçoit un e-mail dès que le CRM est connecté.
+Le même lien se crée aussi à la main : menu **Compte**, carte « Faire connecter le
+CRM par votre client ».
+
 ## 3. Ce que ScaleAIsy envoie
 
 - **Fiche** : si la personne est déjà dans les **Contacts** (même e-mail), son
