@@ -80,6 +80,10 @@ réutilise jamais une autre clé.
 dans le sous-compte. Tous les tunnels actifs envoient alors leurs contacts à
 GoHighLevel, à la place de leur lien de notification.
 
+**Le sous-compte appartient à votre client ?** Il peut coller lui-même sa clé,
+sans compte ScaleAIsy : voir [le lien de connexion CRM](../zoho/README.md#le-crm-appartient-à-votre-client)
+(outil `lien_connexion_crm`).
+
 ## 4. Ce que ScaleAIsy envoie
 
 - **Contact** créé ou mis à jour (e-mail, téléphone, nom), sans doublon.
