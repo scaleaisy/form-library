@@ -181,10 +181,10 @@ Les chiffres du connecteur sont ceux du Tableau de bord, avec les mêmes règles
 
 | Outil | Utilité | Validation |
 | --- | --- | --- |
-| `configurer_compte` | Identité, chiffres, contexte de qualification. | Aperçu + lien |
+| `configurer_compte` | Identité, chiffres, contexte de qualification, URL de secours par défaut des tunnels hors ligne (`url_secours_defaut`). | Aperçu + lien |
 | `creer_tunnel` | Crée un tunnel en brouillon, avec son nom structuré si `pilot` le donne. | Directe |
 | `modifier_tunnel` | Modifie un brouillon et le nom structuré. Tunnel en ligne : seulement sur demande, son brouillon. | Directe (brouillon), aperçu + lien (en ligne) |
-| `regler_tunnel` | Acquisition du Pilotage (part Ads, budgets, objectif), destination des contacts dans le Pipeline selon le résultat, adresse personnalisée. Valeurs actuelles dans `lire_tunnel` (`reglages_tunnel`). Seulement sur demande. | Aperçu + lien, toujours |
+| `regler_tunnel` | Acquisition du Pilotage (part Ads, budgets, objectif), destination des contacts dans le Pipeline selon le résultat, adresse personnalisée, URL de secours (`url_secours`). Valeurs actuelles dans `lire_tunnel` (`reglages_tunnel`). Seulement sur demande. | Aperçu + lien, toujours |
 | `lien_connexion_crm` | Lien à envoyer au client propriétaire du CRM : il connecte lui-même Zoho CRM ou GoHighLevel au compte, sans compte ScaleAIsy. Rappelez l’outil après validation pour obtenir le lien. Voir [`zoho/`](../zoho/README.md#le-crm-appartient-à-votre-client). | Aperçu + lien, toujours |
 | `publier_tunnel` | Espace pro : met en ligne le brouillon d’un tunnel, seulement sur demande. | Aperçu + lien |
 | `archiver_tunnels` | Range des brouillons dans « Archivé » ; un tunnel désactivé seulement nommément, sur demande. | Directe |
