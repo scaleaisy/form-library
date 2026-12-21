@@ -15,7 +15,7 @@ tout. **Il n’y a aucune clé à copier.**
 - La personne se connecte avec un **administrateur** de son Zoho CRM (il faut
   pouvoir créer des champs personnalisés).
 - **Un seul CRM par compte ScaleAIsy** : si GoHighLevel est connecté par API, il
-  faut d’abord le déconnecter (menu **Compte**, carte GoHighLevel).
+  faut d’abord le déconnecter (menu **Compte**, onglet **Connexions**, carte GoHighLevel).
 - Toutes les régions Zoho sont prises en charge (Europe, États-Unis, Inde,
   Australie, Japon, Canada…) : la bonne est reconnue à la connexion.
 
@@ -52,7 +52,7 @@ client. Le client n’a pas besoin de compte ScaleAIsy ni de vous donner d’acc
 
 Le lien ne sert qu’une fois, reste valable 7 jours et peut être annulé dans le menu
 **Compte**. Le titulaire du compte reçoit un e-mail dès que le CRM est connecté.
-Le même lien se crée aussi à la main : menu **Compte**, carte « Faire connecter le
+Le même lien se crée aussi à la main : menu **Compte**, onglet **Connexions**, carte « Faire connecter le
 CRM par votre client ».
 
 ## 3. Ce que ScaleAIsy envoie
