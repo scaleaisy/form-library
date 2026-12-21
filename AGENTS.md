@@ -116,6 +116,8 @@ et précis donnent une qualification juste ; une phrase courte ne suffit pas.
   (round robin, rappels et workflows). Identifiants : outil `agendas_ghl`.
   `"style": "questions"` propose le premier créneau libre, puis le suivant. Toujours
   après les coordonnées ; `"scaleaisy": null` revient à l’agenda par lien.
+  Le Calendly appartient au client ? `lien_connexion_crm` avec `"pour": "calendly"`
+  donne un lien qu’il ouvre sans compte ScaleAIsy pour connecter lui-même son Calendly.
 - **Config générale** : `general` règle d’un coup ce qui vaut pour tout le
   tunnel (temps des vidéos, avance rapide, choix de vitesse, format portrait ou
   paysage, bouton flottant ou fixe, confirmation avant de quitter une vidéo,
