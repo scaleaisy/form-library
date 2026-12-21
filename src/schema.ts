@@ -335,7 +335,7 @@ const calendarStep = z.strictObject({
    * Agenda ScaleAIsy : les créneaux du calendrier du client affichés par le tunnel, RDV créé par API dans son outil.
    * `provider` : « ghl » (défaut, connexion API GoHighLevel avec calendars/events.write) ou « calendly » (Calendly
    * connecté dans Compte). `calendarId` : un calendrier GoHighLevel ou un type d’événement Calendly de l’outil `agendas_ghl`.
-   * `style` : « grid » (grille de créneaux) ou « questions » (premier créneau libre proposé d’abord). `null` revient à l’agenda intégré.
+   * `style` : « grid » (grille de créneaux) ou « questions » (jour par jour, le plus tôt d’abord, puis la grille). `null` revient à l’agenda intégré.
    */
   scaleaisy: z.strictObject({
     provider: z.enum(['ghl', 'calendly']).optional(),

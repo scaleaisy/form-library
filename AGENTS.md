@@ -114,7 +114,8 @@ et précis donnent une qualification juste ; une phrase courte ne suffit pas.
   sur l’étape agenda (`"provider": "calendly"` avec un type d’événement Calendly).
   Le prospect réserve dans le tunnel et le RDV est créé dans l’outil du client
   (round robin, rappels et workflows). Identifiants : outil `agendas_ghl`.
-  `"style": "questions"` propose le premier créneau libre, puis le suivant. Toujours
+  `"style": "questions"` demande jour par jour, le plus tôt d’abord, puis ouvre
+  la grille après 3 jours refusés. Toujours
   après les coordonnées ; `"scaleaisy": null` revient à l’agenda par lien.
   Le Calendly appartient au client ? `lien_connexion_crm` avec `"pour": "calendly"`
   donne un lien qu’il ouvre sans compte ScaleAIsy pour connecter lui-même son Calendly.
