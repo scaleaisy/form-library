@@ -1,6 +1,7 @@
 // Copie du format officiel ScaleAIsy. Ne pas modifier ici : les changements
 // arrivent depuis la plateforme à chaque version.
 import { z } from 'zod'
+import { DARK_FIELD_BACKGROUND_LIGHTEN } from './field-background.ts'
 
 /**
  * Contrat d’un thème de couleurs.
@@ -52,12 +53,27 @@ export function contrastRatio(first: string, second: string) {
   return (light + 0.05) / (dark + 0.05)
 }
 
-/** Lisibilité minimale exigée de tout thème : textes (WCAG AA) et éléments d’interface visibles. */
+/**
+ * Fond réel d’un champ de saisie posé sur `backgroundColor` : blanc sur un fond clair,
+ * teinte légèrement éclaircie du fond sur un fond sombre (même règle que le rendu public).
+ */
+export function designFieldBackground(backgroundColor: string) {
+  const darkSurface = contrastRatio(backgroundColor, '#FFFFFF') > contrastRatio(backgroundColor, '#000000')
+  if (!darkSurface) return '#FFFFFF'
+  const channels = [1, 3, 5].map(offset => parseInt(backgroundColor.slice(offset, offset + 2), 16))
+  return `#${channels.map(channel => Math.round(channel + (255 - channel) * DARK_FIELD_BACKGROUND_LIGHTEN).toString(16).padStart(2, '0')).join('').toUpperCase()}`
+}
+
+/**
+ * Lisibilité minimale exigée de tout thème : les couples réellement affichés
+ * (texte sur la carte, texte saisi sur le fond du champ, texte des boutons,
+ * couleur principale des cases, curseurs et progression sur la carte).
+ */
 export function designReadabilityIssues(preset: DesignPreset) {
   const { settings } = preset
   const checks: Array<[string, string, string, number]> = [
     ['Texte sur le fond', settings.textColor, settings.backgroundColor, MIN_TEXT_CONTRAST],
-    ['Texte des champs sur le fond', settings.fieldTextColor, settings.backgroundColor, MIN_TEXT_CONTRAST],
+    ['Texte des champs sur le fond des champs', settings.fieldTextColor, designFieldBackground(settings.backgroundColor), MIN_TEXT_CONTRAST],
     ['Texte des boutons sur la couleur principale', settings.buttonTextColor, settings.primaryColor, MIN_TEXT_CONTRAST],
     ['Couleur principale sur le fond (cases, curseur, progression)', settings.primaryColor, settings.backgroundColor, MIN_CONTROL_CONTRAST],
   ]
