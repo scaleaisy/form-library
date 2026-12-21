@@ -77,7 +77,7 @@ réutilise jamais une autre clé.
 3. Valide, puis copie la clé affichée (elle commence par `pit-`) : GoHighLevel ne
    la montre qu’une fois.
 4. Copie l’ID du sous-compte (**Paramètres › Profil d’entreprise**).
-5. Dans ScaleAIsy, menu **Compte**, carte **GoHighLevel par API** : colle la clé et
+5. Dans ScaleAIsy, menu **Compte**, onglet **Connexions**, carte **GoHighLevel par API** : colle la clé et
    l’ID, puis **Tester et connecter**. La clé est chiffrée et n’est plus jamais
    affichée, ni à la personne, ni à son équipe, ni aux agents IA.
 

@@ -269,7 +269,7 @@ Un tunnel créé sans `pilot` arrive « À classer » : rappelez-le à l’utili
 - **Auto-pilote** : dès le forfait 297 €, ScaleAIsy teste seul des réglages de
   présentation d’un tunnel publié et garde ceux qui marchent. Il ne touche jamais aux
   questions, prix, liens ni vidéos.
-- **GoHighLevel** : la connexion directe se règle dans le menu **Compte**
+- **GoHighLevel** : la connexion directe se règle dans le menu **Compte**, onglet **Connexions**
   (« GoHighLevel par API ») ; les contacts y partent ensuite automatiquement. Si
   l’agent est aussi connecté à GoHighLevel, il guide la connexion puis crée le
   pipeline et les workflows : suivre [`ghl/README.md`](../ghl/README.md). La clé
