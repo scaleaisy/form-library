@@ -48,7 +48,7 @@ réutilise jamais une autre clé.
 1. Dans le sous-compte GoHighLevel : **Paramètres › Intégrations privées ›
    Créer une nouvelle intégration**. Nom : « ScaleAIsy ».
 2. Onglet **Portée** : tape chaque code dans la recherche et coche **uniquement ces
-   8 cases**. Le compteur doit afficher « 8 de … sélectionné(s) ». Ne coche jamais
+   10 cases**. Le compteur doit afficher « 10 de … sélectionné(s) ». Ne coche jamais
    « Sélectionner tout ».
 
    | Code à cocher | Pour quoi faire |
@@ -61,19 +61,11 @@ réutilise jamais une autre clé.
    | `calendars.readonly` | relever les RDV |
    | `calendars/events.readonly` | relever les RDV et les présences |
    | `payments/transactions.readonly` | relever les paiements (ventes et chiffre d’affaires) |
+   | `calendars/events.write` | Agenda ScaleAIsy : créer et déplacer dans le calendrier les RDV pris dans les tunnels (avec ton round robin, tes rappels et tes workflows) |
+   | `adPublishing.readonly` | relever le spend réel des pubs Meta connectées à GoHighLevel, pour un prix du RDV réel |
 
    Aucun autre droit n’est utile : ni conversations, ni écriture sur les paiements,
    ni workflows, ni utilisateurs, ni écriture sur les opportunités.
-
-   **Facultatif** : si le compte publicitaire Meta est connecté à GoHighLevel, coche
-   aussi `adPublishing.readonly` (lecture des rapports publicitaires). ScaleAIsy
-   relève alors le spend réel de chaque pub et affiche le prix du RDV réel au lieu
-   du prix estimé. Sans ce droit, tout marche comme avant.
-
-   **Facultatif** : pour l’**Agenda ScaleAIsy** (le prospect réserve dans le tunnel et
-   le RDV est créé dans ton calendrier GoHighLevel, avec ton round robin, tes rappels
-   et tes workflows), coche aussi `calendars/events.write`. Sans ce droit, l’agenda
-   intégré par lien marche comme avant.
 3. Valide, puis copie la clé affichée (elle commence par `pit-`) : GoHighLevel ne
    la montre qu’une fois.
 4. Copie l’ID du sous-compte (**Paramètres › Profil d’entreprise**).
