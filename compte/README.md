@@ -43,7 +43,6 @@ pour chaque champ ci-dessous.
 | `panier_moyen` | Le montant moyen d’une vente, en euros HT, sans texte. |
 | `taux_closing` | Le pourcentage de rendez-vous qui se transforment en vente. |
 | `marche` et `niche` | Toujours ensemble, avec une valeur donnée par `options_compte`. |
-| `prix_rdv` | Le prix de référence d’un rendez-vous, en euros : le montant au-delà duquel un RDV paraît trop cher. Exigé pour publier un tunnel. Un montant, ou `"scaleaisy"` pour reprendre le prix proposé pour la niche (`prix_rdv_scaleaisy` dans `options_compte`), qui suit ensuite ce prix. |
 
 ## Contexte de qualification, champ par champ
 

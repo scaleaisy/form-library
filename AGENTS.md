@@ -109,6 +109,12 @@ et précis donnent une qualification juste ; une phrase courte ne suffit pas.
   `liens_apres_reservation[].lien_a_coller` (renvoyé par `lire_tunnel`) à coller dans
   la redirection de son calendrier : lien de la page de son site si le tunnel y est
   intégré, sinon lien direct. Ne le mets jamais dans `calendarUrl`.
+- **Agenda ScaleAIsy** (GoHighLevel connecté par API) : à la place d’une page de
+  réservation, `"scaleaisy": { "calendarId": "…", "style": "grid" }` sur l’étape agenda.
+  Le prospect réserve dans le tunnel et le RDV est créé dans ce calendrier GoHighLevel
+  (round robin, rappels et workflows du client). Identifiants : outil `agendas_ghl`.
+  `"style": "questions"` propose le premier créneau libre, puis le suivant. Toujours
+  après les coordonnées ; `"scaleaisy": null` revient à l’agenda par lien.
 - **Config générale** : `general` règle d’un coup ce qui vaut pour tout le
   tunnel (temps des vidéos, avance rapide, choix de vitesse, format portrait ou
   paysage, bouton flottant ou fixe, confirmation avant de quitter une vidéo,

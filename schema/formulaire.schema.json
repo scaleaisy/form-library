@@ -1723,6 +1723,34 @@
               "calendarUrl": {
                 "type": "string",
                 "maxLength": 2000
+              },
+              "scaleaisy": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "calendarId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                      },
+                      "style": {
+                        "default": "grid",
+                        "type": "string",
+                        "enum": [
+                          "grid",
+                          "questions"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "calendarId"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [

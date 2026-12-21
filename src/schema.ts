@@ -331,6 +331,15 @@ const calendarStep = z.strictObject({
   after: z.string().min(1),
   /** Lien de l’agenda (adresse https, jamais de code HTML). Absent : agenda à compléter. */
   calendarUrl: httpsUrl.optional(),
+  /**
+   * Agenda ScaleAIsy : les créneaux du calendrier GoHighLevel du client affichés par le tunnel, RDV créé par API
+   * (connexion API GoHighLevel avec calendars/events.write). `calendarId` : un calendrier de l’outil `calendriers_ghl`.
+   * `style` : « grid » (grille de créneaux) ou « questions » (premier créneau libre proposé d’abord). `null` revient à l’agenda intégré.
+   */
+  scaleaisy: z.strictObject({
+    calendarId: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/, 'Identifiant de calendrier GoHighLevel invalide.'),
+    style: z.enum(['grid', 'questions']).default('grid'),
+  }).nullable().optional(),
 })
 
 /**

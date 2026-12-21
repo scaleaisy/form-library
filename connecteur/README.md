@@ -99,10 +99,8 @@ Seuls Claude, ChatGPT et les agents qui tournent sur l’ordinateur de l’utili
     (champ `modifiable` de `lister_mes_clients`) ;
   - la suppression d’un compte reste réservée à son titulaire.
 - Une **nouvelle connexion** (ou un autre assistant) repart en lecture seule :
-  réactivez les modifications **après** la connexion. Les outils de modification
-  sont toujours visibles ; ils répondent « lecture seule » tant que les
-  modifications ne sont pas activées, puis fonctionnent aussitôt, sans nouvelle
-  conversation.
+  réactivez les modifications, puis **ouvrez une nouvelle conversation** pour que
+  l’agent voie ses nouveaux outils.
 
 ## 3. Check-up de la connexion
 
@@ -154,6 +152,7 @@ modifier, rappelle-lui comment activer les modifications (section 2).
 | `etat_sur_mesure` | Étape d’un tunnel sur mesure et prochaine action. |
 | `videotheque` | Vidéos de la Vidéothèque (nom, dossier, hébergement, tunnels qui les utilisent, script), dossiers et place restante selon le forfait. |
 | `connexion_ghl` | Compte ScaleAIsy : état de la connexion GoHighLevel par API, droits exacts à cocher, lien où l’utilisateur colle sa clé. Guide : [`ghl/`](../ghl/README.md). |
+| `agendas_ghl` | Compte ScaleAIsy : calendriers GoHighLevel utilisables par l’Agenda ScaleAIsy (`steps[].scaleaisy.calendarId`), le RDV étant créé dans GoHighLevel. |
 | `connexion_zoho` | Compte ScaleAIsy : état de la connexion Zoho CRM par API (bouton de connexion, sans clé), champs créés, derniers envois et relevés. Guide : [`zoho/`](../zoho/README.md). |
 | `historique_actions` | Dernières modifications faites par l’agent et leur statut (espace pro : seulement les modifications faites par l’agence). |
 
@@ -181,10 +180,10 @@ Les chiffres du connecteur sont ceux du Tableau de bord, avec les mêmes règles
 
 | Outil | Utilité | Validation |
 | --- | --- | --- |
-| `configurer_compte` | Identité, chiffres, prix de référence du RDV (`prix_rdv`, exigé pour publier), contexte de qualification, URL de secours par défaut des tunnels hors ligne (`url_secours_defaut`). | Aperçu + lien |
+| `configurer_compte` | Identité, chiffres, contexte de qualification. | Aperçu + lien |
 | `creer_tunnel` | Crée un tunnel en brouillon, avec son nom structuré si `pilot` le donne. | Directe |
 | `modifier_tunnel` | Modifie un brouillon et le nom structuré. Tunnel en ligne : seulement sur demande, son brouillon. | Directe (brouillon), aperçu + lien (en ligne) |
-| `regler_tunnel` | Acquisition du Pilotage (part Ads, budgets, objectif), destination des contacts dans le Pipeline selon le résultat, adresse personnalisée, URL de secours (`url_secours`). Valeurs actuelles dans `lire_tunnel` (`reglages_tunnel`). Seulement sur demande. | Aperçu + lien, toujours |
+| `regler_tunnel` | Acquisition du Pilotage (part Ads, budgets, objectif), destination des contacts dans le Pipeline selon le résultat, adresse personnalisée. Valeurs actuelles dans `lire_tunnel` (`reglages_tunnel`). Seulement sur demande. | Aperçu + lien, toujours |
 | `lien_connexion_crm` | Lien à envoyer au client propriétaire du CRM : il connecte lui-même Zoho CRM ou GoHighLevel au compte, sans compte ScaleAIsy. Rappelez l’outil après validation pour obtenir le lien. Voir [`zoho/`](../zoho/README.md#le-crm-appartient-à-votre-client). | Aperçu + lien, toujours |
 | `publier_tunnel` | Espace pro : met en ligne le brouillon d’un tunnel, seulement sur demande. | Aperçu + lien |
 | `archiver_tunnels` | Range des brouillons dans « Archivé » ; un tunnel désactivé seulement nommément, sur demande. | Directe |
