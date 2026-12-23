@@ -115,8 +115,16 @@ mis à jour à la fin si le prospect répond à d’autres questions.
 - **RDV** pris dans les calendriers du sous-compte.
 - **Présence** : RDV au statut « showed » (présent).
 - **Vente** : **premier paiement réussi** du contact dans GoHighLevel (Paiements ›
-  Transactions), après sa réponse au tunnel. Montant et remboursements suivent les
+  Transactions), après sa réponse au tunnel, d’un montant au moins égal au
+  **montant minimum d’une vente** du compte. Montant et remboursements suivent les
   transactions.
+
+**Montant minimum d’une vente (obligatoire).** Le relevé voit tous les paiements du
+sous-compte : un livre à 11 € ou un petit produit serait compté comme vente. Dès que
+la connexion est faite, demande à la personne sous quel montant un paiement n’est pas
+une vraie vente, et enregistre-le avec `configurer_compte` (`montant_min_vente`).
+Sans valeur, 100 € s’appliquent ; tant qu’il n’est pas renseigné, la création et la
+publication de tunnels sont bloquées.
 
 Un workflow de remontée vers ScaleAIsy devient donc inutile. Les opportunités ne
 sont pas lues : une opportunité marquée **Gagnée** ne compte pas comme vente. Si

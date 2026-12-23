@@ -106,7 +106,9 @@ l’offre) : largement assez pour un usage normal.
 - **RDV** : réunions (module Réunions) liées à la fiche, créées après la
   connexion. Un agenda Calendly relié à Zoho remonte donc aussi.
 - **Vente** : **affaire passée en « Gagnée »** liée au contact. Le montant de
-  l’affaire est repris comme montant de la vente.
+  l’affaire est repris comme montant de la vente. Une affaire d’un montant inférieur au
+  **montant minimum d’une vente** du compte n’est pas comptée : à renseigner avec
+  `configurer_compte` (`montant_min_vente`) dès la connexion, il est obligatoire.
 - **Présences (shows)** : Zoho n’a pas de champ standard pour noter qu’un prospect
   est venu ; elles ne remontent pas par ce relevé.
 

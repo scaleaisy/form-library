@@ -43,6 +43,7 @@ pour chaque champ ci-dessous.
 | `panier_moyen` | Le montant moyen d’une vente, en euros HT, sans texte. |
 | `taux_closing` | Le pourcentage de rendez-vous qui se transforment en vente. |
 | `marche` et `niche` | Toujours ensemble, avec une valeur donnée par `options_compte`. |
+| `montant_min_vente` | **Obligatoire dès qu’une connexion API GoHighLevel ou Zoho existe** (`options_compte` › `montant_min_vente_requis`). Le montant en euros sous lequel un paiement n’est pas une vraie vente : un livre ou un petit produit acheté par un prospect ne doit pas compter. Demandez-le au démarrage du compte (en général un peu sous le plus petit acompte réel). Sans valeur, 100 € s’appliquent ; 0 compte tout paiement. |
 
 ## Contexte de qualification, champ par champ
 
