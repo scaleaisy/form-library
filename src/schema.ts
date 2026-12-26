@@ -426,6 +426,8 @@ const profileOutcome = z.strictObject({
     label: text(120).default('Continuer'),
     /** true : visible dès le début de la vidéo du résultat. */
     alwaysVisible: z.boolean().default(false),
+    /** fixed : bouton complet (en bas en portrait, sous la vidéo en paysage) ; floating : bulle sur le côté. Absent : fixe en portrait, flottant en paysage. */
+    position: z.enum(['floating', 'fixed']).optional(),
   }).optional(),
 })
 

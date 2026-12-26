@@ -2201,6 +2201,13 @@
                 "alwaysVisible": {
                   "default": false,
                   "type": "boolean"
+                },
+                "position": {
+                  "type": "string",
+                  "enum": [
+                    "floating",
+                    "fixed"
+                  ]
                 }
               },
               "additionalProperties": false
@@ -2377,6 +2384,13 @@
                 "alwaysVisible": {
                   "default": false,
                   "type": "boolean"
+                },
+                "position": {
+                  "type": "string",
+                  "enum": [
+                    "floating",
+                    "fixed"
+                  ]
                 }
               },
               "additionalProperties": false
@@ -2553,6 +2567,13 @@
                 "alwaysVisible": {
                   "default": false,
                   "type": "boolean"
+                },
+                "position": {
+                  "type": "string",
+                  "enum": [
+                    "floating",
+                    "fixed"
+                  ]
                 }
               },
               "additionalProperties": false
@@ -2729,6 +2750,13 @@
                 "alwaysVisible": {
                   "default": false,
                   "type": "boolean"
+                },
+                "position": {
+                  "type": "string",
+                  "enum": [
+                    "floating",
+                    "fixed"
+                  ]
                 }
               },
               "additionalProperties": false

@@ -165,8 +165,10 @@ envoyez les étapes du parcours :
 | `completion_view` | L’écran de fin s’affiche |
 | `cta_click` | Le prospect clique sur l’appel à l’action final |
 
-Le premier événement après `view` compte le démarrage du formulaire. Avec la clé
-de test, `track` ne fait rien.
+Le premier événement après `view` compte le démarrage du formulaire : le kit envoie
+alors lui-même `start`, inutile de l’appeler. `step_view` et `step_complete` sont
+aussi acceptés, mais réservés aux étapes du builder (vidéos, accueil) : ne les
+envoyez pas depuis un formulaire sur mesure. Avec la clé de test, `track` ne fait rien.
 
 Ce que vous obtenez dans ScaleAIsy avec ces événements : visites, démarrages,
 abandons question par question, coordonnées laissées, formulaires terminés et
