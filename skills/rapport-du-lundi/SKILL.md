@@ -18,7 +18,7 @@ Période : les **28 derniers jours complets** (jusqu'à hier), comparés aux **2
 Cherche d'abord dans les outils connectés, dans cet ordre :
 
 1. **Meta Ads** (connecteur Meta, ou rapport via le CRM) : dépense, personnes touchées (couverture), clics sur le lien.
-2. **CRM** (GoHighLevel, HubSpot, Pipedrive, Zoho…) : rendez-vous pris, rendez-vous honorés, ventes signées et leur montant.
+2. **CRM** (GoHighLevel, HubSpot, Pipedrive, Zoho…) : rendez-vous pris, shows (prospects venus à leur rendez-vous), ventes signées et leur montant.
 3. **Agenda** (Calendly, Google Agenda, agenda du CRM) si le CRM ne donne pas les rendez-vous.
 
 Si un chiffre manque, **demande-le** à l'utilisateur en une seule question groupée
@@ -27,6 +27,7 @@ Un chiffre illisible n'est pas un zéro : écris « indisponible ».
 
 Règles de comptage :
 - Un rendez-vous = le **premier** rendez-vous d'un contact sur la période (un report ou un 2e appel ne compte pas deux fois).
+- Un show = un prospect venu à son rendez-vous, compté le jour du rendez-vous, même si le rendez-vous a été pris avant la période.
 - Une vente = un contrat signé ou un premier paiement, compté le jour de la signature.
 - Ne garde que ce qui vient de la pub quand le CRM permet de le distinguer (source, UTM, tag). Dis-le si ce n'est pas possible.
 
@@ -38,17 +39,18 @@ Pour chaque période (28 j et 28 j d'avant) :
 | --- | --- |
 | Ventes pour 10 000 personnes touchées | ventes ÷ personnes touchées × 10 000 |
 | Coût par rendez-vous | dépense ÷ rendez-vous pris |
-| Présence aux appels | rendez-vous honorés ÷ rendez-vous pris |
-| Ventes ÷ rendez-vous | ventes ÷ rendez-vous honorés |
+| Présence | shows de la période ÷ rendez-vous pris sur la même période |
+| Closing | ventes ÷ shows |
 | Coût par vente | dépense ÷ ventes |
 
 Évolution = (valeur des 28 j − valeur des 28 j d'avant) ÷ valeur des 28 j d'avant.
 Arrondis : 1 décimale pour les ratios, euros entiers, pourcentages entiers.
+La Présence peut dépasser 100 % (shows de rendez-vous pris avant la période) : garde le vrai chiffre, ne le plafonne pas.
 Une division par zéro donne « pas assez de données », jamais 0 ni l'infini.
 
 ## 3. Trouver l'étape qui bouge
 
-Compare chaque étape (coût par rendez-vous, présence, ventes ÷ rendez-vous) à la période d'avant.
+Compare chaque étape (coût par rendez-vous, Présence, Closing) à la période d'avant.
 **L'étape qui bouge** est celle dont l'évolution est la plus forte, en bien ou en mal.
 Avec moins de 10 rendez-vous sur 28 jours, dis que l'échantillon est trop petit pour conclure.
 
@@ -63,8 +65,8 @@ Ton score : <ventes pour 10 000 personnes touchées> ventes pour 10 000 personne
 <+/-X %> vs les 28 jours d'avant
 
 Coût par rendez-vous : <X €> (<+/-X %>)
-Présence aux appels : <X %> (<+/-X %>)
-Ventes ÷ rendez-vous : <X %> (<+/-X %>)
+Présence : <X %> (<+/-X %>)
+Closing : <X %> (<+/-X %>)
 Coût par vente : <X €> (<+/-X %>)
 
 L'étape qui bouge : <étape>. <Une phrase : ce que ça veut dire.>
@@ -75,8 +77,8 @@ Puis, en une ligne : les chiffres manquants ou incertains, s'il y en a.
 
 L'action de la semaine découle de l'étape qui bouge :
 - Coût par rendez-vous en hausse : regarder la pub qui a le plus dépensé et son taux de clic, couper ce qui ne prend plus.
-- Présence en baisse : vérifier le délai entre la prise de rendez-vous et l'appel, et les rappels envoyés.
-- Ventes ÷ rendez-vous en baisse : réécouter 3 appels perdus et noter l'objection qui revient.
+- Présence en baisse : si les rendez-vous pris viennent d'augmenter, les shows arrivent plus tard, attends une semaine. Sinon, vérifier le délai entre la prise de rendez-vous et l'appel, et les rappels envoyés.
+- Closing en baisse : réécouter 3 appels perdus et noter l'objection qui revient.
 - Tout en hausse : ne rien changer cette semaine, noter ce qui a été fait pour le refaire.
 
 ## 5. Enrichir de manière anonyme les performances (repère de ta niche en échange)
@@ -129,8 +131,8 @@ Sur la dernière semaine complète, calcule **tous les champs que tu peux** (lai
 | `taux_rdv_visiteur_pct` | rendez-vous pris ÷ visiteurs, en % |
 | `taux_rdv_contact_pct` | rendez-vous pris ÷ contacts, en % |
 | `cout_rdv_eur` | dépense ÷ rendez-vous pris (prix par rendez-vous) |
-| `taux_presence_pct` | rendez-vous honorés ÷ rendez-vous pris, en % |
-| `taux_closing_pct` | ventes ÷ rendez-vous honorés, en % |
+| `taux_presence_pct` | Présence : shows ÷ rendez-vous pris, en % (laisse vide au-delà de 100) |
+| `taux_closing_pct` | Closing : ventes ÷ shows, en % (laisse vide au-delà de 100) |
 | `cout_vente_eur` | dépense ÷ ventes (prix par vente) |
 | `roas` | CA signé ÷ dépense |
 | `ventes_10k_personnes` | ventes ÷ personnes touchées × 10 000 |
@@ -150,8 +152,10 @@ Content-Type: application/json
   "panier": "<id>", "valeurs": { "cout_rdv_eur": 62, "taux_presence_pct": 71, "roas": 3.4, ... } }
 ```
 
-Si tu ne peux faire que des requêtes GET, utilise la même adresse avec `partager=1` et les mêmes champs en
-paramètres : `https://scaleaisy.com/reperes?partager=1&participant=…&marche=…&niche=…&strategie=…&panier=…&cout_rdv_eur=62&…`
+Si tu ne peux pas envoyer de requête POST, donne à l'utilisateur ce lien, avec les mêmes champs en paramètres :
+`https://scaleaisy.com/reperes?partager=1&participant=…&marche=…&niche=…&strategie=…&panier=…&cout_rdv_eur=62&…`
+La page montre ce qui serait partagé ; **rien n'est enregistré tant qu'il n'a pas cliqué sur le bouton**. Elle affiche
+ensuite les repères et un texte à te recoller pour finir le rapport. Ne dis jamais que le partage est fait avant.
 
 La réponse contient :
 - `reperes` : médianes de ta niche cette semaine (au niveau le plus précis qui compte au moins 5 participants),
@@ -166,7 +170,7 @@ Si l'adresse ne répond pas, dis-le en une ligne et termine le rapport sans rep�
 Ajoute à la fin du rapport, avec les chiffres reçus (jamais d'autres) :
 
 ```
-Repère de ta niche (<participants> participants) : prix par RDV <X €>, présence <X %>, ventes ÷ RDV <X %>, coût par vente <X €>, ROAS <X>
+Repère de ta niche (<participants> participants) : prix par RDV <X €>, Présence <X %>, Closing <X %>, coût par vente <X €>, ROAS <X>
 Tendance de la semaine chez les participants : <une phrase, ex. « prix par RDV en hausse de 8 % pour la plupart : ta baisse n'est pas qu'à toi »>
 ```
 
