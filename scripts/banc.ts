@@ -56,8 +56,17 @@ createServer((requete, reponse) => {
     reponse.writeHead(200, { 'content-type': 'application/json' })
     return reponse.end(JSON.stringify(analyser()))
   }
-  let chemin = resolve(dossier, `.${decodeURIComponent(url.pathname)}`)
-  if (chemin !== dossier && !chemin.startsWith(dossier + sep)) {
+  let demande: string
+  try {
+    demande = decodeURIComponent(url.pathname)
+  } catch {
+    reponse.writeHead(400, { 'content-type': 'text/plain; charset=utf-8' })
+    return reponse.end('Adresse mal encodée')
+  }
+  let chemin = resolve(dossier, `.${demande}`)
+  // Hors du dossier, ou fichier caché (.env, .git…) : jamais servi.
+  const cache = relative(dossier, chemin).split(sep).some(partie => partie.startsWith('.'))
+  if ((chemin !== dossier && !chemin.startsWith(dossier + sep)) || cache) {
     reponse.writeHead(403)
     return reponse.end()
   }

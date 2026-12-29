@@ -189,7 +189,7 @@ Les chiffres du connecteur sont ceux du Tableau de bord, avec les mêmes règles
 | `archiver_tunnels` | Range des brouillons dans « Archivé » ; un tunnel désactivé seulement nommément, sur demande. | Directe |
 | `supprimer_tunnels` | Supprime définitivement des tunnels archivés. | Aperçu + lien |
 | `activer_sur_mesure` / `modifier_sur_mesure` | Remise en service du sur mesure (sa première activation se fait dans ScaleAIsy), sites autorisés, clés, suspension. | Aperçu + lien si un accès s’ouvre ou se coupe |
-| `ajouter_videos` | Ajoute jusqu’à 10 vidéos à la Vidéothèque par leur lien direct `.mp4` (pas YouTube, Vimeo ni Google Drive), avec un nom et au besoin un dossier. Plafond du forfait : 25 vidéos au 97 €, 50 au 297 € et au 497 €. Espace pro : compte accompagné seulement si son titulaire l’autorise. | Directe |
+| `ajouter_videos` | Ajoute jusqu’à 10 vidéos à la Vidéothèque par leur lien direct `.mp4` ou leur lien de partage Google Drive (fichier `.mp4`, partagé en « Tous les utilisateurs disposant du lien », 5 Go au plus, vérifié à l’ajout ; pas YouTube ni Vimeo), avec un nom et au besoin un dossier. Plafond du forfait : 25 vidéos ajoutées à la main au 97 €, 50 au 297 € et au 497 € ; celles venues des tunnels ne comptent pas. Espace pro : compte accompagné seulement si son titulaire l’autorise. | Directe |
 | `annuler_action` | Annule une modification de moins de 24 heures. | Directe |
 
 Statut d’un tunnel (`statut` de `lister_tunnels` et `lire_tunnel`), comme les onglets de

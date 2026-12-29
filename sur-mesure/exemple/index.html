@@ -37,7 +37,8 @@
   <script src="https://scaleaisy.app/sur-mesure/v1.js"></script>
   <script>
     // Clé du tunnel : clé de test en local, clé réelle sur votre site autorisé.
-    const CLE = new URLSearchParams(location.search).get('cle') || 'sm_test_REMPLACEZ_PAR_VOTRE_CLE_DE_TEST'
+    // Écrivez-la ici, jamais dans l’adresse de la page (historique, liens partagés).
+    const CLE = 'sm_test_REMPLACEZ_PAR_VOTRE_CLE_DE_TEST'
 
     const ecran = document.getElementById('ecran')
     const erreur = document.getElementById('erreur')
@@ -45,7 +46,7 @@
     const reponses = {}
     const contact = { firstName: '', lastName: '', email: '', phone: '' }
     const consentements = {}
-    let tunnel, etapes = [], index = 0, enregistrement = null
+    let tunnel, etapes = [], index = 0, enregistrement = null, minuteur = null
 
     const echapper = texte => String(texte).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 
@@ -61,7 +62,16 @@
       afficher()
     }
 
+    // Changement d’écran : le micro est toujours coupé et le minuteur annulé.
+    function annulerEnregistrement() {
+      clearTimeout(minuteur)
+      minuteur = null
+      if (enregistrement) enregistrement.cancel()
+      enregistrement = null
+    }
+
     function afficher() {
+      annulerEnregistrement()
       erreur.textContent = ''
       barre.style.width = `${Math.round((index / etapes.length) * 100)}%`
       const etape = etapes[index]
@@ -72,7 +82,8 @@
       let champ = ''
       if (q.type === 'choice') {
         const type = q.multiple ? 'checkbox' : 'radio'
-        champ = q.options.map(o => `<label class="choix"><input type="${type}" name="r" value="${echapper(o.id)}"> ${echapper(o.label)}</label>`).join('')
+        const deja = [].concat(reponses[q.id] ?? [])
+        champ = q.options.map(o => `<label class="choix"><input type="${type}" name="r" value="${echapper(o.id)}" ${deja.includes(o.id) ? 'checked' : ''}> ${echapper(o.label)}</label>`).join('')
       } else if (q.type === 'scale') {
         const max = Math.max(10, ...q.options.map(o => Number(o.max) || 0))
         champ = `<input type="range" min="0" max="${max}" value="${reponses[q.id] ?? 0}" id="curseur"><p>Valeur : <strong id="valeur">${reponses[q.id] ?? 0}</strong></p>`
@@ -97,7 +108,13 @@
       if (curseur) curseur.oninput = () => { document.getElementById('valeur').textContent = curseur.value }
       const micro = document.getElementById('micro')
       if (micro) micro.onclick = () => basculerMicro(q, micro)
-      document.getElementById('suivant').onclick = () => {
+      // Statistiques : answer_select au moment du choix, pas au clic sur Continuer.
+      ecran.querySelectorAll('input[name=r]').forEach(choix => {
+        choix.onchange = () => tunnel.track('answer_select', { questionId: q.id })
+      })
+      document.getElementById('suivant').onclick = async () => {
+        // Un enregistrement en cours est terminé et gardé avant de passer à la suite.
+        if (enregistrement) await basculerMicro(q, micro)
         if (!lire(q)) return
         index++
         afficher()
@@ -108,13 +125,19 @@
       const etat = document.getElementById('etat')
       try {
         if (!enregistrement) {
-          enregistrement = await ScaleAIsy.record()
+          const nouveau = await ScaleAIsy.record()
+          // Écran quitté pendant l’ouverture du micro : on le referme aussitôt.
+          if (!bouton.isConnected) return nouveau.cancel()
+          enregistrement = nouveau
           bouton.textContent = 'Terminer'
           etat.textContent = 'Enregistrement en cours…'
-          setTimeout(() => { if (enregistrement) bouton.click() }, q.maxSeconds * 1000)
+          minuteur = setTimeout(() => { if (enregistrement) basculerMicro(q, bouton) }, q.maxSeconds * 1000)
         } else {
-          reponses[q.id] = await enregistrement.stop()
+          clearTimeout(minuteur)
+          minuteur = null
+          const enCours = enregistrement
           enregistrement = null
+          reponses[q.id] = await enCours.stop()
           bouton.textContent = 'Réenregistrer'
           etat.textContent = 'Réponse enregistrée.'
         }
@@ -130,7 +153,6 @@
       if (q.type === 'choice') {
         const choisis = [...ecran.querySelectorAll('input[name=r]:checked')].map(i => i.value)
         valeur = q.multiple ? choisis : choisis[0]
-        if (choisis.length) tunnel.track('answer_select', { questionId: q.id })
       } else if (q.type === 'scale') {
         valeur = Number(document.getElementById('curseur').value)
       } else {
